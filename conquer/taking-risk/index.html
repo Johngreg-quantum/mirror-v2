@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking Risk Since Birth · Conquer</title>
+<meta name="description" content="Caso de identidad de marca: Taking Risk Since Birth, marca de ropa rockabilly. Emblema, sistema de logo, tipografía, color y aplicaciones. Conquer, la agencia de John Greg en Miami.">
+<link rel="canonical" href="https://www.johngreg.com/conquer/taking-risk/">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.johngreg.com/conquer/taking-risk/">
+<meta property="og:title" content="Taking Risk Since Birth · Identidad de marca · Conquer">
+<meta property="og:description" content="Emblema, sistema de logo, tipografía, color, ropa y campaña para una marca rockabilly.">
+<meta property="og:image" content="https://www.johngreg.com/conquer/taking-risk/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23e8e3d7'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Playfair+Display:wght@900&display=swap">
+<script>document.documentElement.className='js'</script>
+<style>
+/* VOICE: Conquer's own case page: dark, quiet, cinematic, one brand at a time.
+   IDEA: a brand book you scroll through; the emblem comes apart and back together.
+   PICTURE: the emblem on smoke, then its five layers separating on scroll.
+   COLOUR and TYPE: Conquer ink, bone and gold; Bodoni Moda, Archivo, Playfair; Bernier for the brand.
+   LAYOUT: Conquer's fixed bar, full-width bands, content up to 1280px, stacks below 860px. */
+:root{--ink:#0B0B0C;--coal:#161617;--bone:#E8E3D7;--paper:#F2EFE8;--soft:#A9ABAE;--mist:#C9C7C0;--gold:#E3BB62;--line:rgba(232,227,215,.22);--display:"Bodoni Moda","Playfair Display",Georgia,serif;--marca:"Playfair Display",Georgia,serif;--sans:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,5vw,80px);--head:68px}
+@font-face{font-family:"Bernier Shade";src:url(fonts/bernier-shade.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bernier";src:url(fonts/bernier.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink);scroll-padding-top:var(--head)}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.bar{position:fixed;z-index:20;top:0;left:0;right:0;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--pad);background:rgba(11,11,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--marca);font-weight:900;font-size:22px}
+.brand b{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);font:600 12px var(--sans);letter-spacing:.04em}
+.bar .back{font-size:15px;text-decoration:none;padding:12px 0}.bar .back:hover{text-decoration:underline;text-underline-offset:6px}
+.right{display:flex;align-items:center;gap:18px}
+.lang{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}
+.lang button{background:none;border:0;color:inherit;font:inherit;padding:10px 6px;cursor:pointer;min-height:44px}
+.lang button[aria-pressed="true"]{color:var(--bone);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;padding:11px 20px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold:hover{background:#f1d488;border-color:#f1d488}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.lbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center}
+.hero .smoke{position:absolute;left:0;top:-4%;width:100%;height:110%;object-fit:cover;will-change:transform}
+.hero .veil{position:absolute;inset:0;background:rgba(11,11,12,.46)}
+.hero .em{position:relative;width:min(80vw,calc((100svh - 230px) * .909),620px);aspect-ratio:1100/1210;margin-top:20px;will-change:transform,opacity,filter}
+.hero .em img{width:100%;height:100%;animation:hin 1.7s cubic-bezier(.2,.7,.2,1) both}
+.hero .row{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);animation:hin 1.6s ease .7s both}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px}.cue i{display:block;width:1px;height:44px;background:var(--gold);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes hin{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+/* title */
+.title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:48px;padding-top:96px;padding-bottom:72px}
+.title h1{margin-top:20px;font-family:var(--display);font-weight:400;font-size:clamp(56px,8.4vw,112px);line-height:.95;letter-spacing:-.02em}
+.title h1 em,.it{font-style:italic;color:var(--gold)}
+.meta{flex:0 1 440px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px 24px;font-size:15px;border-top:1px solid var(--line);padding-top:20px}
+.meta dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}.meta dd{margin:0}
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding-bottom:96px}
+.lead .big{font-family:var(--display);font-style:italic;font-size:clamp(30px,3.4vw,44px);line-height:1.18}
+.lead .txt{display:grid;gap:18px;font-size:18px;line-height:1.7;color:var(--mist)}
+/* marquee */
+.mq{overflow:hidden;white-space:nowrap;padding:12px 0}.mq p{display:inline-block;will-change:transform}
+.mq .a{font-family:"Bernier Shade","Trebuchet MS",sans-serif;font-size:clamp(84px,11vw,160px);line-height:1}
+.mq .b{font-family:var(--display);font-style:italic;font-size:clamp(52px,7vw,100px);line-height:1.1;color:var(--gold)}
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;border-top:1px solid var(--line);padding-top:28px;margin-bottom:44px}
+.sh .n{font-family:var(--display);font-style:italic;font-size:24px;color:var(--gold);margin-right:20px}
+.sh h2{display:flex;align-items:baseline;font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1}
+.sh p{max-width:380px;font-size:16px;color:var(--soft)}
+section.s{padding-bottom:120px}
+/* anatomy */
+.anat{position:relative;height:420vh}
+.pin{position:sticky;top:0;height:100svh;padding-top:calc(var(--head) + 28px);display:flex;flex-direction:column;overflow:hidden}
+.pin .sh{margin-bottom:0}
+.stagebox{flex:1;display:grid;place-items:center;padding:24px 0 32px}
+.stage{position:relative;width:min(56vw,calc((100svh - 400px) * .909),500px,calc(100vw - 2 * var(--pad) - 600px));aspect-ratio:1100/1210}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.part{position:absolute;width:230px;will-change:opacity,transform}
+.part b{display:block;font-family:var(--display);font-style:italic;font-weight:400;font-size:22px;color:var(--gold)}
+.part h3{margin:2px 0 6px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.part p{font-size:15px;line-height:1.55;color:var(--mist)}
+.p1{right:calc(100% + 56px);top:4%;text-align:right}.p2{left:calc(100% + 56px);top:10%}.p3{right:calc(100% + 56px);top:64%;text-align:right}.p4{left:calc(100% + 56px);top:64%}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+/* grids and tiles */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{background:var(--coal);border:1px solid var(--line);display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden}
+.tile.pp{background:var(--paper);border-color:var(--paper)}.tile.sq{aspect-ratio:1/1}
+.tile img{width:80%;height:80%;object-fit:contain}
+.cap{margin-top:14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.sym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.sym .tile{aspect-ratio:16/11}.sym .tile img{width:70%;height:76%}
+.band{background:var(--paper);color:var(--ink);transition:background-color 1.2s ease}
+.band .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:64px;padding-top:120px;padding-bottom:120px}
+.band img{height:min(440px,60vw);width:auto;margin:auto}
+.band h2{margin-top:18px;font-family:var(--display);font-weight:400;font-size:clamp(44px,5.2vw,66px);line-height:1.02}
+.band p.t{margin-top:24px;max-width:480px;font-size:18px;line-height:1.7;color:#3A3835}.band .lbl{color:#5E5A55}
+.tc{display:grid;grid-template-columns:3fr 2fr;gap:56px}
+.spec{border-top:1px solid var(--line);padding:24px 0}.spec:last-child{border-bottom:1px solid var(--line)}
+.spec .s1{font-family:"Bernier Shade","Trebuchet MS",sans-serif;font-size:clamp(40px,5vw,64px);line-height:1.05;margin-top:12px}
+.spec .s2{font-family:"Bernier","Trebuchet MS",sans-serif;font-size:clamp(24px,2.8vw,36px);line-height:1.2;letter-spacing:.06em;margin-top:12px}
+.spec img{width:340px;height:auto;margin-top:14px}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}
+.sw i{display:block;height:160px;transform-origin:bottom;border:1px solid #3A3733}
+.sw h3{margin-top:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.sw p{font-size:14px;color:var(--soft)}
+.evo .tile{aspect-ratio:1/1}.evo b{display:block;margin-top:16px;font-family:var(--display);font-style:italic;font-weight:400;font-size:26px;color:var(--gold)}.evo p{font-size:16px;color:var(--mist)}
+.ph{overflow:hidden;background:#121211}.ph img{width:100%;height:100%;object-fit:cover}
+.tee{aspect-ratio:16/10;border:1px solid var(--line)}
+.look{margin-top:56px}.look .ph{aspect-ratio:3/4}
+.camp{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:56px}.camp .side{display:grid;gap:20px}.camp .big{aspect-ratio:16/9}.camp .side .ph{aspect-ratio:16/9.7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:32px}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(64px,7vw,96px);line-height:1;color:var(--gold)}.stats p{margin-top:12px;font-size:16px;color:var(--mist)}
+.cta{position:relative;overflow:hidden;text-align:center;padding:150px var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.cta .in-c{position:relative}
+.cta h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1.05;text-wrap:balance}
+.cta p{margin:24px auto 0;max-width:620px;font-size:18px;color:var(--mist)}
+.cta .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;padding-top:64px;padding-bottom:64px;text-decoration:none}
+.next span:last-child{font-family:var(--display);font-size:clamp(36px,4.5vw,56px);line-height:1}.next:hover span:last-child{color:var(--gold)}
+footer{background:#040405;color:var(--soft);border-top:1px solid var(--line);padding:22px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{text-decoration:none}footer a:hover{color:var(--bone)}
+/* reveal on scroll */
+.js [data-rv]{opacity:0;transform:translateY(56px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-rv].in{opacity:1;transform:none}
+.js [data-zoom] img{transform:scale(1.14);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}.js [data-zoom].in img{transform:none}
+.js .sw i{transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.js .sw.in i{transform:none}
+.js .band:not(.in){background:var(--ink)}
+@media (max-width:1000px){.g4,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.p1,.p3{right:auto;left:0;text-align:left}}
+@media (max-width:1000px){.part{position:static;width:auto}.parts{position:absolute;left:0;right:0;top:calc(114% + 14px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.stage{width:min(62vw,calc((100svh - 520px) * .909),420px)}.stagebox{place-items:start center}.part p{font-size:14px}}
+@media (max-width:860px){.bar .back{display:none}.lead,.tc,.band .wrap{grid-template-columns:minmax(0,1fr)}.camp{grid-template-columns:minmax(0,1fr)}.band .wrap{gap:40px}}
+@media (max-width:560px){.g4,.sym{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.brand b{display:none}.hero .row span:first-child,.hero .row span:last-child{display:none}.hero .row{justify-content:center}.meta{grid-template-columns:100px minmax(0,1fr)}.part p{display:none}}
+@media (prefers-reduced-motion:reduce){.js [data-rv],.js [data-zoom] img,.js .sw i{opacity:1;transform:none;transition:none}.js .band:not(.in){background:var(--paper)}.anat{height:auto}.pin{position:static;height:auto;padding-bottom:80px}.part{opacity:1!important}.hint{display:none}.hero .em img,.hero .row,.cue i{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/conquer/" aria-label="Conquer, inicio"><b>JG</b><span>Conquer</span></a>
+  <a class="back" href="/conquer/" data-en="← Work">← Trabajos</a>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn" href="https://wa.me/19709143216" data-en="Message me">Consultar</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img class="smoke" src="img/smoke.webp" alt="" width="1920" height="1080">
+  <div class="veil"></div>
+  <div class="em"><img src="img/emblem.webp" alt="Emblema de Taking Risk Since Birth: una pareja de calaveras con rayos, cuchillos cruzados y texto en arco" width="1100" height="1210" data-en-alt="Taking Risk Since Birth emblem: a skull couple with lightning bolts, crossed cleavers and arched type"></div>
+  <div class="row"><span>Est. MMXVII</span><span class="cue"><span data-en="Scroll">Desliza</span><i></i></span><span>Smox &amp; Jazx Socieaty. MN-C</span></div>
+</section>
+
+<div class="wrap title">
+  <div data-rv>
+    <p class="lbl" data-en="Case · Brand identity">Caso · Identidad de marca</p>
+    <h1>Taking Risk<br><em>Since Birth</em></h1>
+  </div>
+  <dl class="meta" data-rv style="--d:.15s;margin:0">
+    <dt data-en="Type">Tipo</dt><dd data-en="Own brand">Marca propia</dd>
+    <dt data-en="Years">Años</dt><dd>2018 — 2026</dd>
+    <dt data-en="Services">Servicios</dt><dd data-en="Brand identity · Apparel and print · Campaign">Identidad de marca · Ropa e impresos · Campaña</dd>
+    <dt data-en="Delivered">Entregables</dt><dd data-en="17-page brand guide · 26 vector files">Guía de 17 páginas · 26 archivos vectoriales</dd>
+  </dl>
+</div>
+
+<div class="wrap lead">
+  <p class="big" data-rv data-en="A rockabilly brand for people who never played it safe.">Una marca rockabilly para gente que nunca jugó a lo seguro.</p>
+  <div class="txt" data-rv style="--d:.15s">
+    <p data-en="Taking Risk Since Birth is an apparel brand with rockabilly roots: greasers, pin-ups, motorcycles and old-school ink. Its symbol is a skull couple taking risks together since day one.">Taking Risk Since Birth es una marca de ropa con raíces rockabilly: greasers, pin-ups, motos y tinta de la vieja escuela. Su símbolo es una pareja de calaveras que se arriesgan juntas desde el primer día.</p>
+    <p data-en="I designed the full emblem and turned it into a system ready for tees, labels, posters and campaigns, with one-color files for screen printing.">Diseñé el emblema completo y lo convertí en un sistema listo para camisetas, etiquetas, carteles y campañas, con archivos a una tinta para serigrafía.</p>
+  </div>
+</div>
+
+<div class="mq" aria-hidden="true" data-mq="1"><p class="a">TAKING RISK · SINCE BIRTH · TAKING RISK · SINCE BIRTH · TAKING RISK · SINCE BIRTH ·</p></div>
+<div class="mq" aria-hidden="true" data-mq="-1" style="padding-bottom:110px"><p class="b">Est. MMXVII — Smox &amp; Jazx Socieaty — Est. MMXVII — Smox &amp; Jazx Socieaty — Est. MMXVII —</p></div>
+
+<section class="anat" id="anatomia" aria-labelledby="t-anat">
+  <div class="pin wrap">
+    <div class="sh"><h2 id="t-anat"><span class="n">01</span><span data-en="Anatomy of the emblem">Anatomía del emblema</span></h2><p data-en="Four pieces that work together and on their own.">Cuatro piezas que funcionan juntas y también por separado.</p></div>
+    <div class="stagebox">
+      <div class="stage">
+        <img data-l="cleavers" src="img/layer-cleavers.webp" alt="" width="1100" height="1210">
+        <img data-l="mark" src="img/layer-mark.webp" alt="" width="1100" height="1210">
+        <img data-l="boltL" src="img/layer-boltL.webp" alt="" width="1100" height="1210">
+        <img data-l="boltR" src="img/layer-boltR.webp" alt="" width="1100" height="1210">
+        <img data-l="arc" src="img/layer-arc.webp" alt="" width="1100" height="1210">
+        <img data-l="since" src="img/layer-since.webp" alt="" width="1100" height="1210">
+        <div class="parts">
+          <div class="part p1"><b>i.</b><h3 data-en="The type">El texto</h3><p data-en="TAKING RISK arched on top and SINCE BIRTH below, in Bernier Shade.">TAKING RISK en arco arriba y SINCE BIRTH abajo, en Bernier Shade.</p></div>
+          <div class="part p2"><b>ii.</b><h3 data-en="The couple">La pareja</h3><p data-en="Her black bob and bow; his white pompadour and cigarette.">Ella con melena negra y lazo; él con copete blanco y cigarro.</p></div>
+          <div class="part p3"><b>iii.</b><h3 data-en="The bolts">Los rayos</h3><p data-en="They frame the couple: speed, noise and rock ’n’ roll.">Enmarcan a la pareja: velocidad, ruido y rock ’n’ roll.</p></div>
+          <div class="part p4"><b>iv.</b><h3 data-en="The cleavers">Los cuchillos</h3><p data-en="Crossed under the skulls: risk, worn with style.">Cruzados bajo las calaveras: el riesgo, llevado con estilo.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint" data-en="Keep scrolling">Sigue bajando</p>
+  </div>
+</section>
+
+<section class="wrap s" aria-labelledby="t-sis">
+  <div class="sh" data-rv><h2 id="t-sis"><span class="n">02</span><span data-en="Logo system">Sistema de logo</span></h2><p data-en="One version for every use: dark, light, apparel and small spaces.">Una versión para cada uso: fondo oscuro, fondo claro, ropa y espacios pequeños.</p></div>
+  <div class="g4">
+    <figure style="margin:0" data-rv><div class="tile"><img src="img/emblem.webp" alt="Logo principal sobre negro" width="1100" height="1210" loading="lazy"></div><figcaption class="cap" data-en="Primary · dark">Principal · oscuro</figcaption></figure>
+    <figure style="margin:0;--d:.1s" data-rv><div class="tile pp"><img src="img/emblem-light.webp" alt="Logo principal sobre hueso" width="1100" height="1210" loading="lazy"></div><figcaption class="cap" data-en="Primary · light">Principal · claro</figcaption></figure>
+    <figure style="margin:0;--d:.2s" data-rv><div class="tile"><img src="img/emblem-distressed.webp" alt="Versión gastada para serigrafía" width="1100" height="1210" loading="lazy"></div><figcaption class="cap" data-en="Distressed · screen print">Gastado · serigrafía</figcaption></figure>
+    <figure style="margin:0;--d:.3s" data-rv><div class="tile"><img src="img/badge.webp" alt="Sello circular" width="900" height="900" loading="lazy"></div><figcaption class="cap" data-en="Round badge">Sello circular</figcaption></figure>
+  </div>
+  <div class="sym">
+    <div class="tile" data-rv><img src="img/symbol-dark.webp" alt="Símbolo de la pareja sobre negro" width="1000" height="933" loading="lazy"></div>
+    <div class="tile pp" data-rv style="--d:.12s"><img src="img/symbol-light.webp" alt="Símbolo de la pareja sobre hueso" width="1000" height="933" loading="lazy"></div>
+  </div>
+  <p class="cap" style="color:var(--soft)" data-en="Symbol · caps, patches, avatars">Símbolo · gorras, parches, avatares</p>
+</section>
+
+<section class="band" aria-labelledby="t-band">
+  <div class="wrap">
+    <img src="img/emblem-light.webp" alt="Logo principal en tinta negra" width="1100" height="1210" loading="lazy" data-rv>
+    <div data-rv style="--d:.15s">
+      <p class="lbl" data-en="Production">Producción</p>
+      <h2 id="t-band"><span data-en="Made to be">Hecho para</span> <em data-en="printed.">imprimirse.</em></h2>
+      <p class="t" data-en="Every version exists in a single ink, ready to screen print on dark or light fabric. All type is outlined, so no print shop has to install the fonts.">Cada versión existe a una sola tinta, lista para serigrafía sobre tela oscura o clara. El texto va en contornos: ningún taller necesita instalar las fuentes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap s" style="padding-top:120px" aria-labelledby="t-tc">
+  <div class="sh" data-rv><h2 id="t-tc"><span class="n">03</span><span data-en="Type and color">Tipografía y color</span></h2><p data-en="One type family and a black-and-white palette.">Una familia tipográfica y una paleta en blanco y negro.</p></div>
+  <div class="tc">
+    <div>
+      <div class="spec" data-rv><p class="lbl">Display · Bernier Shade</p><p class="s1">TAKING RISK SINCE BIRTH</p></div>
+      <div class="spec" data-rv><p class="lbl" data-en="Headlines · Bernier Regular">Titulares · Bernier Regular</p><p class="s2">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p></div>
+      <div class="spec" data-rv><p class="lbl" data-en="Apparel · Bernier Distressed">Ropa · Bernier Distressed</p><img src="img/type-distressed.webp" alt="Alfabeto Bernier Distressed" width="913" height="323" loading="lazy"></div>
+    </div>
+    <div class="sw">
+      <div><i style="background:#0B0B0B"></i><h3>Ink</h3><p data-en="#0B0B0B · grounds and garments">#0B0B0B · fondos y ropa</p></div>
+      <div><i style="background:#F2EEE6;--d:.1s"></i><h3>Bone</h3><p data-en="#F2EEE6 · logo and type">#F2EEE6 · logo y texto</p></div>
+      <div><i style="background:#8C8780;--d:.2s"></i><h3>Smoke</h3><p data-en="#8C8780 · details">#8C8780 · detalles</p></div>
+      <div><i style="background:#2A2826;--d:.3s"></i><h3>Ash</h3><p data-en="#2A2826 · panels">#2A2826 · paneles</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap s evo" aria-labelledby="t-evo">
+  <div class="sh" data-rv><h2 id="t-evo"><span class="n">04</span><span data-en="Evolution">Evolución</span></h2><p data-en="From the first mascot to the full system.">De la primera mascota al sistema completo.</p></div>
+  <div class="g4">
+    <div data-rv><div class="tile pp"><img src="img/evo-1.webp" alt="Primera mascota: calavera greaser con chaqueta de cuero" width="644" height="776" loading="lazy"></div><b>2018</b><p data-en="The mascot: a greaser skull in a leather jacket.">La mascota: una calavera greaser con chaqueta de cuero.</p></div>
+    <div data-rv style="--d:.1s"><div class="tile pp"><img src="img/evo-2.webp" alt="Boceto de la pareja de calaveras" width="554" height="514" loading="lazy"></div><b>2018</b><p data-en="The couple arrives and becomes the symbol.">Llega la pareja y se convierte en el símbolo.</p></div>
+    <div data-rv style="--d:.2s"><div class="tile"><img src="img/evo-3.webp" alt="Primer emblema completo con textura" width="500" height="500" loading="lazy"></div><b>2018</b><p data-en="The first full emblem, on the first tees.">Primer emblema completo, en las primeras camisetas.</p></div>
+    <div data-rv style="--d:.3s"><div class="tile"><img src="img/emblem.webp" alt="Emblema final en vector" width="1100" height="1210" loading="lazy"></div><b>2026</b><p data-en="Rebuilt in vector, sharp at any size.">Reconstruido en vector, nítido a cualquier tamaño.</p></div>
+  </div>
+</section>
+
+<section class="wrap s" aria-labelledby="t-app">
+  <div class="sh" data-rv><h2 id="t-app"><span class="n">05</span><span data-en="Applications">Aplicaciones</span></h2><p data-en="The brand, worn: tee, lookbook and campaign.">La marca puesta: camiseta, lookbook y campaña.</p></div>
+  <div class="ph tee" data-zoom data-rv><img src="img/tee.webp" alt="Camiseta negra con el emblema en el pecho izquierdo" width="1800" height="1350" loading="lazy"></div>
+  <p class="cap" style="color:var(--soft)" data-en="Official tee · left chest">Camiseta oficial · pecho izquierdo</p>
+  <div class="g4 look">
+    <div class="ph" data-zoom data-rv><img src="img/look-1.webp" alt="Kyley con la camiseta Taking Risk" width="900" height="939" loading="lazy"></div>
+    <div class="ph" data-zoom data-rv style="--d:.1s"><img src="img/look-2.webp" alt="Modelo con el parche Taking Risk en una camiseta de malla" width="900" height="1343" loading="lazy"></div>
+    <div class="ph" data-zoom data-rv style="--d:.2s"><img src="img/look-3.webp" alt="Modelo con la camiseta Taking Risk junto a una moto café racer" width="726" height="821" loading="lazy"></div>
+    <div class="ph" data-zoom data-rv style="--d:.3s"><img src="img/look-4.webp" alt="Modelo con la camiseta sin mangas Taking Risk en el desierto" width="735" height="782" loading="lazy"></div>
+  </div>
+  <p class="cap" style="color:var(--soft)">Lookbook</p>
+  <div class="camp">
+    <div class="ph big" data-zoom data-rv><img src="img/campaign-board.webp" alt="Tablero de lanzamiento: emblema sobre humo junto a la camiseta" width="1600" height="900" loading="lazy"></div>
+    <div class="side">
+      <div class="ph" data-zoom data-rv style="--d:.1s"><img src="img/campaign-poster.webp" alt="Póster: emblema dentro de un triángulo sobre un valle de montañas" width="1280" height="832" loading="lazy"></div>
+      <div class="ph" data-zoom data-rv style="--d:.2s"><img src="img/campaign-wall.webp" alt="Emblema pintado en una pared oscura junto a una taza con calavera" width="640" height="640" loading="lazy"></div>
+    </div>
+  </div>
+  <p class="cap" style="color:var(--soft)" data-en="Campaign · board, poster and wall">Campaña · tablero, póster y pared</p>
+</section>
+
+<section class="wrap s" aria-label="Entregables">
+  <div class="stats">
+    <div data-rv><b>17</b><p data-en="pages of brand guide">páginas de guía de marca</p></div>
+    <div data-rv style="--d:.1s"><b>26</b><p data-en="vector files in SVG, PDF, EPS and PNG">archivos vectoriales en SVG, PDF, EPS y PNG</p></div>
+    <div data-rv style="--d:.2s"><b>4</b><p data-en="logo versions, plus symbol, badge and wordmark">versiones del logo, más símbolo, sello y wordmark</p></div>
+    <div data-rv style="--d:.3s"><b>1</b><p data-en="ink for screen printing, in every version">tinta para serigrafía, en todas las versiones</p></div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="t-cta">
+  <img src="img/smoke.webp" alt="" width="1920" height="1080" loading="lazy">
+  <div class="in-c" data-rv>
+    <h2 id="t-cta"><span data-en="Want an identity">¿Quieres una identidad</span> <em class="it" data-en="like this?">así?</em></h2>
+    <p data-en="I build the whole system: logo, versions, type, color and print-ready files.">Te armo el sistema completo: logo, versiones, tipografía, color y archivos listos para imprimir.</p>
+    <div class="btns"><a class="btn gold" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a><a class="btn" href="/conquer/" data-en="See all the work">Ver todos los trabajos</a></div>
+  </div>
+</section>
+
+<a class="wrap next" href="/alero/"><span class="lbl" data-en="Next work">Siguiente trabajo</span><span>Alero Techos →</span></a>
+</main>
+
+<footer>
+  <span>© 2026 Conquer, John Greg, Miami, FL</span>
+  <nav aria-label="Legal"><a href="/conquer/" data-en="Privacy">Privacidad</a><a href="/conquer/" data-en="Terms">Términos</a><a href="/">johngreg.com</a></nav>
+</footer>
+
+<script>
+{
+  /* idioma: el mismo interruptor que johngreg.com y Conquer */
+  const KEY='jg-lang', nodes=[...document.querySelectorAll('[data-en]')], alts=[...document.querySelectorAll('[data-en-alt]')];
+  nodes.forEach(n=>n.setAttribute('data-es',n.innerHTML)); alts.forEach(n=>n.setAttribute('data-es-alt',n.alt));
+  const T={es:'Taking Risk Since Birth · Conquer',en:'Taking Risk Since Birth · Conquer'};
+  function setLang(l){
+    nodes.forEach(n=>{n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-es')});
+    alts.forEach(n=>{n.alt=n.getAttribute(l==='en'?'data-en-alt':'data-es-alt')});
+    document.documentElement.lang=l; document.title=T[l];
+    document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  let saved='es'; try{saved=localStorage.getItem(KEY)||'es'}catch(e){}
+  if(saved==='en') setLang('en');
+
+  /* entradas al bajar */
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets=document.querySelectorAll('[data-rv],[data-zoom],.sw,.band');
+  if('IntersectionObserver' in window && !reduce){
+    const revealer=new IntersectionObserver(es=>{for(const e of es){ if(e.isIntersecting){ e.target.classList.add('in'); revealer.unobserve(e.target); } }},{rootMargin:'0px 0px -10% 0px'});
+    targets.forEach(t=>revealer.observe(t));
+  } else targets.forEach(t=>t.classList.add('in'));
+
+  /* scroll: portada que se derrite, franjas que corren y el emblema que se desarma */
+  const hero=document.getElementById('inicio'), em=hero.querySelector('.em'), smoke=hero.querySelector('.smoke');
+  const mqs=[...document.querySelectorAll('[data-mq]')];
+  const anat=document.getElementById('anatomia'), hint=anat.querySelector('.hint');
+  const L={}; anat.querySelectorAll('[data-l]').forEach(i=>{L[i.dataset.l]=i});
+  const parts=[...anat.querySelectorAll('.part')];
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let queued=false;
+  function frame(){
+    queued=false;
+    const vh=innerHeight;
+    const hr=hero.getBoundingClientRect(), p=clamp(-hr.top/hr.height);
+    em.style.transform='translateY('+(-p*90)+'px) scale('+(1-p*.22)+')';
+    em.style.opacity=String(clamp(1-p*1.2));
+    em.style.filter='blur('+(p*10).toFixed(1)+'px)';
+    smoke.style.transform='translateY('+(p*200)+'px) scale('+(1+p*.1)+')';
+    for(const m of mqs){
+      const r=m.getBoundingClientRect(); if(r.bottom<0||r.top>vh) continue;
+      const t=clamp((vh-r.top)/(vh+r.height)), dir=+m.dataset.mq;
+      m.firstElementChild.style.transform='translateX('+(dir>0?-t*38:-(1-t)*38)+'%)';
+    }
+    const ar=anat.getBoundingClientRect(), q=clamp(-ar.top/(ar.height-vh));
+    let e=0;
+    if(q>=.1&&q<.4) e=ease((q-.1)/.3); else if(q>=.4&&q<.72) e=1; else if(q>=.72&&q<.92) e=1-ease((q-.72)/.2);
+    L.arc.style.transform='translateY('+(-15*e)+'%)';
+    L.since.style.transform='translateY('+(13*e)+'%)';
+    L.cleavers.style.transform='translateY('+(8*e)+'%) rotate('+(3*e)+'deg)';
+    L.boltL.style.transform='translateX('+(-17*e)+'%)';
+    L.boltR.style.transform='translateX('+(17*e)+'%)';
+    L.mark.style.transform='scale('+(1+.05*e)+')';
+    const o=clamp((e-.5)/.4);
+    parts.forEach((d,i)=>{ const oi=clamp(o*1.6-i*.2); d.style.opacity=String(oi); d.style.transform='translateY('+((1-oi)*14)+'px)'; });
+    hint.style.opacity=String(1-clamp(q/.1));
+  }
+  function ask(){ if(!queued){ queued=true; requestAnimationFrame(frame); } }
+  if(!reduce){ addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); frame(); }
+}
+</script>
+</body>
+</html>
