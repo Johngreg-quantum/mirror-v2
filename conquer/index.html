@@ -16,10 +16,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23e8e3d7'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Playfair+Display:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..600;1,400&family=Playfair+Display:wght@900&display=swap">
 <script>document.documentElement.className='js'</script>
 <style>
-:root{--ink:#0B0B0C;--coal:#161617;--bone:#E8E3D7;--paper:#F2EFE8;--soft:#A9ABAE;--mist:#C9C7C0;--steel:#A9ABAE;--line:rgba(232,227,215,.22);--line-d:rgba(232,227,215,.24);--display:"Bodoni Moda","Playfair Display",Georgia,"Times New Roman",serif;--marca:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,5vw,80px);--head:68px}
+:root{--ink:#0B0B0C;--coal:#161617;--bone:#E8E3D7;--paper:#F2EFE8;--soft:#A9ABAE;--mist:#C9C7C0;--steel:#A9ABAE;--line:rgba(232,227,215,.22);--line-d:rgba(232,227,215,.24);--display:"Bodoni Moda","Playfair Display",Georgia,"Times New Roman",serif;--marca:"Playfair Display",Georgia,"Times New Roman",serif;--grabado:"EB Garamond","Cormorant Garamond",Georgia,serif;--sans:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,5vw,80px);--head:68px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--head);background:var(--ink)}
 body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -40,13 +40,38 @@ ul,ol{padding:0;list-style:none}
 .lang{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--steel)}
 .lang button{background:none;border:0;color:inherit;font:inherit;padding:10px 6px;cursor:pointer}
 .lang button[aria-pressed="true"]{color:var(--bone);font-weight:600}
-.btn{display:inline-block;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;padding:15px 24px;text-align:center}
+/* rótulos grabados: Garamond en versalitas con aire, como en una tarjeta de imprenta */
+.btn,.bar nav button,.lang,.atajos button,.rama .rv,.oferta .quiero,.oferta .ver,#atras,footer,.elige em{font-family:var(--grabado);font-variant-caps:all-small-caps;letter-spacing:.13em;font-weight:500}
+.bar nav button,.rama .rv,#atras{font-size:17px}
+.lang,.atajos button,.oferta .quiero,.oferta .ver,footer,.elige em{font-size:16px}
+.btn{display:inline-block;border:1px solid currentColor;text-decoration:none;font-size:18px;line-height:1.2;padding:15px 24px;text-align:center}
 .btn.fill{background:var(--bone);border-color:var(--bone);color:var(--ink)}
 .dark .btn.fill:hover{background:#fff;border-color:#fff}
 .btn.ink{background:var(--bone);border-color:var(--bone);color:var(--ink)}
 .bar .btn{padding:11px 18px;font-size:14px}
 
 /* portada */
+/* espacios de video: invisibles hasta que su archivo carga */
+.cine{display:none}
+.cine.hay{display:block}
+.cine video{width:100%;height:100%;object-fit:cover;display:block}
+.c-intro.hay{position:fixed;inset:0;z-index:80;background:#000;transition:opacity .9s ease,transform 1.1s cubic-bezier(.3,0,.2,1)}
+.c-intro.sale{opacity:0;transform:scale(.72);pointer-events:none}
+.c-intro .btn{position:absolute;bottom:26px;color:var(--bone);background:rgba(4,4,5,.5)}
+.c-intro .c-son{left:var(--pad)}
+.c-intro .c-salta{right:var(--pad)}
+.c-fin.hay{position:absolute;inset:0;z-index:2;opacity:calc((var(--f,0) - .5)*3);pointer-events:none}
+.c-fin.hay::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,4,5,.82),rgba(4,4,5,.5) 34%,rgba(4,4,5,.14) 60%,rgba(4,4,5,.5))}
+@media (orientation:portrait){.c-fin.hay::after{background:linear-gradient(rgba(4,4,5,.84),rgba(4,4,5,.62) 44%,rgba(4,4,5,.14) 68%,rgba(4,4,5,.5))}}
+.c-conecta.hay{margin-top:clamp(30px,5vw,48px);width:min(100%,720px);aspect-ratio:16/9;background:#000}
+/* la portada se queda fija y se derrite hacia el campo, que ya está debajo */
+.portada{position:relative;z-index:5;height:185vh;height:calc(100svh + 85vh);pointer-events:none}
+.pin{position:sticky;top:0;height:100vh;height:100svh}
+.pin .hero{height:100%;min-height:0;pointer-events:auto;-webkit-clip-path:url(#derrite);clip-path:url(#derrite)}
+.portada.ida .pin{visibility:hidden}
+.gota{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;filter:drop-shadow(0 0 7px rgba(255,204,120,.85))}
+.gota path{fill:none;stroke:#f3d691;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.hero .emblem,.hero .after{translate:0 calc(var(--m,0)*12vh);scale:1 calc(1 + var(--m,0)*.4);transform-origin:50% 0}
 .hero{background:var(--ink);color:var(--bone);min-height:100vh;min-height:100svh;padding:calc(var(--head) + 18px) var(--pad) 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,34px);overflow:hidden}
 .emblem{position:relative;width:min(88vw,calc((100vh - 330px)*.952),700px);width:min(88vw,calc((100svh - 330px)*.952),700px);min-width:240px;aspect-ratio:1000/1050;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .emblem img{position:absolute;left:21%;top:19.43%;width:59.2%;height:auto;display:block}
@@ -60,6 +85,10 @@ ul,ol{padding:0;list-style:none}
 .js .emblem .base{clip-path:circle(0% at 52% 40%)}
 .js .emblem .full{clip-path:inset(0 0 100% 0)}
 .js .emblem .lt{opacity:0;transform:translateY(16px) scale(1.1);transform-box:fill-box;transform-origin:50% 50%}
+.cinto path{stroke-dasharray:1;stroke-dashoffset:0}
+.js .cinto path{stroke-dashoffset:1}
+.js .go .cinto path{animation:cinto 1.1s cubic-bezier(.6,0,.2,1) 1.05s forwards}
+@keyframes cinto{to{stroke-dashoffset:0}}
 .js .emblem .elite{opacity:0}
 .js .after{opacity:0;transform:translateY(12px)}
 .js .go .base{animation:abrir .85s cubic-bezier(.2,.7,.2,1) .1s forwards}
@@ -73,7 +102,7 @@ ul,ol{padding:0;list-style:none}
 @keyframes subir{to{opacity:1;transform:none}}
 
 /* jardín */
-.garden{position:relative;height:650vh;background:#040405;color:var(--bone)}
+.garden{position:relative;height:835vh;margin-top:calc(-185vh);margin-top:calc(-100svh - 85vh);background:#040405;color:var(--bone)}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .garden canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gcopy{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);padding:0 var(--pad);text-align:center;pointer-events:none;opacity:calc(1 - var(--p,0)*2.6)}
@@ -103,7 +132,8 @@ h2 em{font-weight:400}
 .atajos{opacity:calc(1 - var(--f,0)*2.4);position:absolute;left:0;right:0;bottom:22px;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:0 var(--pad)}
 .atajos button{background:none;border:0;color:var(--steel);font:500 14px var(--sans);padding:12px 4px;cursor:pointer;text-shadow:0 1px 10px rgba(4,4,5,.95);transition:color .3s}
 .atajos button:hover,.atajos button.on{color:#fff}
-@media (max-width:480px){.atajos{gap:2px 10px}.atajos button{font-size:13px;padding:12px 3px}}
+.garden .atajos button{font-family:var(--grabado);font-variant-caps:all-small-caps;font-size:16px;letter-spacing:.11em}
+@media (max-width:480px){.atajos{gap:2px 8px}.garden .atajos button{font-size:14.5px;letter-spacing:.05em;padding:12px 3px}}
 .garden.nogl{height:100vh;height:100svh}
 .garden.nogl .atajos{opacity:1}
 /* cierre: el campo entero se enciende y queda una sola invitación */
@@ -122,7 +152,7 @@ h2 em{font-weight:400}
 @media (hover:none){.pista .raton{display:none}.pista .dedo{display:inline}}
 
 /* paneles */
-dialog.panel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,6,7,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--bone);overflow-y:auto;overscroll-behavior:contain}
+dialog.panel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:repeating-linear-gradient(90deg,rgba(232,227,215,.03) 0 1px,rgba(232,227,215,0) 1px 22px),rgba(6,6,7,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--bone);overflow-y:auto;overscroll-behavior:contain}
 dialog.panel::backdrop{background:transparent}
 dialog.panel[open]{animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -172,6 +202,7 @@ button.btn{background:none;color:inherit;cursor:pointer;font-family:var(--sans)}
 .obra h3{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.4vw,60px);line-height:1}
 .obra p{color:var(--mist);max-width:560px;margin-top:10px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:32px 26px;counter-reset:paso;margin-bottom:clamp(44px,6vw,72px)}
+.steps.sin li::before{content:none}
 .steps li{counter-increment:paso;border-top:1px solid var(--bone);padding-top:16px}
 .steps li::before{content:counter(paso) ".";display:block;font-family:var(--display);font-style:italic;font-size:32px;line-height:1;margin-bottom:12px}
 .steps h3{font-size:17px;font-weight:600;margin-bottom:6px}
@@ -201,6 +232,18 @@ html[lang="en"] .marco:empty::after{content:attr(data-v-en)}
 .faq p{padding:0 40px 20px 0;color:var(--mist);font-size:16px}
 .quien{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.4vw,32px);line-height:1.25;max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
 .quien em{font-weight:400}
+/* la tarjeta: cartulina hueso, tinta negra, todo en versalitas */
+.tarjeta{position:relative;margin-top:clamp(40px,6vw,64px);width:min(100%,520px);aspect-ratio:3.5/2;background:#ECE7DB;color:#191815;font-family:var(--grabado);font-variant-caps:all-small-caps;letter-spacing:.14em;font-size:clamp(13px,3.4vw,17px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 30px 60px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.5);transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.2,.7,.2,1);background-image:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.tarjeta:hover{transform:rotate(0) translateY(-4px)}
+.tarjeta>*{position:absolute;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.tarjeta a{color:inherit;text-decoration:none}
+.tarjeta a:hover{border-bottom:1px solid currentColor}
+.t-tel{left:7%;top:10%}
+.t-casa{right:7%;top:10%;text-align:right;line-height:1.25}
+.t-casa i{display:block;font-style:normal;font-size:.8em;opacity:.75}
+.t-nombre{left:0;right:0;top:41%;text-align:center;font-size:1.5em;letter-spacing:.22em;font-weight:500}
+.t-cargo{left:0;right:0;top:57%;text-align:center;font-size:.86em;opacity:.8}
+.t-pie{left:0;right:0;bottom:9%;text-align:center;font-size:.8em;display:flex;justify-content:center;gap:1.6em;flex-wrap:wrap}
 .contact{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 32px;color:var(--steel);font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer button{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
@@ -226,6 +269,7 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
   html{scroll-behavior:auto}
   .js .emblem .base,.js .emblem .full{clip-path:none}
   .js .emblem .lt,.js .after,.js .emblem .elite{opacity:1;transform:none}
+  .js .cinto path{stroke-dashoffset:0}
   .js .go .base,.js .go .full,.js .go .lt,.js .go .after{animation:none}
   .emblem{transition:none}
   dialog.panel[open]{animation:none}
@@ -237,60 +281,69 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
 <header class="bar">
   <a class="brand" href="/" aria-label="John Greg, inicio"><b>JG</b><span>Conquer</span></a>
   <nav aria-label="Conquer">
-    <button type="button" data-open="servicios" data-en="What I do">Qué hago</button>
-    <button type="button" data-open="trabajos" data-en="Work">Trabajos</button>
-    <button type="button" data-open="proceso" data-en="How I work">Cómo trabajo</button>
+    <button type="button" data-open="servicios" data-en="What we do">Qué hacemos</button>
+    <button type="button" data-open="trabajos" data-en="Our work">Nuestros trabajos</button>
+    <button type="button" data-open="proceso" data-en="How we work">Cómo trabajamos</button>
+    <button type="button" data-open="nosotros" data-en="Who we are">Quiénes somos</button>
   </nav>
   <div class="right">
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="btn" href="https://wa.me/19709143216" data-en="Message me">Consultar</a>
+    <a class="btn" href="https://wa.me/19709143216" data-en="Message us">Consultar</a>
   </div>
 </header>
 
 <main>
+<div class="cine c-intro" data-src="intro.mp4"><video playsinline preload="none"></video><button type="button" class="btn c-son" data-en="Sound on">Con sonido</button><button type="button" class="btn c-salta" data-en="Skip">Saltar</button></div>
+<div class="portada" id="portada"><div class="pin">
 <section class="hero dark" id="inicio">
   <h1 class="sr">Conquer. Elite Designs.</h1>
   <div class="emblem" id="emblem" aria-hidden="true">
     <img class="base" src="perro-base.webp" alt="" width="1184" height="1424">
     <img class="full" src="perro.webp" alt="" width="1184" height="1424">
-    <svg viewBox="100 130 1000 1050"><path class="lt" style="--i:0" d="M237 181.8Q247.5 181.8 254.2 184.9Q260.9 188 266.1 192.1Q269.3 194.4 271 192.6Q272.6 190.8 273.3 184H276.9Q276.6 190.3 276.4 199.4Q276.3 208.5 276.3 223.5H272.6Q272 216 270.6 210Q269.1 204.1 266.3 199.5Q263.4 194.9 258.1 191.4Q254.7 189.2 251 188Q247.3 186.7 243.4 186.7Q234.3 186.7 228.5 191.7Q222.6 196.7 219.4 204.6Q216.1 212.6 214.9 222Q213.6 231.5 213.6 240.3Q213.6 249.2 214.9 258.6Q216.1 268 219.4 276Q222.6 284 228.5 289Q234.3 293.9 243.4 293.9Q247.3 293.9 251 292.6Q254.7 291.3 258.1 289.2Q266 284.3 268.7 276.1Q271.5 267.8 272.6 254.9H276.3Q276.3 270.4 276.4 279.9Q276.6 289.5 276.9 296H273.3Q272.6 289.2 271.1 287.5Q269.6 285.7 266.1 287.9Q260.3 292 253.7 295.1Q247.2 298.2 236.9 298.2Q219 298.2 205.5 291.4Q192.1 284.6 184.7 271.8Q177.2 259 177.2 240.9Q177.2 223.2 184.9 209.9Q192.6 196.7 206 189.2Q219.5 181.8 237 181.8Z"/><path class="lt" style="--i:1" d="M354.4 181.8Q372.3 181.8 385.7 188.6Q399.2 195.4 406.6 208.1Q414 220.9 414 239.1Q414 256.8 406.5 270.1Q398.9 283.3 385.3 290.8Q371.8 298.2 354.2 298.2Q336.4 298.2 322.9 291.4Q309.5 284.6 302 271.8Q294.6 259 294.6 240.9Q294.6 223.2 302.3 209.9Q310 196.7 323.4 189.2Q336.8 181.8 354.4 181.8ZM353.8 184.6Q345.9 184.6 340 191.8Q334.2 198.9 331 211.4Q327.8 223.9 327.8 240.3Q327.8 257.1 331.5 269.5Q335.1 281.9 341.3 288.6Q347.4 295.4 354.9 295.4Q362.8 295.4 368.6 288.2Q374.5 281.1 377.7 268.6Q380.8 256 380.8 239.7Q380.8 222.8 377.2 210.4Q373.5 198.1 367.4 191.4Q361.2 184.6 353.8 184.6Z"/><path class="lt" style="--i:2" d="M538.9 184V187.2Q534.1 188.1 531.7 190.5Q529.2 192.9 528.4 197.8Q527.6 202.8 527.6 211.8V296Q525.3 295.7 522.5 295.7Q519.7 295.7 516.6 296L446.5 219.4V265Q446.5 275.6 447.3 281.2Q448.2 286.8 451.6 289.3Q455 291.7 462.5 292.8V296Q459.3 295.7 454.2 295.6Q449.2 295.5 444.7 295.5Q441.3 295.5 437.6 295.6Q434 295.7 431.6 296V292.8Q436.5 291.7 438.9 289.4Q441.3 287.1 442 282.1Q442.8 277 442.8 268.2V200.8Q442.8 194.9 442 192.1Q441.3 189.4 438.8 188.4Q436.4 187.3 431.6 187.2V184Q434 184.2 437.6 184.3Q441.3 184.5 444.7 184.5Q448.7 184.5 452.5 184.3Q456.3 184.2 459.3 184L524 252.3V215Q524 204.4 523.1 198.8Q522.2 193.2 518.9 190.6Q515.6 188.1 508 187.2V184Q511.2 184.2 516.2 184.3Q521.3 184.5 525.7 184.5Q529.4 184.5 532.9 184.3Q536.5 184.2 538.9 184Z"/><path class="lt" style="--i:3" d="M672.4 290.3 675.4 291.1Q674.6 301.2 671.7 308.8Q668.9 316.4 663.8 320.2Q660.4 322.9 655 324.3Q649.6 325.7 644.1 325.7Q635.2 325.7 626.6 323.1Q618 320.5 609.3 316.6Q600.7 312.8 591.5 309Q590.6 308.7 589.5 308.3Q588.4 307.9 587.7 307.9Q584.7 309.6 581.2 310.7Q577.6 311.8 574.5 311.8Q571.3 311.8 569.2 310.7Q567 309.6 567 307.1Q567 302.2 575.7 302.2Q581.3 302.2 587.7 305Q593.8 303.4 598.1 301.5Q602.5 299.5 607 297.7Q611.6 296 618.1 295.5L618.3 298.1Q613.2 298.5 609.5 299.9Q605.8 301.2 602.1 302.8Q598.3 304.4 593.3 305.8Q606.9 306.1 616.8 306.4Q626.7 306.6 634.5 306.1Q642.3 305.6 649.4 304.2Q658.1 302.3 663.3 299.3Q668.4 296.3 672.4 290.3ZM615.3 181.8Q633.1 181.8 646.6 188.6Q660 195.4 667.5 208.1Q674.9 220.9 674.9 239.1Q674.9 256.8 667.3 270.1Q659.7 283.3 646.2 290.8Q632.7 298.2 615.1 298.2Q597.2 298.2 583.8 291.4Q570.3 284.6 562.9 271.8Q555.5 259 555.5 240.9Q555.5 223.2 563.1 209.9Q570.8 196.7 584.3 189.2Q597.7 181.8 615.3 181.8ZM614.6 184.6Q606.7 184.6 600.9 191.8Q595 198.9 591.9 211.4Q588.7 223.9 588.7 240.3Q588.7 257.1 592.3 269.5Q596 281.9 602.1 288.6Q608.3 295.4 615.7 295.4Q623.6 295.4 629.5 288.2Q635.4 281.1 638.5 268.6Q641.7 256 641.7 239.7Q641.7 222.8 638 210.4Q634.4 198.1 628.2 191.4Q622.1 184.6 614.6 184.6Z"/><path class="lt" style="--i:4" d="M795.4 184V187.2Q790.7 188.1 788.2 190.5Q785.8 192.9 785 197.8Q784.2 202.8 784.2 211.8V250Q784.2 259.8 782.9 268.5Q781.5 277.2 777.7 283.5Q773.6 290.3 765.5 294.3Q757.3 298.2 743.7 298.2Q736.4 298.2 728.4 296.6Q720.3 295.1 714 290.6Q708.6 286.7 705.8 281Q702.9 275.3 702 267.7Q701 260.1 701 250.4V200.8Q701 194.9 700.2 192.1Q699.4 189.4 697.1 188.4Q694.7 187.3 689.8 187.2V184Q694.4 184.2 701.9 184.3Q709.4 184.5 717.6 184.5Q725.8 184.5 733.4 184.3Q741 184.2 745.9 184V187.2Q740.6 187.3 737.8 188.4Q735 189.4 734.1 192.1Q733.1 194.9 733.1 200.8V265.3Q733.1 273.1 734.4 278.4Q735.6 283.7 738.1 286.8Q740.6 290 744.3 291.3Q748 292.7 752.9 292.7Q763.5 292.7 769.5 287.5Q775.5 282.4 778 273.1Q780.6 263.9 780.6 251.7V215Q780.6 204.4 779.7 198.8Q778.8 193.2 775.5 190.6Q772.2 188.1 764.6 187.2V184Q767.8 184.2 772.8 184.3Q777.9 184.5 782.3 184.5Q786 184.5 789.5 184.3Q793.1 184.2 795.4 184Z"/><path class="lt" style="--i:5" d="M897.3 184Q896.7 191.9 896.5 199.3Q896.2 206.6 896.2 210.6Q896.2 213.9 896.4 216.9Q896.5 219.9 896.7 222H893.1Q891.2 208.8 886.7 201.3Q882.3 193.8 876.4 190.7Q870.4 187.6 863.9 187.6H861.9Q857.8 187.6 855.7 188.4Q853.7 189.1 852.9 191.1Q852.2 193.2 852.2 197.6V282.4Q852.2 286.7 852.9 288.8Q853.7 290.9 855.7 291.6Q857.8 292.4 861.9 292.4H867.1Q872.3 292.4 878.1 289Q883.9 285.6 888.8 277.3Q893.7 269.1 896.2 254.9H899.9Q899.4 260.6 899.4 269.4Q899.4 273.4 899.5 280.7Q899.7 288.1 900.5 296Q892.4 295.7 882.3 295.6Q872.2 295.5 864.3 295.5Q860 295.5 853.4 295.5Q846.9 295.5 839.2 295.6Q831.5 295.7 823.7 295.8Q815.9 295.8 808.9 296V292.8Q813.8 292.5 816.2 291.6Q818.5 290.6 819.3 287.8Q820.1 284.9 820.1 279.2V200.8Q820.1 194.9 819.3 192.1Q818.5 189.4 816.1 188.4Q813.6 187.3 808.9 187.2V184Q815.9 184.2 823.7 184.2Q831.5 184.3 839.2 184.4Q846.9 184.5 853.4 184.5Q860 184.5 864.3 184.5Q871.5 184.5 880.8 184.4Q890 184.3 897.3 184ZM874.4 238.1Q874.4 238.1 874.4 239.7Q874.4 241.3 874.4 241.3H847.5Q847.5 241.3 847.5 239.7Q847.5 238.1 847.5 238.1ZM879 217.2Q878.3 226.2 878.4 231Q878.5 235.7 878.5 239.7Q878.5 243.6 878.7 248.4Q878.8 253.1 879.4 262.1H875.8Q874.9 256.3 871.9 251.5Q869 246.8 864.4 244Q859.8 241.3 853.8 241.3V238.1Q858.2 238.1 861.9 236.2Q865.5 234.3 868.3 231.1Q871.1 228 872.9 224.3Q874.7 220.7 875.3 217.2Z"/><path class="lt" style="--i:6" d="M918.8 184Q923.4 184.2 930.9 184.3Q938.5 184.5 946 184.5Q954 184.5 961.2 184.3Q968.5 184.2 971.5 184.2Q987.6 184.2 998.2 187.2Q1008.7 190.2 1013.9 196.3Q1019.1 202.4 1019.1 211.7Q1019.1 217.5 1016.8 223.1Q1014.4 228.6 1008.7 233.1Q1003 237.6 993.1 240.2Q983.2 242.8 968 242.8H952.8V239.7H966.5Q974.5 239.7 978.7 236.1Q982.9 232.6 984.4 226.6Q985.9 220.7 985.9 213.4Q985.9 200.9 982.5 194Q979.1 187.2 970.7 187.2Q965.3 187.2 963.8 189.9Q962.2 192.5 962.2 200.8V279.2Q962.2 284.9 963.1 287.8Q963.9 290.6 966.3 291.6Q968.7 292.5 973.4 292.8V296Q968.8 295.7 961.6 295.6Q954.4 295.5 947 295.5Q938.5 295.5 930.9 295.6Q923.4 295.7 918.8 296V292.8Q923.7 292.5 926.1 291.6Q928.5 290.6 929.3 287.8Q930.1 284.9 930.1 279.2V200.8Q930.1 194.9 929.3 192.1Q928.5 189.4 926 188.4Q923.6 187.3 918.8 187.2ZM951.9 240.2Q957.6 240.3 962.7 240.8Q967.7 241.3 972 241.7Q976.3 242.1 979.3 242.2Q996.2 243 1004.7 248.1Q1013.1 253.1 1015 262.9L1018.3 279.4Q1019.6 285.2 1021.2 287.5Q1022.8 289.7 1025.5 289.7Q1027 289.7 1028.1 289.2Q1029.3 288.7 1030.4 287.6L1032.4 289.7Q1027.5 294.6 1021.7 296.4Q1016 298.2 1008.7 298.2Q998.4 298.2 992.1 294.5Q985.8 290.8 984.3 281.1L982 265.3Q981 258.8 979.6 253.8Q978.2 248.7 975.8 245.8Q973.4 242.8 969.3 242.8H952.2Z"/></svg>
+    <svg viewBox="100 130 1000 1050"><path class="lt" style="--i:0" d="M237 181.8Q247.5 181.8 254.2 184.9Q260.9 188 266.1 192.1Q269.3 194.4 271 192.6Q272.6 190.8 273.3 184H276.9Q276.6 190.3 276.4 199.4Q276.3 208.5 276.3 223.5H272.6Q272 216 270.6 210Q269.1 204.1 266.3 199.5Q263.4 194.9 258.1 191.4Q254.7 189.2 251 188Q247.3 186.7 243.4 186.7Q234.3 186.7 228.5 191.7Q222.6 196.7 219.4 204.6Q216.1 212.6 214.9 222Q213.6 231.5 213.6 240.3Q213.6 249.2 214.9 258.6Q216.1 268 219.4 276Q222.6 284 228.5 289Q234.3 293.9 243.4 293.9Q247.3 293.9 251 292.6Q254.7 291.3 258.1 289.2Q266 284.3 268.7 276.1Q271.5 267.8 272.6 254.9H276.3Q276.3 270.4 276.4 279.9Q276.6 289.5 276.9 296H273.3Q272.6 289.2 271.1 287.5Q269.6 285.7 266.1 287.9Q260.3 292 253.7 295.1Q247.2 298.2 236.9 298.2Q219 298.2 205.5 291.4Q192.1 284.6 184.7 271.8Q177.2 259 177.2 240.9Q177.2 223.2 184.9 209.9Q192.6 196.7 206 189.2Q219.5 181.8 237 181.8Z"/><path class="lt" style="--i:1" d="M354.4 181.8Q372.3 181.8 385.7 188.6Q399.2 195.4 406.6 208.1Q414 220.9 414 239.1Q414 256.8 406.5 270.1Q398.9 283.3 385.3 290.8Q371.8 298.2 354.2 298.2Q336.4 298.2 322.9 291.4Q309.5 284.6 302 271.8Q294.6 259 294.6 240.9Q294.6 223.2 302.3 209.9Q310 196.7 323.4 189.2Q336.8 181.8 354.4 181.8ZM353.8 184.6Q345.9 184.6 340 191.8Q334.2 198.9 331 211.4Q327.8 223.9 327.8 240.3Q327.8 257.1 331.5 269.5Q335.1 281.9 341.3 288.6Q347.4 295.4 354.9 295.4Q362.8 295.4 368.6 288.2Q374.5 281.1 377.7 268.6Q380.8 256 380.8 239.7Q380.8 222.8 377.2 210.4Q373.5 198.1 367.4 191.4Q361.2 184.6 353.8 184.6Z"/><path class="lt" style="--i:2" d="M538.9 184V187.2Q534.1 188.1 531.7 190.5Q529.2 192.9 528.4 197.8Q527.6 202.8 527.6 211.8V296Q525.3 295.7 522.5 295.7Q519.7 295.7 516.6 296L446.5 219.4V265Q446.5 275.6 447.3 281.2Q448.2 286.8 451.6 289.3Q455 291.7 462.5 292.8V296Q459.3 295.7 454.2 295.6Q449.2 295.5 444.7 295.5Q441.3 295.5 437.6 295.6Q434 295.7 431.6 296V292.8Q436.5 291.7 438.9 289.4Q441.3 287.1 442 282.1Q442.8 277 442.8 268.2V200.8Q442.8 194.9 442 192.1Q441.3 189.4 438.8 188.4Q436.4 187.3 431.6 187.2V184Q434 184.2 437.6 184.3Q441.3 184.5 444.7 184.5Q448.7 184.5 452.5 184.3Q456.3 184.2 459.3 184L524 252.3V215Q524 204.4 523.1 198.8Q522.2 193.2 518.9 190.6Q515.6 188.1 508 187.2V184Q511.2 184.2 516.2 184.3Q521.3 184.5 525.7 184.5Q529.4 184.5 532.9 184.3Q536.5 184.2 538.9 184Z"/><path class="lt" style="--i:3" d="M672.4 290.3 675.4 291.1Q674.6 301.2 671.7 308.8Q668.9 316.4 663.8 320.2Q660.4 322.9 655 324.3Q649.6 325.7 644.1 325.7Q635.2 325.7 626.6 323.1Q618 320.5 609.3 316.6Q600.7 312.8 591.5 309Q590.6 308.7 589.5 308.3Q588.4 307.9 587.7 307.9Q584.7 309.6 581.2 310.7Q577.6 311.8 574.5 311.8Q571.3 311.8 569.2 310.7Q567 309.6 567 307.1Q567 302.2 575.7 302.2Q581.3 302.2 587.7 305Q593.8 303.4 598.1 301.5Q602.5 299.5 607 297.7Q611.6 296 618.1 295.5L618.3 298.1Q613.2 298.5 609.5 299.9Q605.8 301.2 602.1 302.8Q598.3 304.4 593.3 305.8Q606.9 306.1 616.8 306.4Q626.7 306.6 634.5 306.1Q642.3 305.6 649.4 304.2Q658.1 302.3 663.3 299.3Q668.4 296.3 672.4 290.3ZM615.3 181.8Q633.1 181.8 646.6 188.6Q660 195.4 667.5 208.1Q674.9 220.9 674.9 239.1Q674.9 256.8 667.3 270.1Q659.7 283.3 646.2 290.8Q632.7 298.2 615.1 298.2Q597.2 298.2 583.8 291.4Q570.3 284.6 562.9 271.8Q555.5 259 555.5 240.9Q555.5 223.2 563.1 209.9Q570.8 196.7 584.3 189.2Q597.7 181.8 615.3 181.8ZM614.6 184.6Q606.7 184.6 600.9 191.8Q595 198.9 591.9 211.4Q588.7 223.9 588.7 240.3Q588.7 257.1 592.3 269.5Q596 281.9 602.1 288.6Q608.3 295.4 615.7 295.4Q623.6 295.4 629.5 288.2Q635.4 281.1 638.5 268.6Q641.7 256 641.7 239.7Q641.7 222.8 638 210.4Q634.4 198.1 628.2 191.4Q622.1 184.6 614.6 184.6Z"/><path class="lt" style="--i:4" d="M795.4 184V187.2Q790.7 188.1 788.2 190.5Q785.8 192.9 785 197.8Q784.2 202.8 784.2 211.8V250Q784.2 259.8 782.9 268.5Q781.5 277.2 777.7 283.5Q773.6 290.3 765.5 294.3Q757.3 298.2 743.7 298.2Q736.4 298.2 728.4 296.6Q720.3 295.1 714 290.6Q708.6 286.7 705.8 281Q702.9 275.3 702 267.7Q701 260.1 701 250.4V200.8Q701 194.9 700.2 192.1Q699.4 189.4 697.1 188.4Q694.7 187.3 689.8 187.2V184Q694.4 184.2 701.9 184.3Q709.4 184.5 717.6 184.5Q725.8 184.5 733.4 184.3Q741 184.2 745.9 184V187.2Q740.6 187.3 737.8 188.4Q735 189.4 734.1 192.1Q733.1 194.9 733.1 200.8V265.3Q733.1 273.1 734.4 278.4Q735.6 283.7 738.1 286.8Q740.6 290 744.3 291.3Q748 292.7 752.9 292.7Q763.5 292.7 769.5 287.5Q775.5 282.4 778 273.1Q780.6 263.9 780.6 251.7V215Q780.6 204.4 779.7 198.8Q778.8 193.2 775.5 190.6Q772.2 188.1 764.6 187.2V184Q767.8 184.2 772.8 184.3Q777.9 184.5 782.3 184.5Q786 184.5 789.5 184.3Q793.1 184.2 795.4 184Z"/><path class="lt" style="--i:5" d="M897.3 184Q896.7 191.9 896.5 199.3Q896.2 206.6 896.2 210.6Q896.2 213.9 896.4 216.9Q896.5 219.9 896.7 222H893.1Q891.2 208.8 886.7 201.3Q882.3 193.8 876.4 190.7Q870.4 187.6 863.9 187.6H861.9Q857.8 187.6 855.7 188.4Q853.7 189.1 852.9 191.1Q852.2 193.2 852.2 197.6V282.4Q852.2 286.7 852.9 288.8Q853.7 290.9 855.7 291.6Q857.8 292.4 861.9 292.4H867.1Q872.3 292.4 878.1 289Q883.9 285.6 888.8 277.3Q893.7 269.1 896.2 254.9H899.9Q899.4 260.6 899.4 269.4Q899.4 273.4 899.5 280.7Q899.7 288.1 900.5 296Q892.4 295.7 882.3 295.6Q872.2 295.5 864.3 295.5Q860 295.5 853.4 295.5Q846.9 295.5 839.2 295.6Q831.5 295.7 823.7 295.8Q815.9 295.8 808.9 296V292.8Q813.8 292.5 816.2 291.6Q818.5 290.6 819.3 287.8Q820.1 284.9 820.1 279.2V200.8Q820.1 194.9 819.3 192.1Q818.5 189.4 816.1 188.4Q813.6 187.3 808.9 187.2V184Q815.9 184.2 823.7 184.2Q831.5 184.3 839.2 184.4Q846.9 184.5 853.4 184.5Q860 184.5 864.3 184.5Q871.5 184.5 880.8 184.4Q890 184.3 897.3 184ZM874.4 238.1Q874.4 238.1 874.4 239.7Q874.4 241.3 874.4 241.3H847.5Q847.5 241.3 847.5 239.7Q847.5 238.1 847.5 238.1ZM879 217.2Q878.3 226.2 878.4 231Q878.5 235.7 878.5 239.7Q878.5 243.6 878.7 248.4Q878.8 253.1 879.4 262.1H875.8Q874.9 256.3 871.9 251.5Q869 246.8 864.4 244Q859.8 241.3 853.8 241.3V238.1Q858.2 238.1 861.9 236.2Q865.5 234.3 868.3 231.1Q871.1 228 872.9 224.3Q874.7 220.7 875.3 217.2Z"/><path class="lt" style="--i:6" d="M918.8 184Q923.4 184.2 930.9 184.3Q938.5 184.5 946 184.5Q954 184.5 961.2 184.3Q968.5 184.2 971.5 184.2Q987.6 184.2 998.2 187.2Q1008.7 190.2 1013.9 196.3Q1019.1 202.4 1019.1 211.7Q1019.1 217.5 1016.8 223.1Q1014.4 228.6 1008.7 233.1Q1003 237.6 993.1 240.2Q983.2 242.8 968 242.8H952.8V239.7H966.5Q974.5 239.7 978.7 236.1Q982.9 232.6 984.4 226.6Q985.9 220.7 985.9 213.4Q985.9 200.9 982.5 194Q979.1 187.2 970.7 187.2Q965.3 187.2 963.8 189.9Q962.2 192.5 962.2 200.8V279.2Q962.2 284.9 963.1 287.8Q963.9 290.6 966.3 291.6Q968.7 292.5 973.4 292.8V296Q968.8 295.7 961.6 295.6Q954.4 295.5 947 295.5Q938.5 295.5 930.9 295.6Q923.4 295.7 918.8 296V292.8Q923.7 292.5 926.1 291.6Q928.5 290.6 929.3 287.8Q930.1 284.9 930.1 279.2V200.8Q930.1 194.9 929.3 192.1Q928.5 189.4 926 188.4Q923.6 187.3 918.8 187.2ZM951.9 240.2Q957.6 240.3 962.7 240.8Q967.7 241.3 972 241.7Q976.3 242.1 979.3 242.2Q996.2 243 1004.7 248.1Q1013.1 253.1 1015 262.9L1018.3 279.4Q1019.6 285.2 1021.2 287.5Q1022.8 289.7 1025.5 289.7Q1027 289.7 1028.1 289.2Q1029.3 288.7 1030.4 287.6L1032.4 289.7Q1027.5 294.6 1021.7 296.4Q1016 298.2 1008.7 298.2Q998.4 298.2 992.1 294.5Q985.8 290.8 984.3 281.1L982 265.3Q981 258.8 979.6 253.8Q978.2 248.7 975.8 245.8Q973.4 242.8 969.3 242.8H952.2Z"/><g class="cinto" fill="none" stroke="#E8E3D7" stroke-linecap="round"><path pathLength="1" stroke-width="6" d="M606 316A322 374 0 0 1 606 1064"/><path pathLength="1" stroke-width="6" d="M606 316A322 374 0 0 0 606 1064"/><path pathLength="1" stroke-width="2" d="M606 331A307 359 0 0 1 606 1049"/><path pathLength="1" stroke-width="2" d="M606 331A307 359 0 0 0 606 1049"/></g></svg>
     <canvas class="elite" id="elite"></canvas>
   </div>
   <div class="after">
     <p class="lede" data-en="Branding, 3D websites, content and social media for Miami businesses. In Spanish and English, with a fixed deadline.">Branding, sitios web en 3D, contenido y redes para negocios de Miami. En español y en inglés, con plazo fijo.</p>
     <div class="actions">
-      <a class="btn fill" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a>
+      <a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
       <button type="button" class="btn" data-open="trabajos" data-en="See the work">Ver los trabajos</button>
     </div>
   </div>
 </section>
+<svg class="gota" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path id="gota-l" d=""/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="derrite" clipPathUnits="objectBoundingBox"><path id="derrite-p" d="M0 0H1V1H0Z"/></clipPath></defs></svg>
+</div></div>
 
 <section class="garden dark" id="jardin">
   <div class="stick">
     <canvas aria-hidden="true"></canvas>
     <div class="gcopy">
       <h2 data-en="&lt;span&gt;First impressions&lt;/span&gt;&lt;em&gt;can be conquered too.&lt;/em&gt;"><span>La primera impresión</span><em>también se conquista.</em></h2>
-      <p data-en="Scroll down and walk through what I do, stop by stop.">Baja y recorre lo que hago, parada por parada.</p>
+      <p data-en="Scroll down and walk through what we do, stop by stop.">Baja y recorre lo que hacemos, parada por parada.</p>
       <p class="pista"><span class="raton" data-en="Move the cursor and the field lights up.">Mueve el cursor y el campo se enciende.</span><span class="dedo" data-en="Slide your finger and the field lights up.">Pasa el dedo y el campo se enciende.</span></p>
     </div>
-    <button type="button" class="rama" data-open="servicios"><strong data-en="What I do">Qué hago</strong><span class="rd" data-en="Branding, websites, content and social media. Each one with its price.">Branding, sitios web, contenido y redes. Cada cosa con su precio.</span><span class="rv" data-en="See services and prices">Ver servicios y precios</span></button>
-    <button type="button" class="rama" data-open="trabajos"><strong data-en="Work">Trabajos</strong><span class="rd" data-en="Three sites you can open right now.">Tres sitios que puedes abrir ahora.</span><span class="rv" data-en="See the work">Ver los trabajos</span></button>
-    <button type="button" class="rama" data-open="proceso"><strong data-en="How I work">Cómo trabajo</strong><span class="rd" data-en="Five steps, ten business days.">Cinco pasos, diez días hábiles.</span><span class="rv" data-en="See the process">Ver el proceso</span></button>
-    <button type="button" class="rama" data-open="hablemos"><strong data-en="Let's talk">Hablemos</strong><span class="rd" data-en="I'll record a 90-second video with what I would change on your site.">Te grabo un video de 90 segundos con lo que cambiaría en tu sitio.</span><span class="rv" data-en="Ask for the video">Pedir el video</span></button>
+    <button type="button" class="rama" data-open="servicios"><strong data-en="What we do">Qué hacemos</strong><span class="rd" data-en="Branding, websites, content and social media. Each one with its price.">Branding, sitios web, contenido y redes. Cada cosa con su precio.</span><span class="rv" data-en="See services and prices">Ver servicios y precios</span></button>
+    <button type="button" class="rama" data-open="trabajos"><strong data-en="Our work">Nuestros trabajos</strong><span class="rd" data-en="Three sites you can open right now.">Tres sitios que puedes abrir ahora.</span><span class="rv" data-en="See the work">Ver los trabajos</span></button>
+    <button type="button" class="rama" data-open="proceso"><strong data-en="How we work">Cómo trabajamos</strong><span class="rd" data-en="Five steps, ten business days.">Cinco pasos, diez días hábiles.</span><span class="rv" data-en="See the process">Ver el proceso</span></button>
+    <button type="button" class="rama" data-open="nosotros"><strong data-en="Who we are">Quiénes somos</strong><span class="rd" data-en="A design studio in Miami, led by a graphic designer.">Un estudio de diseño en Miami, dirigido por un diseñador gráfico.</span><span class="rv" data-en="Meet Conquer">Conocer Conquer</span></button>
+    <button type="button" class="rama" data-open="hablemos"><strong data-en="Let's talk">Hablemos</strong><span class="rd" data-en="We'll record a 90-second video with what we would change on your site.">Te grabamos un video de 90 segundos con lo que cambiaríamos en tu sitio.</span><span class="rv" data-en="Ask for the video">Pedir el video</span></button>
+    <div class="cine c-fin" data-src="final.mp4" data-src-v="final-v.mp4"><video muted loop playsinline preload="none"></video></div>
     <div class="final">
-      <h2 data-en="&lt;span&gt;The field is already lit.&lt;/span&gt;&lt;em&gt;Your business is next.&lt;/em&gt;"><span>El campo ya está encendido.</span><em>Falta tu negocio.</em></h2>
-      <p data-en="Message me and I'll record a 90-second video with what I would change on your site.">Escríbeme y te grabo un video de 90 segundos con lo que cambiaría en tu sitio.</p>
+      <h2 data-en="&lt;span&gt;Conquer.&lt;/span&gt;&lt;em&gt;It's time you conquer.&lt;/em&gt;"><span>Conquer.</span><em>Es tu hora de conquistar.</em></h2>
+      <p data-en="Message us and we'll record a 90-second video with what we would change on your site.">Escríbenos y te grabamos un video de 90 segundos con lo que cambiaríamos en tu sitio.</p>
       <div class="actions">
-        <a class="btn fill" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a>
+        <a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
         <button type="button" class="btn" data-open="servicios" data-en="See services and prices">Ver servicios y precios</button>
       </div>
     </div>
     <div class="atajos">
-      <button type="button" data-open="servicios" data-en="What I do">Qué hago</button>
+      <button type="button" data-open="servicios" data-en="Services">Servicios</button>
       <button type="button" data-open="trabajos" data-en="Work">Trabajos</button>
-      <button type="button" data-open="proceso" data-en="How I work">Cómo trabajo</button>
+      <button type="button" data-open="proceso" data-en="Process">Proceso</button>
+      <button type="button" data-open="nosotros" data-en="About">Nosotros</button>
       <button type="button" data-open="hablemos" data-en="Let's talk">Hablemos</button>
     </div>
   </div>
@@ -300,68 +353,84 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
 <dialog class="panel" id="panel" aria-label="Conquer">
   <div class="pbar">
     <button type="button" id="atras"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span id="atras-t">Volver</span></button>
-    <a class="btn fill" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a>
+    <a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
   </div>
   <div class="pbody">
 
     <section class="view" data-view="servicios" hidden>
-      <h2 data-en="What I do">Qué hago</h2>
+      <h2 data-en="What we do">Qué hacemos</h2>
       <p class="intro" data-en="Four things. Pick one and you'll see only that, with its price.">Cuatro cosas. Elige una y ves solo eso, con su precio.</p>
       <div class="elige">
         <button type="button" data-go="marca"><b data-en="Branding">Branding</b><i data-en="Logo, brand identity and graphic design for social media and print.">Logo, identidad de marca y diseño gráfico para redes e impresos.</i><em data-en="from $120">desde $120</em></button>
         <button type="button" data-go="web"><b data-en="Websites">Sitios web</b><i data-en="From a single page to a site built around a 3D scene.">Desde una sola página hasta un sitio alrededor de una escena 3D.</i><em data-en="from $1,200">desde $1,200</em></button>
-        <button type="button" data-go="contenido"><b data-en="Content">Contenido</b><i data-en="Reels, photos and event coverage, filmed by me or by you.">Reels, fotos y cobertura de eventos, grabado por mí o por ti.</i><em data-en="from $60">desde $60</em></button>
+        <button type="button" data-go="contenido"><b data-en="Content">Contenido</b><i data-en="Reels, photos and event coverage, filmed by us or by you.">Reels, fotos y cobertura de eventos, grabado por nosotros o por ti.</i><em data-en="from $60">desde $60</em></button>
         <button type="button" data-go="redes"><b data-en="Social media">Redes</b><i data-en="Someone running your accounts every month.">Alguien que lleva tus cuentas cada mes.</i><em data-en="from $250">desde $250</em></button>
       </div>
     </section>
 
     <section class="view" data-view="marca" data-parent="servicios" hidden>
-      <p class="miga" data-en="What I do">Qué hago</p>
+      <p class="miga" data-en="What we do">Qué hacemos</p>
       <h2 data-en="Branding">Branding</h2>
-      <p class="intro" data-en="Graphic design is where I started. Prices are starting points.">El diseño gráfico es de donde vengo. Los precios son de partida.</p>
+      <p class="intro" data-en="Graphic design is where we started. Prices are starting points.">El diseño gráfico es de donde venimos. Los precios son de partida.</p>
       <ul class="oferta">
         <li><h3 data-en="Logo">Logo</h3><span class="d" data-en="Main logo, secondary version and icon, delivered as vectors.">Logo principal, versión secundaria e ícono, entregados en vector.</span><span class="pq" data-en="For businesses that are opening or using a logo made in a hurry.">Para negocios que abren o que usan un logo hecho a la carrera.</span><span class="p">$450<small data-en="one-time payment">pago único</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Brand identity">Identidad de marca</h3><span class="d" data-en="Logo, color palette, typefaces and a usage guide so everything looks the same.">Logo, paleta de color, tipografías y una guía de uso para que todo se vea igual.</span><span class="pq" data-en="For brands that already sell and look different everywhere.">Para marcas que ya venden y se ven distintas en cada lugar.</span><span class="p">$950<small data-en="one-time payment">pago único</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Social media design">Diseño para redes</h3><span class="d" data-en="10 posts designed with your brand, ready to publish.">10 publicaciones diseñadas con tu marca, listas para subir.</span><span class="pq" data-en="For people who post often and want their profile to look like one brand.">Para quien publica seguido y quiere que su perfil se vea de una sola marca.</span><span class="p">$250<small data-en="per pack">por paquete</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Visual design">Diseño visual</h3><span class="d" data-en="Flyers, menus, cards, packaging and product mockups.">Flyers, menús, tarjetas, empaques y mockups de producto.</span><span class="pq" data-en="For a single piece that has to come out right the first time.">Para una pieza suelta que tiene que salir bien a la primera.</span><span class="p">$120<small data-en="per piece, from">por pieza, desde</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
       </ul>
+      <h4 data-en="How it works">Cómo funciona</h4>
+      <ol class="steps">
+        <li><h3 data-en="Call">Llamada</h3><p data-en="You tell us about your business, who you sell to and which brands you like.">Nos cuentas tu negocio, a quién le vendes y qué marcas te gustan.</p></li>
+        <li><h3 data-en="Direction">Dirección</h3><p data-en="We show you the visual direction before drawing the logo.">Te mostramos el rumbo visual antes de dibujar el logo.</p></li>
+        <li><h3 data-en="Design">Diseño</h3><p data-en="We develop the proposal and refine it with you.">Trabajamos la propuesta y la ajustamos contigo.</p></li>
+        <li><h3 data-en="Delivery">Entrega</h3><p data-en="You receive the files ready for print, web and social media.">Recibes los archivos listos para imprenta, web y redes.</p></li>
+      </ol>
     </section>
 
     <section class="view" data-view="web" data-parent="servicios" hidden>
-      <p class="miga" data-en="What I do">Qué hago</p>
+      <p class="miga" data-en="What we do">Qué hacemos</p>
       <h2 data-en="Websites">Sitios web</h2>
-      <p class="intro" data-en="One fixed price for each kind of site. I write the copy after a 15-minute call, and you approve the home page first.">Un precio fijo para cada tipo de sitio. Los textos los escribo yo a partir de una llamada de 15 minutos, y apruebas primero la portada.</p>
+      <p class="intro" data-en="One fixed price for each kind of site. We write the copy after a 15-minute call, and you approve the home page first.">Un precio fijo para cada tipo de sitio. Los textos los escribimos nosotros a partir de una llamada de 15 minutos, y apruebas primero la portada.</p>
       <div class="oferta">
         <details><summary><h3>Signature 3D</h3><span class="d" data-en="A site built around a 3D scene made for your business.">Un sitio alrededor de una escena 3D hecha para tu negocio.</span><span class="pq" data-en="For brands that sell on image and want their site to be what people talk about.">Para marcas que venden por imagen y quieren que su sitio sea lo que la gente comenta.</span><span class="p">$6,500<small data-en="from">desde</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <ul class="mas"><li data-en="A 3D model of your product or your work, made in Blender">Modelo 3D de tu producto o de tu trabajo, hecho en Blender</li><li data-en="Animation tied to the scroll, on desktop and phone">Animación ligada al scroll, en escritorio y celular</li><li data-en="Spanish and English, tap to call and WhatsApp">Español e inglés, clic para llamar y WhatsApp</li></ul></details>
+          <ul class="mas"><li data-en="A 3D model of your product or your work, made in Blender">Modelo 3D de tu producto o de tu trabajo, hecho en Blender</li><li data-en="Animation tied to the scroll, on desktop and phone">Animación ligada al scroll, en escritorio y celular</li><li data-en="Spanish and English, tap to call and WhatsApp">Español e inglés, clic para llamar y WhatsApp</li></ul>
+      <p class="intro" style="margin-top:8px"><button type="button" class="btn" data-open="proceso" data-en="See how a site gets made">Ver cómo se hace un sitio</button></p></details>
         <details><summary><h3 data-en="Conquer Site">Sitio Conquer</h3><span class="d" data-en="A business with several services.">Un negocio con varios servicios.</span><span class="pq" data-en="For businesses with several services that rely on Instagram or an old site today.">Para negocios con varios servicios que hoy dependen de Instagram o de un sitio viejo.</span><span class="p">$2,800<small data-en="founder price: $1,800">precio de fundador: $1,800</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
           <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="Up to 6 pages, one page per main service, optimized Google Business Profile.">Hasta 6 páginas, una por servicio principal, Google Business Profile optimizado.</dd></div><div><dt data-en="Delivery">Entrega</dt><dd data-en="10 business days">10 días hábiles</dd></div><div><dt data-en="Revisions">Revisiones</dt><dd data-en="2 rounds">2 rondas</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
         <details><summary><h3>Landing Conquer</h3><span class="d" data-en="One service or one campaign.">Un servicio o una campaña.</span><span class="pq" data-en="For launching one service, a promotion or an ad campaign.">Para lanzar un servicio, una promoción o una campaña de anuncios.</span><span class="p">$1,200<small data-en="founder price: $750">precio de fundador: $750</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
           <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="One long page, tap to call and WhatsApp, form, Spanish and English, analytics.">Una página larga, clic para llamar y WhatsApp, formulario, español e inglés, analítica.</dd></div><div><dt data-en="Delivery">Entrega</dt><dd data-en="5 business days">5 días hábiles</dd></div><div><dt data-en="Revisions">Revisiones</dt><dd data-en="1 round">1 ronda</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
         <details><summary><h3 data-en="Site &lt;i class=&quot;mas&quot;&gt;+&lt;/i&gt; Growth">Sitio <i class="mas">+</i> Crecimiento</h3><span class="d" data-en="Someone handles it every month.">Alguien se encarga cada mes.</span><span class="pq" data-en="For owners who don't want to touch the site again after launch.">Para dueños que no quieren volver a tocar el sitio después de lanzarlo.</span><span class="p">$2,800<small data-en="+ $397 a month">+ $397 al mes</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
           <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="The Conquer Site plus monthly changes, an automatic reply to every lead, review requests and a monthly report.">El Sitio Conquer más cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.</dd></div><div><dt data-en="Delivery">Entrega</dt><dd data-en="10 business days, then monthly">10 días hábiles, luego mensual</dd></div><div><dt data-en="Revisions">Revisiones</dt><dd data-en="2 rounds, plus 2 hours of changes a month">2 rondas, más 2 horas de cambios al mes</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
-        <details><summary><h3 data-en="Site care">Mantenimiento de sitio</h3><span class="d" data-en="You already have a site. I keep it up to date.">Ya tienes sitio. Yo lo mantengo al día.</span><span class="pq" data-en="For businesses that already have a site and nobody to update it.">Para negocios que ya tienen sitio y nadie que lo actualice.</span><span class="p">$397<small data-en="a month">al mes</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="Monthly changes, an automatic reply to every lead, review requests and a monthly report.">Cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.</dd></div><div><dt data-en="Changes">Cambios</dt><dd data-en="2 hours a month">2 horas al mes</dd></div><div><dt data-en="If I didn't build it">Si no lo hice yo</dt><dd data-en="I review your site first and tell you if I can take it on.">Primero reviso tu sitio y te digo si lo puedo tomar.</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
+        <details><summary><h3 data-en="Site care">Mantenimiento de sitio</h3><span class="d" data-en="You already have a site. We keep it up to date.">Ya tienes sitio. Nosotros lo mantenemos al día.</span><span class="pq" data-en="For businesses that already have a site and nobody to update it.">Para negocios que ya tienen sitio y nadie que lo actualice.</span><span class="p">$397<small data-en="a month">al mes</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
+          <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="Monthly changes, an automatic reply to every lead, review requests and a monthly report.">Cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.</dd></div><div><dt data-en="Changes">Cambios</dt><dd data-en="2 hours a month">2 horas al mes</dd></div><div><dt data-en="If we didn't build it">Si no lo hicimos nosotros</dt><dd data-en="We review your site first and tell you if we can take it on.">Primero revisamos tu sitio y te decimos si lo podemos tomar.</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
       </div>
-      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a><button type="button" class="btn" data-open="trabajos" data-en="See three sites I built">Ver tres sitios hechos</button></div>
+      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a><button type="button" class="btn" data-open="trabajos" data-en="See three sites we built">Ver tres sitios hechos</button></div>
     </section>
 
     <section class="view" data-view="contenido" data-parent="servicios" hidden>
-      <p class="miga" data-en="What I do">Qué hago</p>
+      <p class="miga" data-en="What we do">Qué hacemos</p>
       <h2 data-en="Content">Contenido</h2>
       <p class="intro" data-en="Prices are starting points; the final one depends on how much we film.">Los precios son de partida; el final depende de cuánto grabemos.</p>
       <ul class="oferta">
         <li><h3 data-en="Monthly content">Contenido mensual</h3><span class="d" data-en="One shoot a month, 8 reels and 15 edited photos.">Una sesión de grabación al mes, 8 reels y 15 fotos editadas.</span><span class="pq" data-en="For businesses with a location that need a month of content from one shoot.">Para negocios con local que necesitan un mes de contenido en una sola grabación.</span><span class="p">$1,200<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Personal brand">Marca personal</h3><span class="d" data-en="A lifestyle shoot, 6 reels and the month's content guide.">Sesión de estilo de vida, 6 reels y la guía de contenido del mes.</span><span class="pq" data-en="For professionals who are the face of their business: realtors, coaches, stylists.">Para profesionales que son la cara de su negocio: realtors, coaches, estilistas.</span><span class="p">$900<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Remote content">Contenido remoto</h3><span class="d" data-en="You film. I bring the ideas, the scripts and the editing for 8 videos.">Tú grabas. Yo pongo las ideas, los guiones y la edición de 8 videos.</span><span class="pq" data-en="For people who already film on their phone and have no time to edit.">Para quien ya graba con su teléfono y no tiene tiempo de editar.</span><span class="p">$600<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
+        <li><h3 data-en="Remote content">Contenido remoto</h3><span class="d" data-en="You film. We bring the ideas, the scripts and the editing for 8 videos.">Tú grabas. Nosotros ponemos las ideas, los guiones y la edición de 8 videos.</span><span class="pq" data-en="For people who already film on their phone and have no time to edit.">Para quien ya graba con su teléfono y no tiene tiempo de editar.</span><span class="p">$600<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Event coverage">Cobertura de eventos</h3><span class="d" data-en="Photo and video for up to 3 hours, a recap reel and an edited gallery.">Foto y video hasta 3 horas, un reel resumen y galería editada.</span><span class="pq" data-en="For openings, launches and events that only happen once.">Para inauguraciones, lanzamientos y eventos que solo pasan una vez.</span><span class="p">$450<small data-en="per event">por evento</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Video editing">Edición de video</h3><span class="d" data-en="A short video with captions, music and cover.">Video corto con subtítulos, música y portada.</span><span class="pq" data-en="For people with saved footage who want it published properly.">Para quien tiene videos guardados y quiere publicarlos bien.</span><span class="p">$60<small data-en="per video">por video</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
       </ul>
-      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a></div>
+      <h4 data-en="How it works">Cómo funciona</h4>
+      <ol class="steps">
+        <li><h3 data-en="Plan">Plan</h3><p data-en="We define the month's topics and the shot list with you.">Definimos contigo los temas del mes y la lista de tomas.</p></li>
+        <li><h3 data-en="Shoot">Grabación</h3><p data-en="We come to your business, or you send us what you filmed.">Vamos a tu negocio, o nos mandas lo que grabaste.</p></li>
+        <li><h3 data-en="Editing">Edición</h3><p data-en="We cut, add subtitles, music and your brand.">Cortamos, ponemos subtítulos, música y tu marca.</p></li>
+        <li><h3 data-en="Review">Revisión</h3><p data-en="You see everything before it goes out and ask for changes.">Ves todo antes de publicar y pides cambios.</p></li>
+        <li><h3 data-en="Delivery">Entrega</h3><p data-en="It arrives in a folder, in each network's format.">Te llega en una carpeta, en el formato de cada red.</p></li>
+      </ol>
+      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a></div>
     </section>
 
     <section class="view" data-view="redes" data-parent="servicios" hidden>
-      <p class="miga" data-en="What I do">Qué hago</p>
+      <p class="miga" data-en="What we do">Qué hacemos</p>
       <h2 data-en="Social media">Redes</h2>
       <p class="intro" data-en="Prices are starting points.">Los precios son de partida.</p>
       <ul class="oferta">
@@ -369,11 +438,19 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
         <li><h3 data-en="Creative direction">Dirección creativa</h3><span class="d" data-en="Concept, moodboard and visual guide for a launch or a campaign.">Concepto, moodboard y guía visual para un lanzamiento o una campaña.</span><span class="pq" data-en="For brands about to launch something that need everything to look like one piece.">Para marcas que van a lanzar algo y necesitan que todo se vea de una sola pieza.</span><span class="p">$500<small data-en="per project">por proyecto</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
         <li><h3 data-en="Instagram optimization">Optimización de Instagram</h3><span class="d" data-en="Bio, highlights, link and 9 templates.">Bio, destacados, enlace y 9 plantillas.</span><span class="pq" data-en="For profiles that get visits but no messages.">Para perfiles que reciben visitas pero no mensajes.</span><span class="p">$250<small data-en="one time">pago único</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
       </ul>
-      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a></div>
+      <h4 data-en="How it works">Cómo funciona</h4>
+      <ol class="steps">
+        <li><h3 data-en="Audit">Diagnóstico</h3><p data-en="We review your profile, your bio and what you have already posted.">Revisamos tu perfil, tu biografía y lo que ya publicaste.</p></li>
+        <li><h3 data-en="Calendar">Calendario</h3><p data-en="You receive the month's plan with topics and dates.">Recibes el plan del mes con temas y fechas.</p></li>
+        <li><h3 data-en="Design and copy">Diseño y texto</h3><p data-en="We prepare every post with your brand.">Preparamos cada publicación con tu marca.</p></li>
+        <li><h3 data-en="Approval">Aprobación</h3><p data-en="Nothing goes out before you see it.">Nada sale sin que lo veas primero.</p></li>
+        <li><h3 data-en="Report">Reporte</h3><p data-en="Every month we tell you what worked and what comes next.">Cada mes te decimos qué funcionó y qué sigue.</p></li>
+      </ol>
+      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a></div>
     </section>
 
     <section class="view" data-view="trabajos" hidden>
-      <h2 data-en="Work">Trabajos</h2>
+      <h2 data-en="Our work">Nuestros trabajos</h2>
       <p class="intro" data-en="Branding, social media and websites made for businesses, plus three concept sites you can open right now.">Branding, redes y sitios hechos para negocios, y tres sitios de concepto que puedes abrir ahora.</p>
       <div class="grupo"><h4 data-en="Branding and logos">Branding y logos</h4><div class="piezas"><figure class="pieza"><div class="marco" data-v-es="Logo 01" data-v-en="Logo 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 02" data-v-en="Logo 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 03" data-v-en="Logo 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 04" data-v-en="Logo 04"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 05" data-v-en="Logo 05"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 06" data-v-en="Logo 06"></div></figure></div></div>
       <div class="grupo"><h4 data-en="Social media posts">Publicaciones para redes</h4><div class="piezas post"><figure class="pieza"><div class="marco" data-v-es="Publicación 01" data-v-en="Post 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 02" data-v-en="Post 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 03" data-v-en="Post 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 04" data-v-en="Post 04"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 05" data-v-en="Post 05"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 06" data-v-en="Post 06"></div></figure></div></div>
@@ -400,33 +477,57 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
     </section>
 
     <section class="view" data-view="proceso" hidden>
-      <h2 data-en="How I work">Cómo trabajo</h2>
+      <h2 data-en="How we work">Cómo trabajamos</h2>
       <p class="intro" data-en="Five steps, ten business days. This is the Conquer Site schedule; a Landing takes five days and a Signature 3D gets its own calendar in the agreement.">Cinco pasos, diez días hábiles. Es el calendario del Sitio Conquer; una Landing toma cinco días y un Signature 3D lleva su propio calendario en el acuerdo.</p>
       <ol class="steps">
         <li><h3 data-en="Agreement and deposit">Acuerdo y anticipo</h3><p data-en="One page, signed. 50% to start.">Una página, firmada. 50% para empezar.</p></li>
-        <li><h3 data-en="15-minute call">Llamada de 15 minutos</h3><p data-en="Eight questions. I write the copy from your answers.">Ocho preguntas. Con tus respuestas escribo los textos.</p></li>
+        <li><h3 data-en="15-minute call">Llamada de 15 minutos</h3><p data-en="Eight questions. We write the copy from your answers.">Ocho preguntas. Con tus respuestas escribimos los textos.</p></li>
         <li><h3 data-en="Home page first">Portada primero</h3><p data-en="You see it on phone and desktop, and approve it in writing.">La ves en celular y escritorio, y la apruebas por escrito.</p></li>
         <li><h3 data-en="Build and review">Construcción y revisión</h3><p data-en="You send one list of changes within 48 hours.">Mandas una sola lista de cambios en 48 horas.</p></li>
         <li><h3 data-en="Launch">Lanzamiento</h3><p data-en="Forms tested, speed measured, domain connected.">Formularios probados, velocidad medida, dominio conectado.</p></li>
       </ol>
-      <p class="quien" data-en="I'm John Greg, a graphic designer in Miami: branding, social media and visual design. I design and build every site myself. &lt;em&gt;You talk to the person doing the work.&lt;/em&gt;">Soy John Greg, diseñador gráfico en Miami: branding, redes y diseño visual. Diseño y construyo cada sitio yo mismo. <em>Hablas con quien hace el trabajo.</em></p>
+      <p class="quien" data-en="Conquer is led by John Greg, a graphic designer in Miami. Every project goes through his hands. &lt;em&gt;You talk to the person doing the work.&lt;/em&gt;">Conquer lo dirige John Greg, diseñador gráfico en Miami. Cada proyecto pasa por sus manos. <em>Hablas con quien hace el trabajo.</em></p>
       <h4 data-en="Questions">Preguntas</h4>
       <div class="faq">
-        <details><summary data-en="When does the deadline start?">¿Desde cuándo corre el plazo?</summary><p data-en="From the day I have the call, your photos, your logo and access to your domain.">Desde el día en que tengo la llamada, tus fotos, tu logo y el acceso a tu dominio.</p></details>
-        <details><summary data-en="What do you guarantee?">¿Qué garantizas?</summary><p data-en="The deadline, a fast site on mobile and forms that work on launch day. I don't promise a number of calls or a Google position, because nobody controls those.">El plazo, un sitio rápido en celular y formularios que funcionan el día del lanzamiento. No prometo un número de llamadas ni una posición en Google, porque eso nadie lo controla.</p></details>
+        <details><summary data-en="When does the deadline start?">¿Desde cuándo corre el plazo?</summary><p data-en="From the day we have the call, your photos, your logo and access to your domain.">Desde el día en que tenemos la llamada, tus fotos, tu logo y el acceso a tu dominio.</p></details>
+        <details><summary data-en="What do you guarantee?">¿Qué garantizas?</summary><p data-en="The deadline, a fast site on mobile and forms that work on launch day. We don't promise a number of calls or a Google position, because nobody controls those.">El plazo, un sitio rápido en celular y formularios que funcionan el día del lanzamiento. No prometemos un número de llamadas ni una posición en Google, porque eso nadie lo controla.</p></details>
         <details><summary data-en="How do I pay?">¿Cómo se paga?</summary><p data-en="50% to start and 50% before publishing, by card through a payment link. Monthly plans are charged automatically on the 1st.">50% para empezar y 50% antes de publicar, con tarjeta por enlace de pago. Los planes mensuales se cobran solos el día 1.</p></details>
-        <details><summary data-en="I already have a site. Do you start over?">Ya tengo un sitio. ¿Empiezas de cero?</summary><p data-en="I keep your domain, your reviews and whatever already ranks on Google. I rebuild the rest.">Conservo tu dominio, tus reseñas y lo que ya posiciona en Google. Lo demás lo rehago.</p></details>
+        <details><summary data-en="I already have a site. Do you start over?">Ya tengo un sitio. ¿Empiezas de cero?</summary><p data-en="We keep your domain, your reviews and whatever already ranks on Google. We rebuild the rest.">Conservamos tu dominio, tus reseñas y lo que ya posiciona en Google. Lo demás lo rehacemos.</p></details>
         <details><summary data-en="Is the site mine?">¿El sitio es mío?</summary><p data-en="Yes. Once the balance is paid, the site, the copy and the images are yours.">Sí. Al pagar el saldo, el sitio, los textos y las imágenes son tuyos.</p></details>
       </div>
     </section>
 
+    <section class="view" data-view="nosotros" hidden>
+      <h2 data-en="Who we are">Quiénes somos</h2>
+      <p class="intro" data-en="Conquer is a design studio in Miami. We make brands, websites, content and social media for businesses that want to look like what they are worth.">Conquer es un estudio de diseño en Miami. Hacemos marcas, sitios web, contenido y redes para negocios que quieren verse como lo que valen.</p>
+      <p class="quien" data-en="Conquer is led by John Greg, a graphic designer with a degree and more than seven years in branding, social media and visual design. &lt;em&gt;You talk to the person who designs.&lt;/em&gt;">Conquer lo dirige John Greg, diseñador gráfico titulado, con más de siete años en branding, redes y diseño visual. <em>Hablas con quien diseña.</em></p>
+      <h4 data-en="How we do things">Cómo hacemos las cosas</h4>
+      <ol class="steps sin">
+        <li><h3 data-en="Prices in plain sight">Precios a la vista</h3><p data-en="Every service shows what it costs before you write to us.">Cada servicio dice lo que cuesta antes de que nos escribas.</p></li>
+        <li><h3 data-en="One person in charge">Un solo responsable</h3><p data-en="The person who takes your project is the one who designs and delivers it.">Quien toma tu proyecto es quien lo diseña y lo entrega.</p></li>
+        <li><h3 data-en="Spanish and English">Español e inglés</h3><p data-en="Everything we make comes out in Miami's two languages.">Todo lo que hacemos sale en los dos idiomas de Miami.</p></li>
+        <li><h3 data-en="Deadline in writing">Plazo por escrito</h3><p data-en="The delivery date goes in the agreement, not in a promise.">La fecha de entrega queda en el acuerdo, no en una promesa.</p></li>
+      </ol>
+      <div class="cierre">
+        <button type="button" class="btn fill" data-open="servicios" data-en="See what we do">Ver qué hacemos</button>
+        <button type="button" class="btn" data-open="trabajos" data-en="See our work">Ver nuestros trabajos</button>
+      </div>
+    </section>
+
     <section class="view" data-view="hablemos" hidden>
-      <h2 data-en="&lt;span&gt;I'll record a 90-second video&lt;/span&gt;&lt;em&gt;of what I'd change on your site.&lt;/em&gt;"><span>Te grabo un video de 90 segundos</span><em>con lo que cambiaría en tu sitio.</em></h2>
+      <h2 data-en="&lt;span&gt;We'll record a 90-second video&lt;/span&gt;&lt;em&gt;of what we'd change on your site.&lt;/em&gt;"><span>Te grabamos un video de 90 segundos</span><em>con lo que cambiaríamos en tu sitio.</em></h2>
       <div class="cierre">
         <a class="btn fill" href="https://wa.me/19709143216" data-en="Ask for it on WhatsApp">Pedirlo por WhatsApp</a>
         <a class="btn" href="mailto:ijohngreg@icloud.com" data-en="Write by email">Escribir por correo</a>
       </div>
-      <p class="contact"><span>WhatsApp +1 (970) 914-3216</span><span>ijohngreg@icloud.com</span></p>
+      <div class="cine c-conecta" data-src="connect.mp4"><video controls playsinline preload="none"></video></div>
+      <div class="tarjeta" role="group" aria-label="Tarjeta de John Greg">
+        <a class="t-tel" href="https://wa.me/19709143216">970 914 3216</a>
+        <span class="t-casa">Conquer<i>Elite Designs</i></span>
+        <span class="t-nombre">John Greg</span>
+        <span class="t-cargo" data-en="Graphic Designer">Diseñador gráfico</span>
+        <span class="t-pie">Miami, Florida<a href="mailto:ijohngreg@icloud.com">ijohngreg@icloud.com</a></span>
+      </div>
     </section>
 
     <section class="view legal" data-view="privacidad" hidden>
@@ -436,31 +537,31 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
       <p data-en="Conquer is the trade name of John Greg, in Miami, Florida. For any privacy matter write to ijohngreg@icloud.com.">Conquer es el nombre comercial de John Greg, en Miami, Florida. Para cualquier asunto de privacidad escribe a ijohngreg@icloud.com.</p>
       <h4 data-en="What this page stores">Qué guarda esta página</h4>
       <p data-en="This page has no forms, accounts or ads, and uses no tracking cookies. The only thing it stores in your browser is the language you chose.">Esta página no tiene formularios, cuentas ni anuncios, y no usa cookies de seguimiento. Lo único que guarda en tu navegador es el idioma que elegiste.</p>
-      <h4 data-en="When you write to me">Cuando me escribes</h4>
-      <p data-en="If you contact me by WhatsApp or email, I receive what you send me: your name, your number or email, and what you tell me about your business. I use it to reply and, if we work together, to do the work and bill it.">Si me contactas por WhatsApp o por correo, recibo lo que tú me mandes: tu nombre, tu número o tu correo y lo que me cuentes de tu negocio. Lo uso para responderte y, si trabajamos juntos, para hacer el trabajo y cobrarlo.</p>
+      <h4 data-en="When you write to us">Cuando nos escribes</h4>
+      <p data-en="If you contact us by WhatsApp or email, we receive what you send us: your name, your number or email, and what you tell us about your business. We use it to reply and, if we work together, to do the work and bill it.">Si nos contactas por WhatsApp o por correo, recibimos lo que tú nos mandes: tu nombre, tu número o tu correo y lo que nos cuentes de tu negocio. Lo usamos para responderte y, si trabajamos juntos, para hacer el trabajo y cobrarlo.</p>
       <h4 data-en="Other companies' services">Servicios de otros</h4>
-      <p data-en="The page loads fonts from Google Fonts and a library from Cloudflare, and is hosted on Vercel. Those services receive your IP address when it loads, as with any website. WhatsApp belongs to Meta and applies its own policy. Payments go through a payment processor's link; I never see or store your card number.">La página carga tipografías de Google Fonts y una librería desde Cloudflare, y está alojada en Vercel. Esos servicios reciben tu dirección IP al cargarla, como pasa con cualquier sitio. WhatsApp pertenece a Meta y aplica su propia política. Los pagos se hacen por un enlace de un procesador de pagos; yo no veo ni guardo el número de tu tarjeta.</p>
-      <h4 data-en="What I don't do">Lo que no hago</h4>
-      <p data-en="I don't sell your data or share it with anyone for advertising.">No vendo tus datos ni los comparto con nadie para publicidad.</p>
-      <h4 data-en="How long I keep it">Cuánto tiempo los guardo</h4>
-      <p data-en="I keep a project's conversations and files while the work lasts and for as long as the law requires for accounting records. I delete the rest if you ask.">Conservo las conversaciones y los archivos de un proyecto mientras dura el trabajo y el tiempo que la ley pida para los registros contables. Lo demás lo borro si me lo pides.</p>
+      <p data-en="The page loads fonts from Google Fonts and a library from Cloudflare, and is hosted on Vercel. Those services receive your IP address when it loads, as with any website. WhatsApp belongs to Meta and applies its own policy. Payments go through a payment processor's link; we never see or store your card number.">La página carga tipografías de Google Fonts y una librería desde Cloudflare, y está alojada en Vercel. Esos servicios reciben tu dirección IP al cargarla, como pasa con cualquier sitio. WhatsApp pertenece a Meta y aplica su propia política. Los pagos se hacen por un enlace de un procesador de pagos; no vemos ni guardamos el número de tu tarjeta.</p>
+      <h4 data-en="What we don't do">Lo que no hacemos</h4>
+      <p data-en="We don't sell your data or share it with anyone for advertising.">No vendemos tus datos ni los compartimos con nadie para publicidad.</p>
+      <h4 data-en="How long we keep it">Cuánto tiempo los guardamos</h4>
+      <p data-en="We keep a project's conversations and files while the work lasts and for as long as the law requires for accounting records. We delete the rest if you ask.">Conservamos las conversaciones y los archivos de un proyecto mientras dura el trabajo y el tiempo que la ley pida para los registros contables. Lo demás lo borramos si nos lo pides.</p>
       <h4 data-en="Your data is yours">Tus datos son tuyos</h4>
-      <p data-en="Write to ijohngreg@icloud.com to see, correct or delete what I have about you. If this policy changes, the new date will appear here.">Escríbeme a ijohngreg@icloud.com para ver, corregir o borrar lo que tengo de ti. Si esta política cambia, aquí aparecerá la fecha nueva.</p>
+      <p data-en="Write to ijohngreg@icloud.com to see, correct or delete what we have about you. If this policy changes, the new date will appear here.">Escríbenos a ijohngreg@icloud.com para ver, corregir o borrar lo que tenemos de ti. Si esta política cambia, aquí aparecerá la fecha nueva.</p>
     </section>
 
     <section class="view legal" data-view="terminos" hidden>
       <h2 data-en="Terms">Términos</h2>
       <p data-en="In effect since November 26, 2026.">Vigentes desde el 26 de noviembre de 2026.</p>
       <h4 data-en="What this page is">Qué es esta página</h4>
-      <p data-en="This page presents the services of Conquer, the trade name of John Greg in Miami, Florida. Reading it or writing to me does not create a contract.">Aquí se presentan los servicios de Conquer, el nombre comercial de John Greg en Miami, Florida. Leerla o escribirme no crea un contrato.</p>
+      <p data-en="This page presents the services of Conquer, the trade name of John Greg in Miami, Florida. Reading it or writing to us does not create a contract.">Aquí se presentan los servicios de Conquer, el nombre comercial de John Greg en Miami, Florida. Leerla o escribirnos no crea un contrato.</p>
       <h4 data-en="The agreement governs">El acuerdo manda</h4>
       <p data-en="Every project is done under a signed service agreement. If anything on this page differs from the agreement, the agreement prevails.">Cada proyecto se hace con un acuerdo de servicio firmado. Si algo de esta página no coincide con el acuerdo, vale el acuerdo.</p>
       <h4 data-en="Prices">Precios</h4>
       <p data-en="Prices are in US dollars. Where it says “from”, that is the starting price. Published prices can change; the one that counts is the one in the agreement we sign.">Los precios están en dólares de Estados Unidos. Donde dice “desde”, es el precio de partida. Los precios publicados pueden cambiar; el que vale es el del acuerdo que firmamos.</p>
       <h4 data-en="Payments and deadlines">Pagos y plazos</h4>
-      <p data-en="Projects are paid 50% to start and 50% before publishing. Monthly plans are charged on the 1st. The deadline runs from the day I have the call, your photos, your logo and access to your domain.">Los proyectos se pagan 50% para empezar y 50% antes de publicar. Los planes mensuales se cobran el día 1. El plazo corre desde el día en que tengo la llamada, tus fotos, tu logo y el acceso a tu dominio.</p>
-      <h4 data-en="What I don't promise">Lo que no prometo</h4>
-      <p data-en="I don't promise a number of calls or sales, or a position on Google, because that doesn't depend on the site alone.">No prometo un número de llamadas, de ventas ni una posición en Google, porque eso no depende solo del sitio.</p>
+      <p data-en="Projects are paid 50% to start and 50% before publishing. Monthly plans are charged on the 1st. The deadline runs from the day we have the call, your photos, your logo and access to your domain.">Los proyectos se pagan 50% para empezar y 50% antes de publicar. Los planes mensuales se cobran el día 1. El plazo corre desde el día en que tenemos la llamada, tus fotos, tu logo y el acceso a tu dominio.</p>
+      <h4 data-en="What we don't promise">Lo que no prometemos</h4>
+      <p data-en="We don't promise a number of calls or sales, or a position on Google, because that doesn't depend on the site alone.">No prometemos un número de llamadas, de ventas ni una posición en Google, porque eso no depende solo del sitio.</p>
       <h4 data-en="Who owns the work">De quién es el trabajo</h4>
       <p data-en="Once the balance is paid, your project's site, texts and images are yours.">Al pagar el saldo, el sitio, los textos y las imágenes de tu proyecto son tuyos.</p>
       <h4 data-en="The work shown here">Los trabajos que se muestran</h4>
@@ -525,6 +626,61 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
     hero.addEventListener('pointerleave',function(){ emblem.style.transform=''; });
   }
 
+  /* videos por llegar: cada espacio prueba su archivo y solo aparece si existe */
+  [].forEach.call(document.querySelectorAll('.cine'),function(c){ var v=c.querySelector('video'); if(!v) return;
+    v.addEventListener('error',function(){ c.parentNode&&c.parentNode.removeChild(c); });
+    var fin=c.classList.contains('c-fin'); function listo(){ if(c.cqOk) return; c.cqOk=true; if(!fin) c.classList.add('hay'); c.dispatchEvent(new Event('cine:listo')); }
+    /* en iPhone 'loadeddata' no llega hasta reproducir: basta con los metadatos */
+    v.addEventListener('loadedmetadata',listo); v.addEventListener('loadeddata',listo); v.addEventListener('canplay',listo);
+    var sv=c.getAttribute('data-src-v'); v.preload='auto'; v.src=(sv&&innerHeight>innerWidth)?sv:c.getAttribute('data-src'); });
+  (function(){ var c=document.querySelector('.c-intro'); if(!c) return; var v=c.querySelector('video'), em=document.getElementById('emblem'), visto=false;
+    try{ visto=sessionStorage.getItem('cq-intro')==='1'; }catch(e){}
+    if(visto){ c.parentNode.removeChild(c); return; }
+    function sale(){ if(c.classList.contains('sale')) return; c.classList.add('sale'); v.pause(); try{ sessionStorage.setItem('cq-intro','1'); }catch(e){}
+      if(em){ em.classList.remove('go'); void em.offsetWidth; em.classList.add('go'); } setTimeout(function(){ c.parentNode&&c.parentNode.removeChild(c); },1200); }
+    c.addEventListener('cine:listo',function(){ v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
+    v.addEventListener('ended',sale); c.querySelector('.c-salta').addEventListener('click',sale);
+    c.querySelector('.c-son').addEventListener('click',function(){ v.muted=false; v.currentTime=0; v.play(); this.hidden=true; }); })();
+  (function(){ var c=document.querySelector('.c-fin'), j=document.getElementById('jardin'); if(!c||!j||!window.MutationObserver) return; var v=c.querySelector('video');
+    v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    /* el video solo tapa el campo cuando de verdad está corriendo */
+    function corre(){ if(v.currentTime>0&&!v.paused) c.classList.add('hay'); }
+    v.addEventListener('playing',corre); v.addEventListener('timeupdate',corre);
+    function toca(){ if(!c.parentNode) return; if(j.classList.contains('fin')){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }
+    new MutationObserver(toca).observe(j,{attributes:true,attributeFilter:['class']});
+    /* si el teléfono bloquea el arranque automático, el primer toque lo libera */
+    ['touchend','click'].forEach(function(e){ document.addEventListener(e,toca,{passive:true}); }); })();
+
+  /* la portada se derrite: una línea de gotas baja con el scroll y deja ver el campo */
+  (function(){
+    var port=document.getElementById('portada'); if(!port) return;
+    var pin=port.querySelector('.pin'), hero=port.querySelector('.hero'), cp=document.getElementById('derrite-p'), linea=document.getElementById('gota-l'), svg=port.querySelector('.gota'), jard=document.getElementById('jardin');
+    var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches, PRE=1, m=-1, pend=false, sd=41, G=[];
+    function r(){ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; }
+    /* las gotas se reparten según el ancho: en celular son menos y más gordas */
+    function gotas(){ var f=Math.max(1,Math.min(3,1100/Math.max(320,innerWidth))), x=.02, w; sd=41; G=[]; while(x<1){ w=(.03+r()*.06)*f; G.push({x:x,w:w,l:.1+r()*.36,t:r()*.3}); x+=w*(1.1+r()*1.7); } }
+    function ease(v){ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); }
+    function medir(){ gotas(); PRE=Math.max(1,port.offsetHeight-pin.offsetHeight); if(jard) jard.setAttribute('data-pre',PRE); }
+    function pinta(){ pend=false; var v=Math.max(0,Math.min(1,(window.pageYOffset||0)/PRE)); if(v===m) return; m=v;
+      port.classList.toggle('ida',m>=.999);
+      document.dispatchEvent(new CustomEvent('jardin:tapado',{detail:m<=0}));
+      if(quieto){ hero.style.opacity=(1-m).toFixed(3); return; }
+      hero.style.setProperty('--m',m.toFixed(3));
+      if(m<=0){ cp.setAttribute('d','M0 0H1V1H0Z'); svg.style.opacity=0; return; }
+      var y0=-.06+1.14*Math.pow(m,1.15), pts=[], i, k, n=120, px, y, g, u;
+      for(i=0;i<=n;i++){ px=i/n; y=y0+.01*Math.sin(px*38+m*5);
+        for(k=0;k<G.length;k++){ g=G[k]; u=(px-g.x)/g.w; if(u>-1&&u<1) y+=g.l*ease((m-g.t*.6)/.38)*Math.pow(Math.cos(u*1.5708),.75); }
+        pts.push(px.toFixed(4)+' '+Math.min(1.25,y).toFixed(4)); }
+      var d='M'+pts.join('L');
+      cp.setAttribute('d',d+'L1 1.4L0 1.4Z'); linea.setAttribute('d',d);
+      svg.style.opacity=(Math.min(1,m*8)*(1-ease((m-.82)/.18))).toFixed(3);
+    }
+    function pide(){ if(!pend){ pend=true; requestAnimationFrame(pinta); } }
+    medir(); pinta();
+    addEventListener('scroll',pide,{passive:true});
+    addEventListener('resize',function(){ medir(); m=-1; pinta(); window.dispatchEvent(new Event('scroll')); });
+  })();
+
   /* ELITE DESIGNS: el texto es luz cálida y por dentro corren rayos que se renuevan con cada golpe */
   (function(){
     var c=document.getElementById('elite'); if(!c||!window.Path2D||!c.getContext) return;
@@ -577,7 +733,7 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
       [].forEach.call(ps.querySelectorAll('.pieza'),function(f){ if(f.querySelector('img,video')) n++; else f.hidden=true; });
       if(n) hay=true; else g.hidden=true; });
     vt.classList.toggle('solo-conceptos',!hay); })();
-  var NOMBRE={es:{jardin:'Volver',servicios:'Qué hago'},en:{jardin:'Back',servicios:'What I do'}};
+  var NOMBRE={es:{jardin:'Volver',servicios:'Qué hacemos'},en:{jardin:'Back',servicios:'What we do'}};
   function titulo(){ if(!actual) return; var p=actual.getAttribute('data-parent'); atrasT.textContent=NOMBRE[lang][p||'jardin']; }
   function videos(on){ [].forEach.call(panel.querySelectorAll('video'),function(v){ var vis=on&&!v.closest('.view').hidden; if(vis){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); }
   function ver(nombre){

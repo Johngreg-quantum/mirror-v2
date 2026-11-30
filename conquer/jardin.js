@@ -233,7 +233,7 @@
 
   /* ---------- las ramas del menú: una por parada, alternando derecha e izquierda ---------- */
   var botones=[].slice.call(host.querySelectorAll('.rama')), atajos=[].slice.call(host.querySelectorAll('.atajos button')), ramas=[], atlasF=atlasFlores();
-  var NR=botones.length, U0=.75, PASO=1, HOLD=.5, UMAX=U0+(NR-1)*PASO+HOLD, FIN=1.25, UTOT=UMAX+FIN, ola=0, rayo=0, olaOn=false, eco=-1, T0=3.4, DT=4.5, DRIFT=.3;   /* U en alturas de pantalla, T en metros de valle */
+  var NR=botones.length, U0=.75, PASO=1, HOLD=.5, UMAX=U0+(NR-1)*PASO+HOLD, FIN=1.25, UTOT=UMAX+FIN, ola=0, rayo=0, olaOn=false, eco=-1, T0=3.4, DT=3.7, DRIFT=.3;   /* U en alturas de pantalla, T en metros de valle */
   function suave(x){ x=Math.max(0,Math.min(1,x)); return .2*x+.8*x*x*(3-2*x); }
   function viajeDe(u){
     if(u<=0) return 0; if(u<U0) return T0*suave(u/U0);
@@ -275,7 +275,7 @@
     b.addEventListener('pointerenter',function(){ sobre=i; }); b.addEventListener('pointerleave',function(){ if(sobre===i) sobre=-1; });
     b.addEventListener('focus',function(){ sobre=i; }); b.addEventListener('blur',function(){ if(sobre===i) sobre=-1; });
   });
-  var pausa=false; document.addEventListener('jardin:pausa',function(e){ pausa=!!e.detail; });
+  var pausa=false, tapado=false; document.addEventListener('jardin:pausa',function(e){ pausa=!!e.detail; }); document.addEventListener('jardin:tapado',function(e){ tapado=!!e.detail; });
 
   var cam=new THREE.PerspectiveCamera(40,1,.2,60);
 
@@ -335,14 +335,14 @@
   /* ---------- recorrido ---------- */
   var visible=true, prog=0, progS=0;
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{rootMargin:'120px'}).observe(host); }
-  function leerScroll(){ var r=host.getBoundingClientRect(), total=r.height-innerHeight; prog=total>0?Math.max(0,Math.min(1,-r.top/total)):0; host.style.setProperty('--p',Math.min(1,prog*UTOT).toFixed(3)); }
+  function leerScroll(){ var r=host.getBoundingClientRect(), pre=+host.getAttribute('data-pre')||0, total=r.height-innerHeight-pre; prog=total>0?Math.max(0,Math.min(1,(-r.top-pre)/total)):0; host.style.setProperty('--p',Math.min(1,prog*UTOT).toFixed(3)); }
   var pv=new THREE.Vector3();
   addEventListener('scroll',leerScroll,{passive:true}); leerScroll();
 
   var la=new THREE.Vector3(), t0=performance.now(), tPrev=t0;
   function frame(now){
     requestAnimationFrame(frame);
-    if(!visible||pausa) return;
+    if(!visible||pausa||tapado) return;
     resize();
     var time=(now-t0)/1000; U.uTime.value=time;
     var dt=Math.min(.25,Math.max(.001,(now-tPrev)/1000)); tPrev=now;
