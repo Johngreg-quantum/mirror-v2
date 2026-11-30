@@ -380,7 +380,7 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
       <div class="grupo"><h4 data-en="Websites and visual design">Sitios y diseño visual</h4><div class="piezas ancho"><figure class="pieza"><div class="marco" data-v-es="Pieza 01" data-v-en="Piece 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 02" data-v-en="Piece 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 03" data-v-en="Piece 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 04" data-v-en="Piece 04"></div></figure></div></div>
       <div class="grupo"><h4 data-en="Brand identity">Identidad de marca</h4>
       <article class="obra">
-        <a class="screen" href="/conquer/taking-risk/" data-demo="riesgo" aria-label="Abrir el caso de Taking Risk Since Birth"><video muted loop playsinline preload="none" poster="demo-taking-risk.jpg" src="demo-taking-risk.mp4"></video></a>
+        <a class="screen" href="/conquer/taking-risk/" data-demo="riesgo" aria-label="Abrir el caso de Taking Risk Since Birth"><video muted loop playsinline preload="none" poster="demo-taking-risk.jpg" src="demo-taking-risk.mp4" data-poster-en="demo-taking-risk-en.jpg" data-src-en="demo-taking-risk-en.mp4"></video></a>
         <div class="fila"><div><h3>Taking Risk Since Birth</h3><p data-en="My own apparel brand. The full identity: emblem, logo versions, type, color, apparel and campaign.">Mi propia marca de ropa. La identidad completa: emblema, versiones del logo, tipografía, color, ropa y campaña.</p></div><a class="btn fill" href="/conquer/taking-risk/" data-demo="riesgo" data-en="See the case">Ver el caso</a></div>
       </article></div>
       <div class="grupo"><h4 data-en="Concepts">Conceptos</h4>
@@ -493,6 +493,12 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
   function setLang(l){
     lang=l; nodes.forEach(function(n){ n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-es'); });
     document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('video[data-src-en]'),function(v){
+      if(!v.hasAttribute('data-src-es')){ v.setAttribute('data-src-es',v.getAttribute('src')); v.setAttribute('data-poster-es',v.getAttribute('poster')); }
+      var s=v.getAttribute(l==='en'?'data-src-en':'data-src-es'); if(v.getAttribute('src')===s) return;
+      var playing=!v.paused; v.poster=v.getAttribute(l==='en'?'data-poster-en':'data-poster-es'); v.src=s;
+      if(playing){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+    });
     [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l)); });
     try{ localStorage.setItem(KEY,l); }catch(e){}
     titulo();

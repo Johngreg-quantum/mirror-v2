@@ -224,6 +224,7 @@ html{scroll-behavior:auto}
 /* Caso destacado en Diseño: se ve sin abrir ninguna sección */
 .featured{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);margin:0 0 clamp(44px,6vw,80px);color:inherit;text-decoration:none}
 .featured-media{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line-2);border-radius:14px;background:#0b0b0c url(/conquer/demo-taking-risk.jpg) center/cover no-repeat;transition:border-color .3s}
+html[lang="en"] .featured-media{background-image:url(/conquer/demo-taking-risk-en.jpg)}
 .featured-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .featured h3{margin-top:18px;font-size:clamp(40px,5vw,72px);line-height:1}
 .featured h3 em{display:block;font-weight:400;font-style:italic;color:var(--accent)}

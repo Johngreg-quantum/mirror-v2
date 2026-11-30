@@ -21,17 +21,19 @@ els.forEach(el => near.observe(el));
 in data-threshold) and pause otherwise. The others (Mirror) play once from the start each time the picture
 becomes half visible, and again on hover, then hold their last frame. A failed poster keeps the letter. ---------- */
 const vids = [].slice.call(document.querySelectorAll('video.cover-media[data-src], video.slot-media[data-src]'));
+/* A clip recorded in both languages (data-src-en, data-poster-en) follows the page's ES / EN switch. */
+const pick = (v, k) => (document.documentElement.lang === 'en' && v.dataset[k + 'En']) || v.dataset[k];
 const prepare = v => {
 if (v.__ready) return;
 v.__ready = true;
 const cover = v.parentNode;
 const img = new Image();
 img.onload = () => { v.poster = img.src; cover.classList.add('has-media'); };
-img.src = v.dataset.poster;
+img.src = pick(v, 'poster');
 if (still) return;
 v.muted = true;
 v.preload = 'auto';
-v.src = v.dataset.src;
+v.src = pick(v, 'src');
 v.addEventListener('playing', () => cover.classList.add('has-media'));
 v.load();
 };
@@ -50,6 +52,18 @@ seen.set(v, on);
 if (v.loop) { if (on && !document.hidden) start(v, false); else v.pause(); }
 else if (on && !was) start(v, true);
 };
+const twoLang = vids.filter(v => v.dataset.srcEn);
+if (twoLang.length && 'MutationObserver' in window) new MutationObserver(() => twoLang.forEach(v => {
+if (!v.__ready) return;
+v.poster = new URL(pick(v, 'poster'), location.href).href;
+if (still) return;
+const src = new URL(pick(v, 'src'), location.href).href;
+if (v.src === src) return;
+const playing = !v.paused;
+v.src = src;
+v.load();
+if (playing) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+})).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 if (vids.length) {
 vids.forEach(v => {
 const card = v.closest('.card') || v.parentNode;
