@@ -242,26 +242,9 @@ html[lang="en"] .featured-media{background-image:url(/conquer/demo-taking-risk-e
 .featured .btn{margin-top:28px}
 .featured:hover .featured-media{border-color:rgba(240,180,106,.6)}
 .featured:hover .btn{border-color:var(--accent);background:rgba(240,180,106,.08)}
-@media (max-width:820px){.featured{grid-template-columns:minmax(0,1fr)}.featured h3{margin-top:14px}}/* Impresos por marca: una pestaña por marca y sus piezas en un carril que se desliza de lado */
-.craft .brands{margin:0 0 30px}
-.craft[open] .brands{animation:craft-open .5s cubic-bezier(.2,.8,.2,1)}
-.brands-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 18px}
-.brand-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.brand-tabs::-webkit-scrollbar{display:none}
-.brand-tab{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 18px;border:1px solid var(--line-2);border-radius:99px;background:transparent;color:var(--dim);font-size:11px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
-.brand-tab span{letter-spacing:0;opacity:.7}
-.brand-tab:hover{color:var(--ink);border-color:var(--accent)}
-.brand-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#1a1206;font-weight:500}
-.rail-nav{flex:none;display:flex;gap:8px}
-.rail-btn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:transparent;cursor:pointer;transition:border-color .3s,opacity .3s}
-.rail-btn i{font-style:normal;font-size:15px}
-.rail-btn:hover:not(:disabled){border-color:var(--accent)}
-.rail-btn:disabled{opacity:.28;cursor:default}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail>.slot{scroll-snap-align:start}
-.brand-panel:not([hidden]){animation:craft-open .45s cubic-bezier(.2,.8,.2,1)}
-@media(min-width:600px){.rail{grid-auto-columns:calc((100% - 24px) / 2.4);gap:12px}}
-@media(min-width:900px){.rail{grid-auto-columns:calc((100% - 36px) / 3.3)}.craft .brands{margin-bottom:38px}}
-@media(max-width:599px){.rail-nav{display:none}}
-@media(prefers-reduced-motion:reduce){.craft[open] .brands,.brand-panel:not([hidden]){animation:none}}
+@media (max-width:820px){.featured{grid-template-columns:minmax(0,1fr)}.featured h3{margin-top:14px}}/* Impresos por marca: cada marca con su fila de piezas, todas del mismo tamaño; en el teléfono la fila se desliza de lado */
+.set-print .set-rail{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.set-print .set-rail::-webkit-scrollbar{display:none}
+.set-print .set-rail>.slot{scroll-snap-align:start}
+@media(min-width:600px){.set-print .set-rail{grid-auto-columns:calc((100% - 36px) / 3.4);gap:12px}}
+@media(min-width:900px){.set.set-print{grid-template-columns:minmax(0,1fr);grid-template-areas:none}.set-print .set-head{grid-area:auto;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:20px}.set-print .set-rail{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none}}
