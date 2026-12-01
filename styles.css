@@ -104,6 +104,16 @@ main,.site-footer{position:relative;z-index:1}
 .craft[open] .slots{animation:craft-open .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes craft-open{from{opacity:0;transform:translateY(-8px)}}
 @media(min-width:900px){.craft summary{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) auto;column-gap:48px;padding:30px 0}.crafts p{grid-column:2;grid-row:1}.craft-toggle{grid-column:3}.craft .slots{margin-bottom:38px}}
+.craft .sets{margin:0 0 30px}
+.craft[open] .sets{animation:craft-open .5s cubic-bezier(.2,.8,.2,1)}
+.set{display:grid;gap:16px;padding:26px 0;border-top:1px solid var(--line-2)}
+.set:first-child{border-top:0;padding-top:14px}
+.set-head{display:flex;flex-direction:column;gap:8px}
+.set-head h4{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.012em;font-size:clamp(22px,2.4vw,30px);line-height:1.1;color:var(--ink)}
+.set-head .label{color:var(--dim)}
+.set-row{display:flex;align-items:flex-start;gap:10px}
+.set-row .piece{flex:var(--r) 1 0;min-width:0}
+@media(min-width:900px){.set{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"row head" "row wide";column-gap:40px;padding:38px 0}.set-row{grid-area:row;gap:12px}.set-head{grid-area:head}.set-wide{grid-area:wide;align-self:end}.craft .sets{margin-bottom:38px}}
 .slots{display:grid;grid-template-columns:repeat(var(--cols-s),minmax(0,1fr));gap:10px;margin-top:14px}
 .slot{position:relative;aspect-ratio:var(--ar);overflow:hidden;border:1px solid var(--line-2);border-radius:14px;background:rgba(13,16,21,.62)}
 .slot-kind{position:absolute;left:12px;right:12px;bottom:10px;color:var(--dim);font-size:10px;letter-spacing:.22em;line-height:1.4}
@@ -219,7 +229,7 @@ html:not(.fm) .text-link:hover i{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important}
-.craft[open] .slots{animation:none}
+.craft[open] .slots,.craft[open] .sets{animation:none}
 }
 /* Caso destacado en Diseño: se ve sin abrir ninguna sección */
 .featured{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);margin:0 0 clamp(44px,6vw,80px);color:inherit;text-decoration:none}
