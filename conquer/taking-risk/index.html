@@ -1,16 +1,22 @@
 <!doctype html>
-<html lang="es">
+<!-- English page. Its Spanish lives in data-es and data-es-* attributes. After editing, run python3 tools/lang.py to rebuild the Spanish copy under /es/. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taking Risk Since Birth · Conquer</title>
-<meta name="description" content="Caso de identidad de marca: Taking Risk Since Birth, marca de ropa rockabilly. Emblema, sistema de logo, tipografía, color y aplicaciones. Conquer, la agencia de John Greg en Miami.">
+<meta name="description" content="Brand identity case: Taking Risk Since Birth, a rockabilly apparel brand. Emblem, logo system, typography, color and applications. Conquer, John Greg's agency in Miami." data-es-content="Caso de identidad de marca: Taking Risk Since Birth, marca de ropa rockabilly. Emblema, sistema de logo, tipografía, color y aplicaciones. Conquer, la agencia de John Greg en Miami.">
 <link rel="canonical" href="https://www.johngreg.com/conquer/taking-risk/">
+<link rel="alternate" hreflang="en" href="https://www.johngreg.com/conquer/taking-risk/">
+<link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/conquer/taking-risk/">
+<link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/conquer/taking-risk/">
+<meta property="og:locale" content="en_US" data-es-content="es_LA">
+<meta property="og:locale:alternate" content="es_LA" data-es-content="en_US">
 <meta name="theme-color" content="#0B0B0C">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.johngreg.com/conquer/taking-risk/">
-<meta property="og:title" content="Taking Risk Since Birth · Identidad de marca · Conquer">
-<meta property="og:description" content="Emblema, sistema de logo, tipografía, color, ropa y campaña para una marca rockabilly.">
+<meta property="og:title" content="Taking Risk Since Birth · Brand identity · Conquer" data-es-content="Taking Risk Since Birth · Identidad de marca · Conquer">
+<meta property="og:description" content="Emblem, logo system, typography, color, apparel and campaign for a rockabilly brand." data-es-content="Emblema, sistema de logo, tipografía, color, ropa y campaña para una marca rockabilly.">
 <meta property="og:image" content="https://www.johngreg.com/conquer/taking-risk/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23e8e3d7'%3EC%3C/text%3E%3C/svg%3E">
@@ -38,8 +44,8 @@ h1,h2,h3,p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .bar .back{font-size:15px;text-decoration:none;padding:12px 0}.bar .back:hover{text-decoration:underline;text-underline-offset:6px}
 .right{display:flex;align-items:center;gap:18px}
 .lang{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}
-.lang button{background:none;border:0;color:inherit;font:inherit;padding:10px 6px;cursor:pointer;min-height:44px}
-.lang button[aria-pressed="true"]{color:var(--bone);font-weight:600}
+.lang a{display:inline-flex;align-items:center;color:inherit;font:inherit;padding:10px 6px;min-height:44px;text-decoration:none}
+.lang a[aria-current="page"]{color:var(--bone);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;padding:11px 20px}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold:hover{background:#f1d488;border-color:#f1d488}
 .wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
@@ -139,13 +145,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{text-decoration:non
 <body>
 
 <header class="bar">
-  <a class="brand" href="/conquer/" aria-label="Conquer, inicio"><b>JG</b><span>Conquer</span></a>
-  <a class="back" href="/conquer/" data-en="← Work">← Trabajos</a>
+  <a class="brand" href="/conquer/" aria-label="Conquer, home" data-es-aria-label="Conquer, inicio"><b>JG</b><span>Conquer</span></a>
+  <a class="back" href="/conquer/" data-es="← Trabajos">← Work</a>
   <div class="right">
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="lang" role="group" aria-label="Language" data-es-aria-label="Idioma">
+      <a href="/conquer/taking-risk/" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/es/conquer/taking-risk/" hreflang="es" lang="es" data-lang="es">ES</a>
     </div>
-    <a class="btn" href="https://wa.me/19709143216" data-en="Message me">Consultar</a>
+    <a class="btn" href="https://wa.me/19709143216" data-es="Consultar">Message me</a>
   </div>
 </header>
 
@@ -153,28 +159,28 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{text-decoration:non
 <section class="hero" id="inicio">
   <img class="smoke" src="img/smoke.webp" alt="" width="1920" height="1080">
   <div class="veil"></div>
-  <div class="em"><img src="img/emblem.webp" alt="Emblema de Taking Risk Since Birth: una pareja de calaveras con rayos, cuchillos cruzados y texto en arco" width="1100" height="1210" data-en-alt="Taking Risk Since Birth emblem: a skull couple with lightning bolts, crossed cleavers and arched type"></div>
-  <div class="row"><span>Est. MMXVII</span><span class="cue"><span data-en="Scroll">Desliza</span><i></i></span><span>Smox &amp; Jazx Socieaty. MN-C</span></div>
+  <div class="em"><img src="img/emblem.webp" alt="Taking Risk Since Birth emblem: a skull couple with lightning bolts, crossed cleavers and arched type" width="1100" height="1210" data-es-alt="Emblema de Taking Risk Since Birth: una pareja de calaveras con rayos, cuchillos cruzados y texto en arco"></div>
+  <div class="row"><span>Est. MMXVII</span><span class="cue"><span data-es="Desliza">Scroll</span><i></i></span><span>Smox &amp; Jazx Socieaty. MN-C</span></div>
 </section>
 
 <div class="wrap title">
   <div data-rv>
-    <p class="lbl" data-en="Case · Brand identity">Caso · Identidad de marca</p>
+    <p class="lbl" data-es="Caso · Identidad de marca">Case · Brand identity</p>
     <h1>Taking Risk<br><em>Since Birth</em></h1>
   </div>
   <dl class="meta" data-rv style="--d:.15s;margin:0">
-    <dt data-en="Type">Tipo</dt><dd data-en="Own brand">Marca propia</dd>
-    <dt data-en="Years">Años</dt><dd>2018 — 2026</dd>
-    <dt data-en="Services">Servicios</dt><dd data-en="Brand identity · Apparel and print · Campaign">Identidad de marca · Ropa e impresos · Campaña</dd>
-    <dt data-en="Delivered">Entregables</dt><dd data-en="17-page brand guide · 26 vector files">Guía de 17 páginas · 26 archivos vectoriales</dd>
+    <dt data-es="Tipo">Type</dt><dd data-es="Marca propia">Own brand</dd>
+    <dt data-es="Años">Years</dt><dd>2018 — 2026</dd>
+    <dt data-es="Servicios">Services</dt><dd data-es="Identidad de marca · Ropa e impresos · Campaña">Brand identity · Apparel and print · Campaign</dd>
+    <dt data-es="Entregables">Delivered</dt><dd data-es="Guía de 17 páginas · 26 archivos vectoriales">17-page brand guide · 26 vector files</dd>
   </dl>
 </div>
 
 <div class="wrap lead">
-  <p class="big" data-rv data-en="A rockabilly brand for people who never played it safe.">Una marca rockabilly para gente que nunca jugó a lo seguro.</p>
+  <p class="big" data-rv data-es="Una marca rockabilly para gente que nunca jugó a lo seguro.">A rockabilly brand for people who never played it safe.</p>
   <div class="txt" data-rv style="--d:.15s">
-    <p data-en="Taking Risk Since Birth is an apparel brand with rockabilly roots: greasers, pin-ups, motorcycles and old-school ink. Its symbol is a skull couple taking risks together since day one.">Taking Risk Since Birth es una marca de ropa con raíces rockabilly: greasers, pin-ups, motos y tinta de la vieja escuela. Su símbolo es una pareja de calaveras que se arriesgan juntas desde el primer día.</p>
-    <p data-en="I designed the full emblem and turned it into a system ready for tees, labels, posters and campaigns, with one-color files for screen printing.">Diseñé el emblema completo y lo convertí en un sistema listo para camisetas, etiquetas, carteles y campañas, con archivos a una tinta para serigrafía.</p>
+    <p data-es="Taking Risk Since Birth es una marca de ropa con raíces rockabilly: greasers, pin-ups, motos y tinta de la vieja escuela. Su símbolo es una pareja de calaveras que se arriesgan juntas desde el primer día.">Taking Risk Since Birth is an apparel brand with rockabilly roots: greasers, pin-ups, motorcycles and old-school ink. Its symbol is a skull couple taking risks together since day one.</p>
+    <p data-es="Diseñé el emblema completo y lo convertí en un sistema listo para camisetas, etiquetas, carteles y campañas, con archivos a una tinta para serigrafía.">I designed the full emblem and turned it into a system ready for tees, labels, posters and campaigns, with one-color files for screen printing.</p>
   </div>
 </div>
 
@@ -183,7 +189,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{text-decoration:non
 
 <section class="anat" id="anatomia" aria-labelledby="t-anat">
   <div class="pin wrap">
-    <div class="sh"><h2 id="t-anat"><span class="n">01</span><span data-en="Anatomy of the emblem">Anatomía del emblema</span></h2><p data-en="Four pieces that work together and on their own.">Cuatro piezas que funcionan juntas y también por separado.</p></div>
+    <div class="sh"><h2 id="t-anat"><span class="n">01</span><span data-es="Anatomía del emblema">Anatomy of the emblem</span></h2><p data-es="Cuatro piezas que funcionan juntas y también por separado.">Four pieces that work together and on their own.</p></div>
     <div class="stagebox">
       <div class="stage">
         <img data-l="cleavers" src="img/layer-cleavers.webp" alt="" width="1100" height="1210">
@@ -193,133 +199,123 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{text-decoration:non
         <img data-l="arc" src="img/layer-arc.webp" alt="" width="1100" height="1210">
         <img data-l="since" src="img/layer-since.webp" alt="" width="1100" height="1210">
         <div class="parts">
-          <div class="part p1"><b>i.</b><h3 data-en="The type">El texto</h3><p data-en="TAKING RISK arched on top and SINCE BIRTH below, in Bernier Shade.">TAKING RISK en arco arriba y SINCE BIRTH abajo, en Bernier Shade.</p></div>
-          <div class="part p2"><b>ii.</b><h3 data-en="The couple">La pareja</h3><p data-en="Her black bob and bow; his white pompadour and cigarette.">Ella con melena negra y lazo; él con copete blanco y cigarro.</p></div>
-          <div class="part p3"><b>iii.</b><h3 data-en="The bolts">Los rayos</h3><p data-en="They frame the couple: speed, noise and rock ’n’ roll.">Enmarcan a la pareja: velocidad, ruido y rock ’n’ roll.</p></div>
-          <div class="part p4"><b>iv.</b><h3 data-en="The cleavers">Los cuchillos</h3><p data-en="Crossed under the skulls: risk, worn with style.">Cruzados bajo las calaveras: el riesgo, llevado con estilo.</p></div>
+          <div class="part p1"><b>i.</b><h3 data-es="El texto">The type</h3><p data-es="TAKING RISK en arco arriba y SINCE BIRTH abajo, en Bernier Shade.">TAKING RISK arched on top and SINCE BIRTH below, in Bernier Shade.</p></div>
+          <div class="part p2"><b>ii.</b><h3 data-es="La pareja">The couple</h3><p data-es="Ella con melena negra y lazo; él con copete blanco y cigarro.">Her black bob and bow; his white pompadour and cigarette.</p></div>
+          <div class="part p3"><b>iii.</b><h3 data-es="Los rayos">The bolts</h3><p data-es="Enmarcan a la pareja: velocidad, ruido y rock ’n’ roll.">They frame the couple: speed, noise and rock ’n’ roll.</p></div>
+          <div class="part p4"><b>iv.</b><h3 data-es="Los cuchillos">The cleavers</h3><p data-es="Cruzados bajo las calaveras: el riesgo, llevado con estilo.">Crossed under the skulls: risk, worn with style.</p></div>
         </div>
       </div>
     </div>
-    <p class="hint" data-en="Keep scrolling">Sigue bajando</p>
+    <p class="hint" data-es="Sigue bajando">Keep scrolling</p>
   </div>
 </section>
 
 <section class="wrap s" aria-labelledby="t-sis">
-  <div class="sh" data-rv><h2 id="t-sis"><span class="n">02</span><span data-en="Logo system">Sistema de logo</span></h2><p data-en="One version for every use: dark, light, apparel and small spaces.">Una versión para cada uso: fondo oscuro, fondo claro, ropa y espacios pequeños.</p></div>
+  <div class="sh" data-rv><h2 id="t-sis"><span class="n">02</span><span data-es="Sistema de logo">Logo system</span></h2><p data-es="Una versión para cada uso: fondo oscuro, fondo claro, ropa y espacios pequeños.">One version for every use: dark, light, apparel and small spaces.</p></div>
   <div class="g4">
-    <figure style="margin:0" data-rv><div class="tile"><img src="img/emblem.webp" alt="Logo principal sobre negro" width="1100" height="1210" loading="lazy"></div><figcaption class="cap" data-en="Primary · dark">Principal · oscuro</figcaption></figure>
-    <figure style="margin:0;--d:.1s" data-rv><div class="tile pp"><img src="img/emblem-light.webp" alt="Logo principal sobre hueso" width="1100" height="1210" loading="lazy"></div><figcaption class="cap" data-en="Primary · light">Principal · claro</figcaption></figure>
-    <figure style="margin:0;--d:.2s" data-rv><div class="tile"><img src="img/emblem-distressed.webp" alt="Versión gastada para serigrafía" width="1100" height="1210" loading="lazy"></div><figcaption class="cap" data-en="Distressed · screen print">Gastado · serigrafía</figcaption></figure>
-    <figure style="margin:0;--d:.3s" data-rv><div class="tile"><img src="img/badge.webp" alt="Sello circular" width="900" height="900" loading="lazy"></div><figcaption class="cap" data-en="Round badge">Sello circular</figcaption></figure>
+    <figure style="margin:0" data-rv><div class="tile"><img src="img/emblem.webp" alt="Main logo on black" width="1100" height="1210" loading="lazy" data-es-alt="Logo principal sobre negro"></div><figcaption class="cap" data-es="Principal · oscuro">Primary · dark</figcaption></figure>
+    <figure style="margin:0;--d:.1s" data-rv><div class="tile pp"><img src="img/emblem-light.webp" alt="Main logo on bone" width="1100" height="1210" loading="lazy" data-es-alt="Logo principal sobre hueso"></div><figcaption class="cap" data-es="Principal · claro">Primary · light</figcaption></figure>
+    <figure style="margin:0;--d:.2s" data-rv><div class="tile"><img src="img/emblem-distressed.webp" alt="Distressed version for screen printing" width="1100" height="1210" loading="lazy" data-es-alt="Versión gastada para serigrafía"></div><figcaption class="cap" data-es="Gastado · serigrafía">Distressed · screen print</figcaption></figure>
+    <figure style="margin:0;--d:.3s" data-rv><div class="tile"><img src="img/badge.webp" alt="Circular seal" width="900" height="900" loading="lazy" data-es-alt="Sello circular"></div><figcaption class="cap" data-es="Sello circular">Round badge</figcaption></figure>
   </div>
   <div class="sym">
-    <div class="tile" data-rv><img src="img/symbol-dark.webp" alt="Símbolo de la pareja sobre negro" width="1000" height="933" loading="lazy"></div>
-    <div class="tile pp" data-rv style="--d:.12s"><img src="img/symbol-light.webp" alt="Símbolo de la pareja sobre hueso" width="1000" height="933" loading="lazy"></div>
+    <div class="tile" data-rv><img src="img/symbol-dark.webp" alt="Couple symbol on black" width="1000" height="933" loading="lazy" data-es-alt="Símbolo de la pareja sobre negro"></div>
+    <div class="tile pp" data-rv style="--d:.12s"><img src="img/symbol-light.webp" alt="Couple symbol on bone" width="1000" height="933" loading="lazy" data-es-alt="Símbolo de la pareja sobre hueso"></div>
   </div>
-  <p class="cap" style="color:var(--soft)" data-en="Symbol · caps, patches, avatars">Símbolo · gorras, parches, avatares</p>
+  <p class="cap" style="color:var(--soft)" data-es="Símbolo · gorras, parches, avatares">Symbol · caps, patches, avatars</p>
 </section>
 
 <section class="band" aria-labelledby="t-band">
   <div class="wrap">
-    <img src="img/emblem-light.webp" alt="Logo principal en tinta negra" width="1100" height="1210" loading="lazy" data-rv>
+    <img src="img/emblem-light.webp" alt="Main logo in black ink" width="1100" height="1210" loading="lazy" data-rv data-es-alt="Logo principal en tinta negra">
     <div data-rv style="--d:.15s">
-      <p class="lbl" data-en="Production">Producción</p>
-      <h2 id="t-band"><span data-en="Made to be">Hecho para</span> <em data-en="printed.">imprimirse.</em></h2>
-      <p class="t" data-en="Every version exists in a single ink, ready to screen print on dark or light fabric. All type is outlined, so no print shop has to install the fonts.">Cada versión existe a una sola tinta, lista para serigrafía sobre tela oscura o clara. El texto va en contornos: ningún taller necesita instalar las fuentes.</p>
+      <p class="lbl" data-es="Producción">Production</p>
+      <h2 id="t-band"><span data-es="Hecho para">Made to be</span> <em data-es="imprimirse.">printed.</em></h2>
+      <p class="t" data-es="Cada versión existe a una sola tinta, lista para serigrafía sobre tela oscura o clara. El texto va en contornos: ningún taller necesita instalar las fuentes.">Every version exists in a single ink, ready to screen print on dark or light fabric. All type is outlined, so no print shop has to install the fonts.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap s" style="padding-top:120px" aria-labelledby="t-tc">
-  <div class="sh" data-rv><h2 id="t-tc"><span class="n">03</span><span data-en="Type and color">Tipografía y color</span></h2><p data-en="One type family and a black-and-white palette.">Una familia tipográfica y una paleta en blanco y negro.</p></div>
+  <div class="sh" data-rv><h2 id="t-tc"><span class="n">03</span><span data-es="Tipografía y color">Type and color</span></h2><p data-es="Una familia tipográfica y una paleta en blanco y negro.">One type family and a black-and-white palette.</p></div>
   <div class="tc">
     <div>
       <div class="spec" data-rv><p class="lbl">Display · Bernier Shade</p><p class="s1">TAKING RISK SINCE BIRTH</p></div>
-      <div class="spec" data-rv><p class="lbl" data-en="Headlines · Bernier Regular">Titulares · Bernier Regular</p><p class="s2">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p></div>
-      <div class="spec" data-rv><p class="lbl" data-en="Apparel · Bernier Distressed">Ropa · Bernier Distressed</p><img src="img/type-distressed.webp" alt="Alfabeto Bernier Distressed" width="913" height="323" loading="lazy"></div>
+      <div class="spec" data-rv><p class="lbl" data-es="Titulares · Bernier Regular">Headlines · Bernier Regular</p><p class="s2">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p></div>
+      <div class="spec" data-rv><p class="lbl" data-es="Ropa · Bernier Distressed">Apparel · Bernier Distressed</p><img src="img/type-distressed.webp" alt="Bernier Distressed alphabet" width="913" height="323" loading="lazy" data-es-alt="Alfabeto Bernier Distressed"></div>
     </div>
     <div class="sw">
-      <div><i style="background:#0B0B0B"></i><h3>Ink</h3><p data-en="#0B0B0B · grounds and garments">#0B0B0B · fondos y ropa</p></div>
-      <div><i style="background:#F2EEE6;--d:.1s"></i><h3>Bone</h3><p data-en="#F2EEE6 · logo and type">#F2EEE6 · logo y texto</p></div>
-      <div><i style="background:#8C8780;--d:.2s"></i><h3>Smoke</h3><p data-en="#8C8780 · details">#8C8780 · detalles</p></div>
-      <div><i style="background:#2A2826;--d:.3s"></i><h3>Ash</h3><p data-en="#2A2826 · panels">#2A2826 · paneles</p></div>
+      <div><i style="background:#0B0B0B"></i><h3>Ink</h3><p data-es="#0B0B0B · fondos y ropa">#0B0B0B · grounds and garments</p></div>
+      <div><i style="background:#F2EEE6;--d:.1s"></i><h3>Bone</h3><p data-es="#F2EEE6 · logo y texto">#F2EEE6 · logo and type</p></div>
+      <div><i style="background:#8C8780;--d:.2s"></i><h3>Smoke</h3><p data-es="#8C8780 · detalles">#8C8780 · details</p></div>
+      <div><i style="background:#2A2826;--d:.3s"></i><h3>Ash</h3><p data-es="#2A2826 · paneles">#2A2826 · panels</p></div>
     </div>
   </div>
 </section>
 
 <section class="wrap s evo" aria-labelledby="t-evo">
-  <div class="sh" data-rv><h2 id="t-evo"><span class="n">04</span><span data-en="Evolution">Evolución</span></h2><p data-en="From the first mascot to the full system.">De la primera mascota al sistema completo.</p></div>
+  <div class="sh" data-rv><h2 id="t-evo"><span class="n">04</span><span data-es="Evolución">Evolution</span></h2><p data-es="De la primera mascota al sistema completo.">From the first mascot to the full system.</p></div>
   <div class="g4">
-    <div data-rv><div class="tile pp"><img src="img/evo-1.webp" alt="Primera mascota: calavera greaser con chaqueta de cuero" width="644" height="776" loading="lazy"></div><b>2018</b><p data-en="The mascot: a greaser skull in a leather jacket.">La mascota: una calavera greaser con chaqueta de cuero.</p></div>
-    <div data-rv style="--d:.1s"><div class="tile pp"><img src="img/evo-2.webp" alt="Boceto de la pareja de calaveras" width="554" height="514" loading="lazy"></div><b>2018</b><p data-en="The couple arrives and becomes the symbol.">Llega la pareja y se convierte en el símbolo.</p></div>
-    <div data-rv style="--d:.2s"><div class="tile"><img src="img/evo-3.webp" alt="Primer emblema completo con textura" width="500" height="500" loading="lazy"></div><b>2018</b><p data-en="The first full emblem, on the first tees.">Primer emblema completo, en las primeras camisetas.</p></div>
-    <div data-rv style="--d:.3s"><div class="tile"><img src="img/emblem.webp" alt="Emblema final en vector" width="1100" height="1210" loading="lazy"></div><b>2026</b><p data-en="Rebuilt in vector, sharp at any size.">Reconstruido en vector, nítido a cualquier tamaño.</p></div>
+    <div data-rv><div class="tile pp"><img src="img/evo-1.webp" alt="First mascot: greaser skull in a leather jacket" width="644" height="776" loading="lazy" data-es-alt="Primera mascota: calavera greaser con chaqueta de cuero"></div><b>2018</b><p data-es="La mascota: una calavera greaser con chaqueta de cuero.">The mascot: a greaser skull in a leather jacket.</p></div>
+    <div data-rv style="--d:.1s"><div class="tile pp"><img src="img/evo-2.webp" alt="Sketch of the skull couple" width="554" height="514" loading="lazy" data-es-alt="Boceto de la pareja de calaveras"></div><b>2018</b><p data-es="Llega la pareja y se convierte en el símbolo.">The couple arrives and becomes the symbol.</p></div>
+    <div data-rv style="--d:.2s"><div class="tile"><img src="img/evo-3.webp" alt="First complete emblem with texture" width="500" height="500" loading="lazy" data-es-alt="Primer emblema completo con textura"></div><b>2018</b><p data-es="Primer emblema completo, en las primeras camisetas.">The first full emblem, on the first tees.</p></div>
+    <div data-rv style="--d:.3s"><div class="tile"><img src="img/emblem.webp" alt="Final emblem in vector" width="1100" height="1210" loading="lazy" data-es-alt="Emblema final en vector"></div><b>2026</b><p data-es="Reconstruido en vector, nítido a cualquier tamaño.">Rebuilt in vector, sharp at any size.</p></div>
   </div>
 </section>
 
 <section class="wrap s" aria-labelledby="t-app">
-  <div class="sh" data-rv><h2 id="t-app"><span class="n">05</span><span data-en="Applications">Aplicaciones</span></h2><p data-en="The brand, worn: tee, lookbook and campaign.">La marca puesta: camiseta, lookbook y campaña.</p></div>
-  <div class="ph tee" data-zoom data-rv><img src="img/tee.webp" alt="Camiseta negra con el emblema en el pecho izquierdo" width="1800" height="1350" loading="lazy"></div>
-  <p class="cap" style="color:var(--soft)" data-en="Official tee · left chest">Camiseta oficial · pecho izquierdo</p>
+  <div class="sh" data-rv><h2 id="t-app"><span class="n">05</span><span data-es="Aplicaciones">Applications</span></h2><p data-es="La marca puesta: camiseta, lookbook y campaña.">The brand, worn: tee, lookbook and campaign.</p></div>
+  <div class="ph tee" data-zoom data-rv><img src="img/tee.webp" alt="Black T-shirt with the emblem on the left chest" width="1800" height="1350" loading="lazy" data-es-alt="Camiseta negra con el emblema en el pecho izquierdo"></div>
+  <p class="cap" style="color:var(--soft)" data-es="Camiseta oficial · pecho izquierdo">Official tee · left chest</p>
   <div class="g4 look">
-    <div class="ph" data-zoom data-rv><img src="img/look-1.webp" alt="Kyley con la camiseta Taking Risk" width="900" height="939" loading="lazy"></div>
-    <div class="ph" data-zoom data-rv style="--d:.1s"><img src="img/look-2.webp" alt="Modelo con el parche Taking Risk en una camiseta de malla" width="900" height="1343" loading="lazy"></div>
-    <div class="ph" data-zoom data-rv style="--d:.2s"><img src="img/look-3.webp" alt="Modelo con la camiseta Taking Risk junto a una moto café racer" width="726" height="821" loading="lazy"></div>
-    <div class="ph" data-zoom data-rv style="--d:.3s"><img src="img/look-4.webp" alt="Modelo con la camiseta sin mangas Taking Risk en el desierto" width="735" height="782" loading="lazy"></div>
+    <div class="ph" data-zoom data-rv><img src="img/look-1.webp" alt="Kyley wearing the Taking Risk T-shirt" width="900" height="939" loading="lazy" data-es-alt="Kyley con la camiseta Taking Risk"></div>
+    <div class="ph" data-zoom data-rv style="--d:.1s"><img src="img/look-2.webp" alt="Model with the Taking Risk patch on a mesh shirt" width="900" height="1343" loading="lazy" data-es-alt="Modelo con el parche Taking Risk en una camiseta de malla"></div>
+    <div class="ph" data-zoom data-rv style="--d:.2s"><img src="img/look-3.webp" alt="Model in the Taking Risk T-shirt next to a café racer motorcycle" width="726" height="821" loading="lazy" data-es-alt="Modelo con la camiseta Taking Risk junto a una moto café racer"></div>
+    <div class="ph" data-zoom data-rv style="--d:.3s"><img src="img/look-4.webp" alt="Model in the Taking Risk tank top in the desert" width="735" height="782" loading="lazy" data-es-alt="Modelo con la camiseta sin mangas Taking Risk en el desierto"></div>
   </div>
   <p class="cap" style="color:var(--soft)">Lookbook</p>
   <div class="camp">
-    <div class="ph big" data-zoom data-rv><img src="img/campaign-board.webp" alt="Tablero de lanzamiento: emblema sobre humo junto a la camiseta" width="1600" height="900" loading="lazy"></div>
+    <div class="ph big" data-zoom data-rv><img src="img/campaign-board.webp" alt="Launch board: emblem over smoke next to the T-shirt" width="1600" height="900" loading="lazy" data-es-alt="Tablero de lanzamiento: emblema sobre humo junto a la camiseta"></div>
     <div class="side">
-      <div class="ph" data-zoom data-rv style="--d:.1s"><img src="img/campaign-poster.webp" alt="Póster: emblema dentro de un triángulo sobre un valle de montañas" width="1280" height="832" loading="lazy"></div>
-      <div class="ph" data-zoom data-rv style="--d:.2s"><img src="img/campaign-wall.webp" alt="Emblema pintado en una pared oscura junto a una taza con calavera" width="640" height="640" loading="lazy"></div>
+      <div class="ph" data-zoom data-rv style="--d:.1s"><img src="img/campaign-poster.webp" alt="Poster: emblem inside a triangle over a mountain valley" width="1280" height="832" loading="lazy" data-es-alt="Póster: emblema dentro de un triángulo sobre un valle de montañas"></div>
+      <div class="ph" data-zoom data-rv style="--d:.2s"><img src="img/campaign-wall.webp" alt="Emblem painted on a dark wall next to a skull mug" width="640" height="640" loading="lazy" data-es-alt="Emblema pintado en una pared oscura junto a una taza con calavera"></div>
     </div>
   </div>
-  <p class="cap" style="color:var(--soft)" data-en="Campaign · board, poster and wall">Campaña · tablero, póster y pared</p>
+  <p class="cap" style="color:var(--soft)" data-es="Campaña · tablero, póster y pared">Campaign · board, poster and wall</p>
 </section>
 
-<section class="wrap s" aria-label="Entregables">
+<section class="wrap s" aria-label="Deliverables" data-es-aria-label="Entregables">
   <div class="stats">
-    <div data-rv><b>17</b><p data-en="pages of brand guide">páginas de guía de marca</p></div>
-    <div data-rv style="--d:.1s"><b>26</b><p data-en="vector files in SVG, PDF, EPS and PNG">archivos vectoriales en SVG, PDF, EPS y PNG</p></div>
-    <div data-rv style="--d:.2s"><b>4</b><p data-en="logo versions, plus symbol, badge and wordmark">versiones del logo, más símbolo, sello y wordmark</p></div>
-    <div data-rv style="--d:.3s"><b>1</b><p data-en="ink for screen printing, in every version">tinta para serigrafía, en todas las versiones</p></div>
+    <div data-rv><b>17</b><p data-es="páginas de guía de marca">pages of brand guide</p></div>
+    <div data-rv style="--d:.1s"><b>26</b><p data-es="archivos vectoriales en SVG, PDF, EPS y PNG">vector files in SVG, PDF, EPS and PNG</p></div>
+    <div data-rv style="--d:.2s"><b>4</b><p data-es="versiones del logo, más símbolo, sello y wordmark">logo versions, plus symbol, badge and wordmark</p></div>
+    <div data-rv style="--d:.3s"><b>1</b><p data-es="tinta para serigrafía, en todas las versiones">ink for screen printing, in every version</p></div>
   </div>
 </section>
 
 <section class="cta" aria-labelledby="t-cta">
   <img src="img/smoke.webp" alt="" width="1920" height="1080" loading="lazy">
   <div class="in-c" data-rv>
-    <h2 id="t-cta"><span data-en="Want an identity">¿Quieres una identidad</span> <em class="it" data-en="like this?">así?</em></h2>
-    <p data-en="I build the whole system: logo, versions, type, color and print-ready files.">Te armo el sistema completo: logo, versiones, tipografía, color y archivos listos para imprimir.</p>
-    <div class="btns"><a class="btn gold" href="https://wa.me/19709143216" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</a><a class="btn" href="/conquer/" data-en="See all the work">Ver todos los trabajos</a></div>
+    <h2 id="t-cta"><span data-es="¿Quieres una identidad">Want an identity</span> <em class="it" data-es="así?">like this?</em></h2>
+    <p data-es="Te armo el sistema completo: logo, versiones, tipografía, color y archivos listos para imprimir.">I build the whole system: logo, versions, type, color and print-ready files.</p>
+    <div class="btns"><a class="btn gold" href="https://wa.me/19709143216" data-es="Escríbeme por WhatsApp">Message me on WhatsApp</a><a class="btn" href="/conquer/" data-es="Ver todos los trabajos">See all the work</a></div>
   </div>
 </section>
 
-<a class="wrap next" href="/alero/"><span class="lbl" data-en="Next work">Siguiente trabajo</span><span>Alero Techos →</span></a>
+<a class="wrap next" href="/alero/"><span class="lbl" data-es="Siguiente trabajo">Next work</span><span>Alero Techos →</span></a>
 </main>
 
 <footer>
   <span>© 2026 Conquer, John Greg, Miami, FL</span>
-  <nav aria-label="Legal"><a href="/conquer/" data-en="Privacy">Privacidad</a><a href="/conquer/" data-en="Terms">Términos</a><a href="/">johngreg.com</a></nav>
+  <nav aria-label="Legal"><a href="/conquer/" data-es="Privacidad">Privacy</a><a href="/conquer/" data-es="Términos">Terms</a><a href="/">johngreg.com</a></nav>
 </footer>
 
 <script>
 {
-  /* idioma: el mismo interruptor que johngreg.com y Conquer */
-  const KEY='jg-lang', nodes=[...document.querySelectorAll('[data-en]')], alts=[...document.querySelectorAll('[data-en-alt]')];
-  nodes.forEach(n=>n.setAttribute('data-es',n.innerHTML)); alts.forEach(n=>n.setAttribute('data-es-alt',n.alt));
-  const T={es:'Taking Risk Since Birth · Conquer',en:'Taking Risk Since Birth · Conquer'};
-  function setLang(l){
-    nodes.forEach(n=>{n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-es')});
-    alts.forEach(n=>{n.alt=n.getAttribute(l==='en'?'data-en-alt':'data-es-alt')});
-    document.documentElement.lang=l; document.title=T[l];
-    document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
-    try{localStorage.setItem(KEY,l)}catch(e){}
-  }
-  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-  let saved='es'; try{saved=localStorage.getItem(KEY)||'es'}catch(e){}
-  if(saved==='en') setLang('en');
+  /* idioma: inglés en esta página, español en /es/conquer/taking-risk/ (tools/lang.py construye la copia) */
+  const lang=document.documentElement.lang==='es'?'es':'en';
+  try{localStorage.setItem('jg-lang',lang)}catch(e){}
+  document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{ if(location.hash) a.href=a.getAttribute('href')+location.hash; }));
 
   /* entradas al bajar */
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

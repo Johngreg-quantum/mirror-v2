@@ -103,7 +103,7 @@ if (el.disabled) return;
 M.animate(el, { y: -2 }, SNAP);
 return () => M.animate(el, { y: 0 }, SOFT);
 });
-M.press(pills + ', .lang button', el => {
+M.press(pills + ', .lang a', el => {
 if (el.disabled) return;
 M.animate(el, { scale: 0.95 }, SNAP);
 return () => M.animate(el, { scale: 1 }, SOFT);
@@ -291,7 +291,6 @@ if (on && i >= 0 && Math.abs(i - rawU.get()) > 0.4) goTo(i);
 let pending = 0;
 const relayout = () => { clearTimeout(pending); pending = setTimeout(layout, 120); };
 window.addEventListener('resize', relayout);
-$$('.lang button').forEach(b => b.addEventListener('click', relayout));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 layout();
 }

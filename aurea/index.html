@@ -201,6 +201,9 @@ function splitH1(animate){
 /* idioma */
 const nodes=document.querySelectorAll('[data-en]'),btn=document.getElementById('lang');let lang='es';
 nodes.forEach(n=>{n.dataset.es=n.innerHTML});
+/* inglés por defecto; español si vienes de la versión en español de johngreg.com */
+try{ if(localStorage.getItem('jg-lang')!=='es') lang='en'; }catch(e){ lang='en'; }
+if(lang==='en'){ nodes.forEach(n=>{n.innerHTML=n.dataset.en}); document.documentElement.lang='en'; btn.textContent='ES'; }
 splitH1(true);
 btn.addEventListener('click',()=>{
   lang=lang==='es'?'en':'es';

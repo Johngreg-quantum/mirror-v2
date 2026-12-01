@@ -4,43 +4,24 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 const sstep = (a, b, v) => { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
-/* ---------- Language: Spanish by default, English on request ---------- */
+/* ---------- Language: English at /, Spanish at /es/ (tools/lang.py builds the Spanish page) ---------- */
 const TEXT = {
 es: {
-meta: 'John Greg, CEO & Founder de Conquer Design. Diseñador gráfico creativo: branding, redes sociales y diseño visual.',
 fix: 'Revisa los campos marcados.',
 sending: 'Enviando...',
-sent: 'Mensaje enviado.',
 failed: 'No se pudo enviar. Inténtalo otra vez o escríbeme por X a @JohnGregQuantum.'
 },
 en: {
-meta: 'John Greg, CEO & Founder of Conquer Design. Creative graphic designer: branding, social media and visual design.',
 fix: 'Check the highlighted fields.',
 sending: 'Sending...',
-sent: 'Message sent.',
 failed: 'It could not be sent. Try again, or write to me on X at @JohnGregQuantum.'
 }
 };
-const i18n = $$('[data-en]');
-i18n.forEach(n => { n.dataset.es = n.innerHTML; });
-let lang = 'es';
-let doneState = 'sent';
-const doneTitle = $('#form-done-title');
-function setLang(l, save) {
-lang = l;
-document.documentElement.lang = l;
-i18n.forEach(n => { n.innerHTML = l === 'en' ? n.dataset.en : n.dataset.es; });
-$$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-const meta = $('meta[name="description"]');
-if (meta) meta.setAttribute('content', TEXT[l].meta);
-doneTitle.textContent = TEXT[l][doneState];
-if (save) { try { localStorage.setItem('jg-lang', l); } catch (e) {} }
-}
-try { const s = localStorage.getItem('jg-lang'); if (s === 'en' || s === 'es') lang = s; } catch (e) {}
-const urlLang = /[?&]lang=(en|es)\b/.exec(location.search);
-if (urlLang) lang = urlLang[1];
-setLang(lang, false);
-$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+/* the concept sites (/alero/, /aurea/, /ribera-alba/) open in the language of the page you came from */
+try { localStorage.setItem('jg-lang', lang); } catch (e) {}
+/* the switch keeps your place on the page */
+$$('.lang a').forEach(a => a.addEventListener('click', () => { if (location.hash) a.href = a.getAttribute('href') + location.hash; }));
 /* ---------- Mobile menu ---------- */
 const header = $('.site-header');
 const menuBtn = $('.menu-btn');

@@ -1,16 +1,22 @@
 <!doctype html>
-<html lang="es">
+<!-- English page. Its Spanish lives in data-es and data-es-* attributes. After editing, run python3 tools/lang.py to rebuild the Spanish copy under /es/. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conquer: branding, sitios web en 3D, contenido y redes en Miami</title>
-<meta name="description" content="Conquer es la agencia de John Greg, diseñador gráfico en Miami: branding, sitios web en 3D, contenido y redes. En español y en inglés, con precio fijo y plazo fijo.">
+<title data-es="Conquer: branding, sitios web en 3D, contenido y redes en Miami">Conquer: branding, 3D websites, content and social media in Miami</title>
+<meta name="description" content="Conquer is the agency of John Greg, a graphic designer in Miami: branding, 3D websites, content and social media. In English and Spanish, with a fixed price and a fixed timeline." data-es-content="Conquer es la agencia de John Greg, diseñador gráfico en Miami: branding, sitios web en 3D, contenido y redes. En español y en inglés, con precio fijo y plazo fijo.">
 <link rel="canonical" href="https://www.johngreg.com/conquer/">
+<link rel="alternate" hreflang="en" href="https://www.johngreg.com/conquer/">
+<link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/conquer/">
+<link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/conquer/">
+<meta property="og:locale" content="en_US" data-es-content="es_LA">
+<meta property="og:locale:alternate" content="es_LA" data-es-content="en_US">
 <meta name="theme-color" content="#0B0B0C">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.johngreg.com/conquer/">
-<meta property="og:title" content="Conquer: branding, sitios web en 3D, contenido y redes en Miami">
-<meta property="og:description" content="Branding, sitios web en 3D, contenido y redes para negocios de Miami. En español y en inglés, con precio fijo y plazo fijo.">
+<meta property="og:title" content="Conquer: branding, 3D websites, content and social media in Miami" data-es-content="Conquer: branding, sitios web en 3D, contenido y redes en Miami">
+<meta property="og:description" content="Branding, 3D websites, content and social media for Miami businesses. In English and Spanish, with a fixed price and a fixed timeline." data-es-content="Branding, sitios web en 3D, contenido y redes para negocios de Miami. En español y en inglés, con precio fijo y plazo fijo.">
 <meta property="og:image" content="https://www.johngreg.com/conquer/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23e8e3d7'%3EC%3C/text%3E%3C/svg%3E">
@@ -38,8 +44,8 @@ ul,ol{padding:0;list-style:none}
 .bar nav button:hover{text-decoration:underline;text-underline-offset:6px}
 .right{display:flex;align-items:center;gap:18px}
 .lang{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--steel)}
-.lang button{background:none;border:0;color:inherit;font:inherit;padding:10px 6px;cursor:pointer}
-.lang button[aria-pressed="true"]{color:var(--bone);font-weight:600}
+.lang a{display:inline-block;color:inherit;font:inherit;padding:10px 6px;text-decoration:none}
+.lang a[aria-current="page"]{color:var(--bone);font-weight:600}
 /* rótulos grabados: Garamond en versalitas con aire, como en una tarjeta de imprenta */
 .btn,.bar nav button,.lang,.atajos button,.rama .rv,.oferta .quiero,.oferta .ver,#atras,footer,.elige em{font-family:var(--grabado);font-variant-caps:all-small-caps;letter-spacing:.13em;font-weight:500}
 .bar nav button,.rama .rv,#atras{font-size:17px}
@@ -279,23 +285,23 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
 <body>
 
 <header class="bar">
-  <a class="brand" href="/" aria-label="John Greg, inicio"><b>JG</b><span>Conquer</span></a>
+  <a class="brand" href="/" aria-label="John Greg, home" data-es-aria-label="John Greg, inicio"><b>JG</b><span>Conquer</span></a>
   <nav aria-label="Conquer">
-    <button type="button" data-open="servicios" data-en="What we do">Qué hacemos</button>
-    <button type="button" data-open="trabajos" data-en="Our work">Nuestros trabajos</button>
-    <button type="button" data-open="proceso" data-en="How we work">Cómo trabajamos</button>
-    <button type="button" data-open="nosotros" data-en="Who we are">Quiénes somos</button>
+    <button type="button" data-open="servicios" data-es="Qué hacemos">What we do</button>
+    <button type="button" data-open="trabajos" data-es="Nuestros trabajos">Our work</button>
+    <button type="button" data-open="proceso" data-es="Cómo trabajamos">How we work</button>
+    <button type="button" data-open="nosotros" data-es="Quiénes somos">Who we are</button>
   </nav>
   <div class="right">
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="lang" role="group" aria-label="Language" data-es-aria-label="Idioma">
+      <a href="/conquer/" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/es/conquer/" hreflang="es" lang="es" data-lang="es">ES</a>
     </div>
-    <a class="btn" href="https://wa.me/19709143216" data-en="Message us">Consultar</a>
+    <a class="btn" href="https://wa.me/19709143216" data-es="Consultar">Message us</a>
   </div>
 </header>
 
 <main>
-<div class="cine c-intro" data-src="intro.mp4"><video playsinline preload="none"></video><button type="button" class="btn c-son" data-en="Sound on">Con sonido</button><button type="button" class="btn c-salta" data-en="Skip">Saltar</button></div>
+<div class="cine c-intro" data-src="intro.mp4"><video playsinline preload="none"></video><button type="button" class="btn c-son" data-es="Con sonido">Sound on</button><button type="button" class="btn c-salta" data-es="Saltar">Skip</button></div>
 <div class="portada" id="portada"><div class="pin">
 <section class="hero dark" id="inicio">
   <h1 class="sr">Conquer. Elite Designs.</h1>
@@ -306,10 +312,10 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
     <canvas class="elite" id="elite"></canvas>
   </div>
   <div class="after">
-    <p class="lede" data-en="Branding, 3D websites, content and social media for Miami businesses. In Spanish and English, with a fixed deadline.">Branding, sitios web en 3D, contenido y redes para negocios de Miami. En español y en inglés, con plazo fijo.</p>
+    <p class="lede" data-es="Branding, sitios web en 3D, contenido y redes para negocios de Miami. En español y en inglés, con plazo fijo.">Branding, 3D websites, content and social media for Miami businesses. In Spanish and English, with a fixed deadline.</p>
     <div class="actions">
-      <a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
-      <button type="button" class="btn" data-open="trabajos" data-en="See the work">Ver los trabajos</button>
+      <a class="btn fill" href="https://wa.me/19709143216" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</a>
+      <button type="button" class="btn" data-open="trabajos" data-es="Ver los trabajos">See the work</button>
     </div>
   </div>
 </section>
@@ -321,30 +327,30 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
   <div class="stick">
     <canvas aria-hidden="true"></canvas>
     <div class="gcopy">
-      <h2 data-en="&lt;span&gt;First impressions&lt;/span&gt;&lt;em&gt;can be conquered too.&lt;/em&gt;"><span>La primera impresión</span><em>también se conquista.</em></h2>
-      <p data-en="Scroll down and walk through what we do, stop by stop.">Baja y recorre lo que hacemos, parada por parada.</p>
-      <p class="pista"><span class="raton" data-en="Move the cursor and the field lights up.">Mueve el cursor y el campo se enciende.</span><span class="dedo" data-en="Slide your finger and the field lights up.">Pasa el dedo y el campo se enciende.</span></p>
+      <h2 data-es="<span>La primera impresión</span><em>también se conquista.</em>"><span>First impressions</span><em>can be conquered too.</em></h2>
+      <p data-es="Baja y recorre lo que hacemos, parada por parada.">Scroll down and walk through what we do, stop by stop.</p>
+      <p class="pista"><span class="raton" data-es="Mueve el cursor y el campo se enciende.">Move the cursor and the field lights up.</span><span class="dedo" data-es="Pasa el dedo y el campo se enciende.">Slide your finger and the field lights up.</span></p>
     </div>
-    <button type="button" class="rama" data-open="servicios"><strong data-en="What we do">Qué hacemos</strong><span class="rd" data-en="Branding, websites, content and social media. Each one with its price.">Branding, sitios web, contenido y redes. Cada cosa con su precio.</span><span class="rv" data-en="See services and prices">Ver servicios y precios</span></button>
-    <button type="button" class="rama" data-open="trabajos"><strong data-en="Our work">Nuestros trabajos</strong><span class="rd" data-en="Three sites you can open right now.">Tres sitios que puedes abrir ahora.</span><span class="rv" data-en="See the work">Ver los trabajos</span></button>
-    <button type="button" class="rama" data-open="proceso"><strong data-en="How we work">Cómo trabajamos</strong><span class="rd" data-en="Five steps, ten business days.">Cinco pasos, diez días hábiles.</span><span class="rv" data-en="See the process">Ver el proceso</span></button>
-    <button type="button" class="rama" data-open="nosotros"><strong data-en="Who we are">Quiénes somos</strong><span class="rd" data-en="A design studio in Miami, led by a graphic designer.">Un estudio de diseño en Miami, dirigido por un diseñador gráfico.</span><span class="rv" data-en="Meet Conquer">Conocer Conquer</span></button>
-    <button type="button" class="rama" data-open="hablemos"><strong data-en="Let's talk">Hablemos</strong><span class="rd" data-en="We'll record a 90-second video with what we would change on your site.">Te grabamos un video de 90 segundos con lo que cambiaríamos en tu sitio.</span><span class="rv" data-en="Ask for the video">Pedir el video</span></button>
+    <button type="button" class="rama" data-open="servicios"><strong data-es="Qué hacemos">What we do</strong><span class="rd" data-es="Branding, sitios web, contenido y redes. Cada cosa con su precio.">Branding, websites, content and social media. Each one with its price.</span><span class="rv" data-es="Ver servicios y precios">See services and prices</span></button>
+    <button type="button" class="rama" data-open="trabajos"><strong data-es="Nuestros trabajos">Our work</strong><span class="rd" data-es="Tres sitios que puedes abrir ahora.">Three sites you can open right now.</span><span class="rv" data-es="Ver los trabajos">See the work</span></button>
+    <button type="button" class="rama" data-open="proceso"><strong data-es="Cómo trabajamos">How we work</strong><span class="rd" data-es="Cinco pasos, diez días hábiles.">Five steps, ten business days.</span><span class="rv" data-es="Ver el proceso">See the process</span></button>
+    <button type="button" class="rama" data-open="nosotros"><strong data-es="Quiénes somos">Who we are</strong><span class="rd" data-es="Un estudio de diseño en Miami, dirigido por un diseñador gráfico.">A design studio in Miami, led by a graphic designer.</span><span class="rv" data-es="Conocer Conquer">Meet Conquer</span></button>
+    <button type="button" class="rama" data-open="hablemos"><strong data-es="Hablemos">Let's talk</strong><span class="rd" data-es="Te grabamos un video de 90 segundos con lo que cambiaríamos en tu sitio.">We'll record a 90-second video with what we would change on your site.</span><span class="rv" data-es="Pedir el video">Ask for the video</span></button>
     <div class="cine c-fin" data-src="final.mp4" data-src-v="final-v.mp4"><video muted loop playsinline preload="none"></video></div>
     <div class="final">
-      <h2 data-en="&lt;span&gt;Conquer.&lt;/span&gt;&lt;em&gt;It's time you conquer.&lt;/em&gt;"><span>Conquer.</span><em>Es tu hora de conquistar.</em></h2>
-      <p data-en="Message us and we'll record a 90-second video with what we would change on your site.">Escríbenos y te grabamos un video de 90 segundos con lo que cambiaríamos en tu sitio.</p>
+      <h2 data-es="<span>Conquer.</span><em>Es tu hora de conquistar.</em>"><span>Conquer.</span><em>It's time you conquer.</em></h2>
+      <p data-es="Escríbenos y te grabamos un video de 90 segundos con lo que cambiaríamos en tu sitio.">Message us and we'll record a 90-second video with what we would change on your site.</p>
       <div class="actions">
-        <a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
-        <button type="button" class="btn" data-open="servicios" data-en="See services and prices">Ver servicios y precios</button>
+        <a class="btn fill" href="https://wa.me/19709143216" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</a>
+        <button type="button" class="btn" data-open="servicios" data-es="Ver servicios y precios">See services and prices</button>
       </div>
     </div>
     <div class="atajos">
-      <button type="button" data-open="servicios" data-en="Services">Servicios</button>
-      <button type="button" data-open="trabajos" data-en="Work">Trabajos</button>
-      <button type="button" data-open="proceso" data-en="Process">Proceso</button>
-      <button type="button" data-open="nosotros" data-en="About">Nosotros</button>
-      <button type="button" data-open="hablemos" data-en="Let's talk">Hablemos</button>
+      <button type="button" data-open="servicios" data-es="Servicios">Services</button>
+      <button type="button" data-open="trabajos" data-es="Trabajos">Work</button>
+      <button type="button" data-open="proceso" data-es="Proceso">Process</button>
+      <button type="button" data-open="nosotros" data-es="Nosotros">About</button>
+      <button type="button" data-open="hablemos" data-es="Hablemos">Let's talk</button>
     </div>
   </div>
 </section>
@@ -352,224 +358,224 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
 
 <dialog class="panel" id="panel" aria-label="Conquer">
   <div class="pbar">
-    <button type="button" id="atras"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span id="atras-t">Volver</span></button>
-    <a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
+    <button type="button" id="atras"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span id="atras-t" data-es="Volver">Back</span></button>
+    <a class="btn fill" href="https://wa.me/19709143216" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</a>
   </div>
   <div class="pbody">
 
     <section class="view" data-view="servicios" hidden>
-      <h2 data-en="What we do">Qué hacemos</h2>
-      <p class="intro" data-en="Four things. Pick one and you'll see only that, with its price.">Cuatro cosas. Elige una y ves solo eso, con su precio.</p>
+      <h2 data-es="Qué hacemos">What we do</h2>
+      <p class="intro" data-es="Cuatro cosas. Elige una y ves solo eso, con su precio.">Four things. Pick one and you'll see only that, with its price.</p>
       <div class="elige">
-        <button type="button" data-go="marca"><b data-en="Branding">Branding</b><i data-en="Logo, brand identity and graphic design for social media and print.">Logo, identidad de marca y diseño gráfico para redes e impresos.</i><em data-en="from $120">desde $120</em></button>
-        <button type="button" data-go="web"><b data-en="Websites">Sitios web</b><i data-en="From a single page to a site built around a 3D scene.">Desde una sola página hasta un sitio alrededor de una escena 3D.</i><em data-en="from $1,200">desde $1,200</em></button>
-        <button type="button" data-go="contenido"><b data-en="Content">Contenido</b><i data-en="Reels, photos and event coverage, filmed by us or by you.">Reels, fotos y cobertura de eventos, grabado por nosotros o por ti.</i><em data-en="from $60">desde $60</em></button>
-        <button type="button" data-go="redes"><b data-en="Social media">Redes</b><i data-en="Someone running your accounts every month.">Alguien que lleva tus cuentas cada mes.</i><em data-en="from $250">desde $250</em></button>
+        <button type="button" data-go="marca"><b data-es="Branding">Branding</b><i data-es="Logo, identidad de marca y diseño gráfico para redes e impresos.">Logo, brand identity and graphic design for social media and print.</i><em data-es="desde $120">from $120</em></button>
+        <button type="button" data-go="web"><b data-es="Sitios web">Websites</b><i data-es="Desde una sola página hasta un sitio alrededor de una escena 3D.">From a single page to a site built around a 3D scene.</i><em data-es="desde $1,200">from $1,200</em></button>
+        <button type="button" data-go="contenido"><b data-es="Contenido">Content</b><i data-es="Reels, fotos y cobertura de eventos, grabado por nosotros o por ti.">Reels, photos and event coverage, filmed by us or by you.</i><em data-es="desde $60">from $60</em></button>
+        <button type="button" data-go="redes"><b data-es="Redes">Social media</b><i data-es="Alguien que lleva tus cuentas cada mes.">Someone running your accounts every month.</i><em data-es="desde $250">from $250</em></button>
       </div>
     </section>
 
     <section class="view" data-view="marca" data-parent="servicios" hidden>
-      <p class="miga" data-en="What we do">Qué hacemos</p>
-      <h2 data-en="Branding">Branding</h2>
-      <p class="intro" data-en="Graphic design is where we started. Prices are starting points.">El diseño gráfico es de donde venimos. Los precios son de partida.</p>
+      <p class="miga" data-es="Qué hacemos">What we do</p>
+      <h2 data-es="Branding">Branding</h2>
+      <p class="intro" data-es="El diseño gráfico es de donde venimos. Los precios son de partida.">Graphic design is where we started. Prices are starting points.</p>
       <ul class="oferta">
-        <li><h3 data-en="Logo">Logo</h3><span class="d" data-en="Main logo, secondary version and icon, delivered as vectors.">Logo principal, versión secundaria e ícono, entregados en vector.</span><span class="pq" data-en="For businesses that are opening or using a logo made in a hurry.">Para negocios que abren o que usan un logo hecho a la carrera.</span><span class="p">$450<small data-en="one-time payment">pago único</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Brand identity">Identidad de marca</h3><span class="d" data-en="Logo, color palette, typefaces and a usage guide so everything looks the same.">Logo, paleta de color, tipografías y una guía de uso para que todo se vea igual.</span><span class="pq" data-en="For brands that already sell and look different everywhere.">Para marcas que ya venden y se ven distintas en cada lugar.</span><span class="p">$950<small data-en="one-time payment">pago único</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Social media design">Diseño para redes</h3><span class="d" data-en="10 posts designed with your brand, ready to publish.">10 publicaciones diseñadas con tu marca, listas para subir.</span><span class="pq" data-en="For people who post often and want their profile to look like one brand.">Para quien publica seguido y quiere que su perfil se vea de una sola marca.</span><span class="p">$250<small data-en="per pack">por paquete</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Visual design">Diseño visual</h3><span class="d" data-en="Flyers, menus, cards, packaging and product mockups.">Flyers, menús, tarjetas, empaques y mockups de producto.</span><span class="pq" data-en="For a single piece that has to come out right the first time.">Para una pieza suelta que tiene que salir bien a la primera.</span><span class="p">$120<small data-en="per piece, from">por pieza, desde</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
+        <li><h3 data-es="Logo">Logo</h3><span class="d" data-es="Logo principal, versión secundaria e ícono, entregados en vector.">Main logo, secondary version and icon, delivered as vectors.</span><span class="pq" data-es="Para negocios que abren o que usan un logo hecho a la carrera.">For businesses that are opening or using a logo made in a hurry.</span><span class="p">$450<small data-es="pago único">one-time payment</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Identidad de marca">Brand identity</h3><span class="d" data-es="Logo, paleta de color, tipografías y una guía de uso para que todo se vea igual.">Logo, color palette, typefaces and a usage guide so everything looks the same.</span><span class="pq" data-es="Para marcas que ya venden y se ven distintas en cada lugar.">For brands that already sell and look different everywhere.</span><span class="p">$950<small data-es="pago único">one-time payment</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Diseño para redes">Social media design</h3><span class="d" data-es="10 publicaciones diseñadas con tu marca, listas para subir.">10 posts designed with your brand, ready to publish.</span><span class="pq" data-es="Para quien publica seguido y quiere que su perfil se vea de una sola marca.">For people who post often and want their profile to look like one brand.</span><span class="p">$250<small data-es="por paquete">per pack</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Diseño visual">Visual design</h3><span class="d" data-es="Flyers, menús, tarjetas, empaques y mockups de producto.">Flyers, menus, cards, packaging and product mockups.</span><span class="pq" data-es="Para una pieza suelta que tiene que salir bien a la primera.">For a single piece that has to come out right the first time.</span><span class="p">$120<small data-es="por pieza, desde">per piece, from</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
       </ul>
-      <h4 data-en="How it works">Cómo funciona</h4>
+      <h4 data-es="Cómo funciona">How it works</h4>
       <ol class="steps">
-        <li><h3 data-en="Call">Llamada</h3><p data-en="You tell us about your business, who you sell to and which brands you like.">Nos cuentas tu negocio, a quién le vendes y qué marcas te gustan.</p></li>
-        <li><h3 data-en="Direction">Dirección</h3><p data-en="We show you the visual direction before drawing the logo.">Te mostramos el rumbo visual antes de dibujar el logo.</p></li>
-        <li><h3 data-en="Design">Diseño</h3><p data-en="We develop the proposal and refine it with you.">Trabajamos la propuesta y la ajustamos contigo.</p></li>
-        <li><h3 data-en="Delivery">Entrega</h3><p data-en="You receive the files ready for print, web and social media.">Recibes los archivos listos para imprenta, web y redes.</p></li>
+        <li><h3 data-es="Llamada">Call</h3><p data-es="Nos cuentas tu negocio, a quién le vendes y qué marcas te gustan.">You tell us about your business, who you sell to and which brands you like.</p></li>
+        <li><h3 data-es="Dirección">Direction</h3><p data-es="Te mostramos el rumbo visual antes de dibujar el logo.">We show you the visual direction before drawing the logo.</p></li>
+        <li><h3 data-es="Diseño">Design</h3><p data-es="Trabajamos la propuesta y la ajustamos contigo.">We develop the proposal and refine it with you.</p></li>
+        <li><h3 data-es="Entrega">Delivery</h3><p data-es="Recibes los archivos listos para imprenta, web y redes.">You receive the files ready for print, web and social media.</p></li>
       </ol>
     </section>
 
     <section class="view" data-view="web" data-parent="servicios" hidden>
-      <p class="miga" data-en="What we do">Qué hacemos</p>
-      <h2 data-en="Websites">Sitios web</h2>
-      <p class="intro" data-en="One fixed price for each kind of site. We write the copy after a 15-minute call, and you approve the home page first.">Un precio fijo para cada tipo de sitio. Los textos los escribimos nosotros a partir de una llamada de 15 minutos, y apruebas primero la portada.</p>
+      <p class="miga" data-es="Qué hacemos">What we do</p>
+      <h2 data-es="Sitios web">Websites</h2>
+      <p class="intro" data-es="Un precio fijo para cada tipo de sitio. Los textos los escribimos nosotros a partir de una llamada de 15 minutos, y apruebas primero la portada.">One fixed price for each kind of site. We write the copy after a 15-minute call, and you approve the home page first.</p>
       <div class="oferta">
-        <details><summary><h3>Signature 3D</h3><span class="d" data-en="A site built around a 3D scene made for your business.">Un sitio alrededor de una escena 3D hecha para tu negocio.</span><span class="pq" data-en="For brands that sell on image and want their site to be what people talk about.">Para marcas que venden por imagen y quieren que su sitio sea lo que la gente comenta.</span><span class="p">$6,500<small data-en="from">desde</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <ul class="mas"><li data-en="A 3D model of your product or your work, made in Blender">Modelo 3D de tu producto o de tu trabajo, hecho en Blender</li><li data-en="Animation tied to the scroll, on desktop and phone">Animación ligada al scroll, en escritorio y celular</li><li data-en="Spanish and English, tap to call and WhatsApp">Español e inglés, clic para llamar y WhatsApp</li></ul>
-      <p class="intro" style="margin-top:8px"><button type="button" class="btn" data-open="proceso" data-en="See how a site gets made">Ver cómo se hace un sitio</button></p></details>
-        <details><summary><h3 data-en="Conquer Site">Sitio Conquer</h3><span class="d" data-en="A business with several services.">Un negocio con varios servicios.</span><span class="pq" data-en="For businesses with several services that rely on Instagram or an old site today.">Para negocios con varios servicios que hoy dependen de Instagram o de un sitio viejo.</span><span class="p">$2,800<small data-en="founder price: $1,800">precio de fundador: $1,800</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="Up to 6 pages, one page per main service, optimized Google Business Profile.">Hasta 6 páginas, una por servicio principal, Google Business Profile optimizado.</dd></div><div><dt data-en="Delivery">Entrega</dt><dd data-en="10 business days">10 días hábiles</dd></div><div><dt data-en="Revisions">Revisiones</dt><dd data-en="2 rounds">2 rondas</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
-        <details><summary><h3>Landing Conquer</h3><span class="d" data-en="One service or one campaign.">Un servicio o una campaña.</span><span class="pq" data-en="For launching one service, a promotion or an ad campaign.">Para lanzar un servicio, una promoción o una campaña de anuncios.</span><span class="p">$1,200<small data-en="founder price: $750">precio de fundador: $750</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="One long page, tap to call and WhatsApp, form, Spanish and English, analytics.">Una página larga, clic para llamar y WhatsApp, formulario, español e inglés, analítica.</dd></div><div><dt data-en="Delivery">Entrega</dt><dd data-en="5 business days">5 días hábiles</dd></div><div><dt data-en="Revisions">Revisiones</dt><dd data-en="1 round">1 ronda</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
-        <details><summary><h3 data-en="Site &lt;i class=&quot;mas&quot;&gt;+&lt;/i&gt; Growth">Sitio <i class="mas">+</i> Crecimiento</h3><span class="d" data-en="Someone handles it every month.">Alguien se encarga cada mes.</span><span class="pq" data-en="For owners who don't want to touch the site again after launch.">Para dueños que no quieren volver a tocar el sitio después de lanzarlo.</span><span class="p">$2,800<small data-en="+ $397 a month">+ $397 al mes</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="The Conquer Site plus monthly changes, an automatic reply to every lead, review requests and a monthly report.">El Sitio Conquer más cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.</dd></div><div><dt data-en="Delivery">Entrega</dt><dd data-en="10 business days, then monthly">10 días hábiles, luego mensual</dd></div><div><dt data-en="Revisions">Revisiones</dt><dd data-en="2 rounds, plus 2 hours of changes a month">2 rondas, más 2 horas de cambios al mes</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
-        <details><summary><h3 data-en="Site care">Mantenimiento de sitio</h3><span class="d" data-en="You already have a site. We keep it up to date.">Ya tienes sitio. Nosotros lo mantenemos al día.</span><span class="pq" data-en="For businesses that already have a site and nobody to update it.">Para negocios que ya tienen sitio y nadie que lo actualice.</span><span class="p">$397<small data-en="a month">al mes</small></span><span class="ver" data-en="See what it includes">Ver qué incluye</span></summary>
-          <dl class="mas"><div><dt data-en="Includes">Incluye</dt><dd data-en="Monthly changes, an automatic reply to every lead, review requests and a monthly report.">Cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.</dd></div><div><dt data-en="Changes">Cambios</dt><dd data-en="2 hours a month">2 horas al mes</dd></div><div><dt data-en="If we didn't build it">Si no lo hicimos nosotros</dt><dd data-en="We review your site first and tell you if we can take it on.">Primero revisamos tu sitio y te decimos si lo podemos tomar.</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></details>
+        <details><summary><h3>Signature 3D</h3><span class="d" data-es="Un sitio alrededor de una escena 3D hecha para tu negocio.">A site built around a 3D scene made for your business.</span><span class="pq" data-es="Para marcas que venden por imagen y quieren que su sitio sea lo que la gente comenta.">For brands that sell on image and want their site to be what people talk about.</span><span class="p">$6,500<small data-es="desde">from</small></span><span class="ver" data-es="Ver qué incluye">See what it includes</span></summary>
+          <ul class="mas"><li data-es="Modelo 3D de tu producto o de tu trabajo, hecho en Blender">A 3D model of your product or your work, made in Blender</li><li data-es="Animación ligada al scroll, en escritorio y celular">Animation tied to the scroll, on desktop and phone</li><li data-es="Español e inglés, clic para llamar y WhatsApp">Spanish and English, tap to call and WhatsApp</li></ul>
+      <p class="intro" style="margin-top:8px"><button type="button" class="btn" data-open="proceso" data-es="Ver cómo se hace un sitio">See how a site gets made</button></p></details>
+        <details><summary><h3 data-es="Sitio Conquer">Conquer Site</h3><span class="d" data-es="Un negocio con varios servicios.">A business with several services.</span><span class="pq" data-es="Para negocios con varios servicios que hoy dependen de Instagram o de un sitio viejo.">For businesses with several services that rely on Instagram or an old site today.</span><span class="p">$2,800<small data-es="precio de fundador: $1,800">founder price: $1,800</small></span><span class="ver" data-es="Ver qué incluye">See what it includes</span></summary>
+          <dl class="mas"><div><dt data-es="Incluye">Includes</dt><dd data-es="Hasta 6 páginas, una por servicio principal, Google Business Profile optimizado.">Up to 6 pages, one page per main service, optimized Google Business Profile.</dd></div><div><dt data-es="Entrega">Delivery</dt><dd data-es="10 días hábiles">10 business days</dd></div><div><dt data-es="Revisiones">Revisions</dt><dd data-es="2 rondas">2 rounds</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></details>
+        <details><summary><h3>Landing Conquer</h3><span class="d" data-es="Un servicio o una campaña.">One service or one campaign.</span><span class="pq" data-es="Para lanzar un servicio, una promoción o una campaña de anuncios.">For launching one service, a promotion or an ad campaign.</span><span class="p">$1,200<small data-es="precio de fundador: $750">founder price: $750</small></span><span class="ver" data-es="Ver qué incluye">See what it includes</span></summary>
+          <dl class="mas"><div><dt data-es="Incluye">Includes</dt><dd data-es="Una página larga, clic para llamar y WhatsApp, formulario, español e inglés, analítica.">One long page, tap to call and WhatsApp, form, Spanish and English, analytics.</dd></div><div><dt data-es="Entrega">Delivery</dt><dd data-es="5 días hábiles">5 business days</dd></div><div><dt data-es="Revisiones">Revisions</dt><dd data-es="1 ronda">1 round</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></details>
+        <details><summary><h3 data-es="Sitio <i class=&quot;mas&quot;>+</i> Crecimiento">Site <i class="mas">+</i> Growth</h3><span class="d" data-es="Alguien se encarga cada mes.">Someone handles it every month.</span><span class="pq" data-es="Para dueños que no quieren volver a tocar el sitio después de lanzarlo.">For owners who don't want to touch the site again after launch.</span><span class="p">$2,800<small data-es="+ $397 al mes">+ $397 a month</small></span><span class="ver" data-es="Ver qué incluye">See what it includes</span></summary>
+          <dl class="mas"><div><dt data-es="Incluye">Includes</dt><dd data-es="El Sitio Conquer más cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.">The Conquer Site plus monthly changes, an automatic reply to every lead, review requests and a monthly report.</dd></div><div><dt data-es="Entrega">Delivery</dt><dd data-es="10 días hábiles, luego mensual">10 business days, then monthly</dd></div><div><dt data-es="Revisiones">Revisions</dt><dd data-es="2 rondas, más 2 horas de cambios al mes">2 rounds, plus 2 hours of changes a month</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></details>
+        <details><summary><h3 data-es="Mantenimiento de sitio">Site care</h3><span class="d" data-es="Ya tienes sitio. Nosotros lo mantenemos al día.">You already have a site. We keep it up to date.</span><span class="pq" data-es="Para negocios que ya tienen sitio y nadie que lo actualice.">For businesses that already have a site and nobody to update it.</span><span class="p">$397<small data-es="al mes">a month</small></span><span class="ver" data-es="Ver qué incluye">See what it includes</span></summary>
+          <dl class="mas"><div><dt data-es="Incluye">Includes</dt><dd data-es="Cambios cada mes, respuesta automática a cada solicitud, pedidos de reseñas y reporte mensual.">Monthly changes, an automatic reply to every lead, review requests and a monthly report.</dd></div><div><dt data-es="Cambios">Changes</dt><dd data-es="2 horas al mes">2 hours a month</dd></div><div><dt data-es="Si no lo hicimos nosotros">If we didn't build it</dt><dd data-es="Primero revisamos tu sitio y te decimos si lo podemos tomar.">We review your site first and tell you if we can take it on.</dd></div></dl><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></details>
       </div>
-      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a><button type="button" class="btn" data-open="trabajos" data-en="See three sites we built">Ver tres sitios hechos</button></div>
+      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</a><button type="button" class="btn" data-open="trabajos" data-es="Ver tres sitios hechos">See three sites we built</button></div>
     </section>
 
     <section class="view" data-view="contenido" data-parent="servicios" hidden>
-      <p class="miga" data-en="What we do">Qué hacemos</p>
-      <h2 data-en="Content">Contenido</h2>
-      <p class="intro" data-en="Prices are starting points; the final one depends on how much we film.">Los precios son de partida; el final depende de cuánto grabemos.</p>
+      <p class="miga" data-es="Qué hacemos">What we do</p>
+      <h2 data-es="Contenido">Content</h2>
+      <p class="intro" data-es="Los precios son de partida; el final depende de cuánto grabemos.">Prices are starting points; the final one depends on how much we film.</p>
       <ul class="oferta">
-        <li><h3 data-en="Monthly content">Contenido mensual</h3><span class="d" data-en="One shoot a month, 8 reels and 15 edited photos.">Una sesión de grabación al mes, 8 reels y 15 fotos editadas.</span><span class="pq" data-en="For businesses with a location that need a month of content from one shoot.">Para negocios con local que necesitan un mes de contenido en una sola grabación.</span><span class="p">$1,200<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Personal brand">Marca personal</h3><span class="d" data-en="A lifestyle shoot, 6 reels and the month's content guide.">Sesión de estilo de vida, 6 reels y la guía de contenido del mes.</span><span class="pq" data-en="For professionals who are the face of their business: realtors, coaches, stylists.">Para profesionales que son la cara de su negocio: realtors, coaches, estilistas.</span><span class="p">$900<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Remote content">Contenido remoto</h3><span class="d" data-en="You film. We bring the ideas, the scripts and the editing for 8 videos.">Tú grabas. Nosotros ponemos las ideas, los guiones y la edición de 8 videos.</span><span class="pq" data-en="For people who already film on their phone and have no time to edit.">Para quien ya graba con su teléfono y no tiene tiempo de editar.</span><span class="p">$600<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Event coverage">Cobertura de eventos</h3><span class="d" data-en="Photo and video for up to 3 hours, a recap reel and an edited gallery.">Foto y video hasta 3 horas, un reel resumen y galería editada.</span><span class="pq" data-en="For openings, launches and events that only happen once.">Para inauguraciones, lanzamientos y eventos que solo pasan una vez.</span><span class="p">$450<small data-en="per event">por evento</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Video editing">Edición de video</h3><span class="d" data-en="A short video with captions, music and cover.">Video corto con subtítulos, música y portada.</span><span class="pq" data-en="For people with saved footage who want it published properly.">Para quien tiene videos guardados y quiere publicarlos bien.</span><span class="p">$60<small data-en="per video">por video</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
+        <li><h3 data-es="Contenido mensual">Monthly content</h3><span class="d" data-es="Una sesión de grabación al mes, 8 reels y 15 fotos editadas.">One shoot a month, 8 reels and 15 edited photos.</span><span class="pq" data-es="Para negocios con local que necesitan un mes de contenido en una sola grabación.">For businesses with a location that need a month of content from one shoot.</span><span class="p">$1,200<small data-es="al mes">a month</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Marca personal">Personal brand</h3><span class="d" data-es="Sesión de estilo de vida, 6 reels y la guía de contenido del mes.">A lifestyle shoot, 6 reels and the month's content guide.</span><span class="pq" data-es="Para profesionales que son la cara de su negocio: realtors, coaches, estilistas.">For professionals who are the face of their business: realtors, coaches, stylists.</span><span class="p">$900<small data-es="al mes">a month</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Contenido remoto">Remote content</h3><span class="d" data-es="Tú grabas. Nosotros ponemos las ideas, los guiones y la edición de 8 videos.">You film. We bring the ideas, the scripts and the editing for 8 videos.</span><span class="pq" data-es="Para quien ya graba con su teléfono y no tiene tiempo de editar.">For people who already film on their phone and have no time to edit.</span><span class="p">$600<small data-es="al mes">a month</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Cobertura de eventos">Event coverage</h3><span class="d" data-es="Foto y video hasta 3 horas, un reel resumen y galería editada.">Photo and video for up to 3 hours, a recap reel and an edited gallery.</span><span class="pq" data-es="Para inauguraciones, lanzamientos y eventos que solo pasan una vez.">For openings, launches and events that only happen once.</span><span class="p">$450<small data-es="por evento">per event</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Edición de video">Video editing</h3><span class="d" data-es="Video corto con subtítulos, música y portada.">A short video with captions, music and cover.</span><span class="pq" data-es="Para quien tiene videos guardados y quiere publicarlos bien.">For people with saved footage who want it published properly.</span><span class="p">$60<small data-es="por video">per video</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
       </ul>
-      <h4 data-en="How it works">Cómo funciona</h4>
+      <h4 data-es="Cómo funciona">How it works</h4>
       <ol class="steps">
-        <li><h3 data-en="Plan">Plan</h3><p data-en="We define the month's topics and the shot list with you.">Definimos contigo los temas del mes y la lista de tomas.</p></li>
-        <li><h3 data-en="Shoot">Grabación</h3><p data-en="We come to your business, or you send us what you filmed.">Vamos a tu negocio, o nos mandas lo que grabaste.</p></li>
-        <li><h3 data-en="Editing">Edición</h3><p data-en="We cut, add subtitles, music and your brand.">Cortamos, ponemos subtítulos, música y tu marca.</p></li>
-        <li><h3 data-en="Review">Revisión</h3><p data-en="You see everything before it goes out and ask for changes.">Ves todo antes de publicar y pides cambios.</p></li>
-        <li><h3 data-en="Delivery">Entrega</h3><p data-en="It arrives in a folder, in each network's format.">Te llega en una carpeta, en el formato de cada red.</p></li>
+        <li><h3 data-es="Plan">Plan</h3><p data-es="Definimos contigo los temas del mes y la lista de tomas.">We define the month's topics and the shot list with you.</p></li>
+        <li><h3 data-es="Grabación">Shoot</h3><p data-es="Vamos a tu negocio, o nos mandas lo que grabaste.">We come to your business, or you send us what you filmed.</p></li>
+        <li><h3 data-es="Edición">Editing</h3><p data-es="Cortamos, ponemos subtítulos, música y tu marca.">We cut, add subtitles, music and your brand.</p></li>
+        <li><h3 data-es="Revisión">Review</h3><p data-es="Ves todo antes de publicar y pides cambios.">You see everything before it goes out and ask for changes.</p></li>
+        <li><h3 data-es="Entrega">Delivery</h3><p data-es="Te llega en una carpeta, en el formato de cada red.">It arrives in a folder, in each network's format.</p></li>
       </ol>
-      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a></div>
+      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</a></div>
     </section>
 
     <section class="view" data-view="redes" data-parent="servicios" hidden>
-      <p class="miga" data-en="What we do">Qué hacemos</p>
-      <h2 data-en="Social media">Redes</h2>
-      <p class="intro" data-en="Prices are starting points.">Los precios son de partida.</p>
+      <p class="miga" data-es="Qué hacemos">What we do</p>
+      <h2 data-es="Redes">Social media</h2>
+      <p class="intro" data-es="Los precios son de partida.">Prices are starting points.</p>
       <ul class="oferta">
-        <li><h3 data-en="Social media management">Gestión de redes</h3><span class="d" data-en="Calendar, 12 posts, stories, replies to comments and messages, monthly report.">Calendario, 12 publicaciones, historias, respuesta a comentarios y mensajes, reporte mensual.</span><span class="pq" data-en="For owners who want to be on social media without posting themselves.">Para dueños que quieren estar en redes sin publicar ellos mismos.</span><span class="p">$750<small data-en="a month">al mes</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Creative direction">Dirección creativa</h3><span class="d" data-en="Concept, moodboard and visual guide for a launch or a campaign.">Concepto, moodboard y guía visual para un lanzamiento o una campaña.</span><span class="pq" data-en="For brands about to launch something that need everything to look like one piece.">Para marcas que van a lanzar algo y necesitan que todo se vea de una sola pieza.</span><span class="p">$500<small data-en="per project">por proyecto</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
-        <li><h3 data-en="Instagram optimization">Optimización de Instagram</h3><span class="d" data-en="Bio, highlights, link and 9 templates.">Bio, destacados, enlace y 9 plantillas.</span><span class="pq" data-en="For profiles that get visits but no messages.">Para perfiles que reciben visitas pero no mensajes.</span><span class="p">$250<small data-en="one time">pago único</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-en="I want this">Lo quiero</a></li>
+        <li><h3 data-es="Gestión de redes">Social media management</h3><span class="d" data-es="Calendario, 12 publicaciones, historias, respuesta a comentarios y mensajes, reporte mensual.">Calendar, 12 posts, stories, replies to comments and messages, monthly report.</span><span class="pq" data-es="Para dueños que quieren estar en redes sin publicar ellos mismos.">For owners who want to be on social media without posting themselves.</span><span class="p">$750<small data-es="al mes">a month</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Dirección creativa">Creative direction</h3><span class="d" data-es="Concepto, moodboard y guía visual para un lanzamiento o una campaña.">Concept, moodboard and visual guide for a launch or a campaign.</span><span class="pq" data-es="Para marcas que van a lanzar algo y necesitan que todo se vea de una sola pieza.">For brands about to launch something that need everything to look like one piece.</span><span class="p">$500<small data-es="por proyecto">per project</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
+        <li><h3 data-es="Optimización de Instagram">Instagram optimization</h3><span class="d" data-es="Bio, destacados, enlace y 9 plantillas.">Bio, highlights, link and 9 templates.</span><span class="pq" data-es="Para perfiles que reciben visitas pero no mensajes.">For profiles that get visits but no messages.</span><span class="p">$250<small data-es="pago único">one time</small></span><a class="quiero" href="https://wa.me/19709143216" target="_blank" rel="noopener" data-quiero data-es="Lo quiero">I want this</a></li>
       </ul>
-      <h4 data-en="How it works">Cómo funciona</h4>
+      <h4 data-es="Cómo funciona">How it works</h4>
       <ol class="steps">
-        <li><h3 data-en="Audit">Diagnóstico</h3><p data-en="We review your profile, your bio and what you have already posted.">Revisamos tu perfil, tu biografía y lo que ya publicaste.</p></li>
-        <li><h3 data-en="Calendar">Calendario</h3><p data-en="You receive the month's plan with topics and dates.">Recibes el plan del mes con temas y fechas.</p></li>
-        <li><h3 data-en="Design and copy">Diseño y texto</h3><p data-en="We prepare every post with your brand.">Preparamos cada publicación con tu marca.</p></li>
-        <li><h3 data-en="Approval">Aprobación</h3><p data-en="Nothing goes out before you see it.">Nada sale sin que lo veas primero.</p></li>
-        <li><h3 data-en="Report">Reporte</h3><p data-en="Every month we tell you what worked and what comes next.">Cada mes te decimos qué funcionó y qué sigue.</p></li>
+        <li><h3 data-es="Diagnóstico">Audit</h3><p data-es="Revisamos tu perfil, tu biografía y lo que ya publicaste.">We review your profile, your bio and what you have already posted.</p></li>
+        <li><h3 data-es="Calendario">Calendar</h3><p data-es="Recibes el plan del mes con temas y fechas.">You receive the month's plan with topics and dates.</p></li>
+        <li><h3 data-es="Diseño y texto">Design and copy</h3><p data-es="Preparamos cada publicación con tu marca.">We prepare every post with your brand.</p></li>
+        <li><h3 data-es="Aprobación">Approval</h3><p data-es="Nada sale sin que lo veas primero.">Nothing goes out before you see it.</p></li>
+        <li><h3 data-es="Reporte">Report</h3><p data-es="Cada mes te decimos qué funcionó y qué sigue.">Every month we tell you what worked and what comes next.</p></li>
       </ol>
-      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a></div>
+      <div class="cierre"><a class="btn fill" href="https://wa.me/19709143216" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</a></div>
     </section>
 
     <section class="view" data-view="trabajos" hidden>
-      <h2 data-en="Our work">Nuestros trabajos</h2>
-      <p class="intro" data-en="Branding, social media and websites made for businesses, plus three concept sites you can open right now.">Branding, redes y sitios hechos para negocios, y tres sitios de concepto que puedes abrir ahora.</p>
-      <div class="grupo"><h4 data-en="Branding and logos">Branding y logos</h4><div class="piezas"><figure class="pieza"><div class="marco" data-v-es="Logo 01" data-v-en="Logo 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 02" data-v-en="Logo 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 03" data-v-en="Logo 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 04" data-v-en="Logo 04"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 05" data-v-en="Logo 05"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 06" data-v-en="Logo 06"></div></figure></div></div>
-      <div class="grupo"><h4 data-en="Social media posts">Publicaciones para redes</h4><div class="piezas post"><figure class="pieza"><div class="marco" data-v-es="Publicación 01" data-v-en="Post 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 02" data-v-en="Post 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 03" data-v-en="Post 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 04" data-v-en="Post 04"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 05" data-v-en="Post 05"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 06" data-v-en="Post 06"></div></figure></div></div>
-      <div class="grupo"><h4 data-en="Websites and visual design">Sitios y diseño visual</h4><div class="piezas ancho"><figure class="pieza"><div class="marco" data-v-es="Pieza 01" data-v-en="Piece 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 02" data-v-en="Piece 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 03" data-v-en="Piece 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 04" data-v-en="Piece 04"></div></figure></div></div>
-      <div class="grupo"><h4 data-en="Brand identity">Identidad de marca</h4>
+      <h2 data-es="Nuestros trabajos">Our work</h2>
+      <p class="intro" data-es="Branding, redes y sitios hechos para negocios, y tres sitios de concepto que puedes abrir ahora.">Branding, social media and websites made for businesses, plus three concept sites you can open right now.</p>
+      <div class="grupo"><h4 data-es="Branding y logos">Branding and logos</h4><div class="piezas"><figure class="pieza"><div class="marco" data-v-es="Logo 01" data-v-en="Logo 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 02" data-v-en="Logo 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 03" data-v-en="Logo 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 04" data-v-en="Logo 04"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 05" data-v-en="Logo 05"></div></figure><figure class="pieza"><div class="marco" data-v-es="Logo 06" data-v-en="Logo 06"></div></figure></div></div>
+      <div class="grupo"><h4 data-es="Publicaciones para redes">Social media posts</h4><div class="piezas post"><figure class="pieza"><div class="marco" data-v-es="Publicación 01" data-v-en="Post 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 02" data-v-en="Post 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 03" data-v-en="Post 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 04" data-v-en="Post 04"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 05" data-v-en="Post 05"></div></figure><figure class="pieza"><div class="marco" data-v-es="Publicación 06" data-v-en="Post 06"></div></figure></div></div>
+      <div class="grupo"><h4 data-es="Sitios y diseño visual">Websites and visual design</h4><div class="piezas ancho"><figure class="pieza"><div class="marco" data-v-es="Pieza 01" data-v-en="Piece 01"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 02" data-v-en="Piece 02"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 03" data-v-en="Piece 03"></div></figure><figure class="pieza"><div class="marco" data-v-es="Pieza 04" data-v-en="Piece 04"></div></figure></div></div>
+      <div class="grupo"><h4 data-es="Identidad de marca">Brand identity</h4>
       <article class="obra">
-        <a class="screen" href="/conquer/taking-risk/" data-demo="riesgo" aria-label="Abrir el caso de Taking Risk Since Birth"><video muted loop playsinline preload="none" poster="demo-taking-risk.jpg" src="demo-taking-risk.mp4" data-poster-en="demo-taking-risk-en.jpg" data-src-en="demo-taking-risk-en.mp4"></video></a>
-        <div class="fila"><div><h3>Taking Risk Since Birth</h3><p data-en="My own apparel brand. The full identity: emblem, logo versions, type, color, apparel and campaign.">Mi propia marca de ropa. La identidad completa: emblema, versiones del logo, tipografía, color, ropa y campaña.</p></div><a class="btn fill" href="/conquer/taking-risk/" data-demo="riesgo" data-en="See the case">Ver el caso</a></div>
+        <a class="screen" href="/conquer/taking-risk/" data-demo="riesgo" aria-label="Open the Taking Risk Since Birth case" data-es-aria-label="Abrir el caso de Taking Risk Since Birth"><video muted loop playsinline preload="none" poster="demo-taking-risk-en.jpg" src="demo-taking-risk-en.mp4" data-es-src="demo-taking-risk.mp4" data-es-poster="demo-taking-risk.jpg"></video></a>
+        <div class="fila"><div><h3>Taking Risk Since Birth</h3><p data-es="Mi propia marca de ropa. La identidad completa: emblema, versiones del logo, tipografía, color, ropa y campaña.">My own apparel brand. The full identity: emblem, logo versions, type, color, apparel and campaign.</p></div><a class="btn fill" href="/conquer/taking-risk/" data-demo="riesgo" data-es="Ver el caso">See the case</a></div>
       </article></div>
-      <div class="grupo"><h4 data-en="Concepts">Conceptos</h4>
-      <p class="intro" data-en="Three sites you can open right now. They are concepts with sample brands; the 3D, the speed and the two languages are real.">Tres sitios que puedes abrir ahora. Son conceptos con marcas de ejemplo; el 3D, la velocidad y los dos idiomas son reales.</p></div>
+      <div class="grupo"><h4 data-es="Conceptos">Concepts</h4>
+      <p class="intro" data-es="Tres sitios que puedes abrir ahora. Son conceptos con marcas de ejemplo; el 3D, la velocidad y los dos idiomas son reales.">Three sites you can open right now. They are concepts with sample brands; the 3D, the speed and the two languages are real.</p></div>
       <article class="obra">
-        <a class="screen" href="/alero/" data-demo="alero" aria-label="Abrir el sitio de Alero Techos"><video muted loop playsinline preload="none" poster="demo-alero.jpg" src="demo-alero.mp4"></video></a>
-        <div class="fila"><div><h3>Alero Techos</h3><p data-en="For contractors. A house modeled in Blender whose roof comes apart layer by layer as you scroll.">Para contratistas. Una casa modelada en Blender cuyo techo se separa capa por capa al bajar.</p></div><a class="btn fill" href="/alero/" data-demo="alero" data-en="Open the site">Abrir el sitio</a></div>
+        <a class="screen" href="/alero/" data-demo="alero" aria-label="Open the Alero Techos site" data-es-aria-label="Abrir el sitio de Alero Techos"><video muted loop playsinline preload="none" poster="demo-alero.jpg" src="demo-alero.mp4"></video></a>
+        <div class="fila"><div><h3>Alero Techos</h3><p data-es="Para contratistas. Una casa modelada en Blender cuyo techo se separa capa por capa al bajar.">For contractors. A house modeled in Blender whose roof comes apart layer by layer as you scroll.</p></div><a class="btn fill" href="/alero/" data-demo="alero" data-es="Abrir el sitio">Open the site</a></div>
       </article>
       <article class="obra">
-        <a class="screen" href="/aurea/" data-demo="aurea" aria-label="Abrir el sitio de Áurea Joyería"><video muted loop playsinline preload="none" poster="demo-aurea.jpg" src="demo-aurea.mp4"></video></a>
-        <div class="fila"><div><h3>Áurea Joyería</h3><p data-en="For image-driven brands. The scroll plays a film: down and it moves forward, up and it rewinds.">Para marcas de imagen. El scroll mueve una película: bajas y avanza, subes y retrocede.</p></div><a class="btn fill" href="/aurea/" data-demo="aurea" data-en="Open the site">Abrir el sitio</a></div>
+        <a class="screen" href="/aurea/" data-demo="aurea" aria-label="Open the Áurea Joyería site" data-es-aria-label="Abrir el sitio de Áurea Joyería"><video muted loop playsinline preload="none" poster="demo-aurea.jpg" src="demo-aurea.mp4"></video></a>
+        <div class="fila"><div><h3>Áurea Joyería</h3><p data-es="Para marcas de imagen. El scroll mueve una película: bajas y avanza, subes y retrocede.">For image-driven brands. The scroll plays a film: down and it moves forward, up and it rewinds.</p></div><a class="btn fill" href="/aurea/" data-demo="aurea" data-es="Abrir el sitio">Open the site</a></div>
       </article>
       <article class="obra">
-        <a class="screen" href="/ribera-alba/" data-demo="mundo" aria-label="Abrir el sitio de Ribera Alba"><video muted loop playsinline preload="none" poster="demo-mundo.jpg" src="demo-mundo.mp4"></video></a>
-        <div class="fila"><div><h3>Ribera Alba</h3><p data-en="For developers and lot sales. One flight with no cuts over the land in miniature, with a stop for each zone.">Para desarrolladoras y venta de lotes. Un vuelo sin cortes sobre el terreno en miniatura, con una parada por cada zona.</p></div><a class="btn fill" href="/ribera-alba/" data-demo="mundo" data-en="Open the site">Abrir el sitio</a></div>
+        <a class="screen" href="/ribera-alba/" data-demo="mundo" aria-label="Open the Ribera Alba site" data-es-aria-label="Abrir el sitio de Ribera Alba"><video muted loop playsinline preload="none" poster="demo-mundo.jpg" src="demo-mundo.mp4"></video></a>
+        <div class="fila"><div><h3>Ribera Alba</h3><p data-es="Para desarrolladoras y venta de lotes. Un vuelo sin cortes sobre el terreno en miniatura, con una parada por cada zona.">For developers and lot sales. One flight with no cuts over the land in miniature, with a stop for each zone.</p></div><a class="btn fill" href="/ribera-alba/" data-demo="mundo" data-es="Abrir el sitio">Open the site</a></div>
       </article>
     </section>
 
     <section class="view" data-view="proceso" hidden>
-      <h2 data-en="How we work">Cómo trabajamos</h2>
-      <p class="intro" data-en="Five steps, ten business days. This is the Conquer Site schedule; a Landing takes five days and a Signature 3D gets its own calendar in the agreement.">Cinco pasos, diez días hábiles. Es el calendario del Sitio Conquer; una Landing toma cinco días y un Signature 3D lleva su propio calendario en el acuerdo.</p>
+      <h2 data-es="Cómo trabajamos">How we work</h2>
+      <p class="intro" data-es="Cinco pasos, diez días hábiles. Es el calendario del Sitio Conquer; una Landing toma cinco días y un Signature 3D lleva su propio calendario en el acuerdo.">Five steps, ten business days. This is the Conquer Site schedule; a Landing takes five days and a Signature 3D gets its own calendar in the agreement.</p>
       <ol class="steps">
-        <li><h3 data-en="Agreement and deposit">Acuerdo y anticipo</h3><p data-en="One page, signed. 50% to start.">Una página, firmada. 50% para empezar.</p></li>
-        <li><h3 data-en="15-minute call">Llamada de 15 minutos</h3><p data-en="Eight questions. We write the copy from your answers.">Ocho preguntas. Con tus respuestas escribimos los textos.</p></li>
-        <li><h3 data-en="Home page first">Portada primero</h3><p data-en="You see it on phone and desktop, and approve it in writing.">La ves en celular y escritorio, y la apruebas por escrito.</p></li>
-        <li><h3 data-en="Build and review">Construcción y revisión</h3><p data-en="You send one list of changes within 48 hours.">Mandas una sola lista de cambios en 48 horas.</p></li>
-        <li><h3 data-en="Launch">Lanzamiento</h3><p data-en="Forms tested, speed measured, domain connected.">Formularios probados, velocidad medida, dominio conectado.</p></li>
+        <li><h3 data-es="Acuerdo y anticipo">Agreement and deposit</h3><p data-es="Una página, firmada. 50% para empezar.">One page, signed. 50% to start.</p></li>
+        <li><h3 data-es="Llamada de 15 minutos">15-minute call</h3><p data-es="Ocho preguntas. Con tus respuestas escribimos los textos.">Eight questions. We write the copy from your answers.</p></li>
+        <li><h3 data-es="Portada primero">Home page first</h3><p data-es="La ves en celular y escritorio, y la apruebas por escrito.">You see it on phone and desktop, and approve it in writing.</p></li>
+        <li><h3 data-es="Construcción y revisión">Build and review</h3><p data-es="Mandas una sola lista de cambios en 48 horas.">You send one list of changes within 48 hours.</p></li>
+        <li><h3 data-es="Lanzamiento">Launch</h3><p data-es="Formularios probados, velocidad medida, dominio conectado.">Forms tested, speed measured, domain connected.</p></li>
       </ol>
-      <p class="quien" data-en="Conquer is led by John Greg, a graphic designer in Miami. Every project goes through his hands. &lt;em&gt;You talk to the person doing the work.&lt;/em&gt;">Conquer lo dirige John Greg, diseñador gráfico en Miami. Cada proyecto pasa por sus manos. <em>Hablas con quien hace el trabajo.</em></p>
-      <h4 data-en="Questions">Preguntas</h4>
+      <p class="quien" data-es="Conquer lo dirige John Greg, diseñador gráfico en Miami. Cada proyecto pasa por sus manos. <em>Hablas con quien hace el trabajo.</em>">Conquer is led by John Greg, a graphic designer in Miami. Every project goes through his hands. <em>You talk to the person doing the work.</em></p>
+      <h4 data-es="Preguntas">Questions</h4>
       <div class="faq">
-        <details><summary data-en="When does the deadline start?">¿Desde cuándo corre el plazo?</summary><p data-en="From the day we have the call, your photos, your logo and access to your domain.">Desde el día en que tenemos la llamada, tus fotos, tu logo y el acceso a tu dominio.</p></details>
-        <details><summary data-en="What do you guarantee?">¿Qué garantizas?</summary><p data-en="The deadline, a fast site on mobile and forms that work on launch day. We don't promise a number of calls or a Google position, because nobody controls those.">El plazo, un sitio rápido en celular y formularios que funcionan el día del lanzamiento. No prometemos un número de llamadas ni una posición en Google, porque eso nadie lo controla.</p></details>
-        <details><summary data-en="How do I pay?">¿Cómo se paga?</summary><p data-en="50% to start and 50% before publishing, by card through a payment link. Monthly plans are charged automatically on the 1st.">50% para empezar y 50% antes de publicar, con tarjeta por enlace de pago. Los planes mensuales se cobran solos el día 1.</p></details>
-        <details><summary data-en="I already have a site. Do you start over?">Ya tengo un sitio. ¿Empiezas de cero?</summary><p data-en="We keep your domain, your reviews and whatever already ranks on Google. We rebuild the rest.">Conservamos tu dominio, tus reseñas y lo que ya posiciona en Google. Lo demás lo rehacemos.</p></details>
-        <details><summary data-en="Is the site mine?">¿El sitio es mío?</summary><p data-en="Yes. Once the balance is paid, the site, the copy and the images are yours.">Sí. Al pagar el saldo, el sitio, los textos y las imágenes son tuyos.</p></details>
+        <details><summary data-es="¿Desde cuándo corre el plazo?">When does the deadline start?</summary><p data-es="Desde el día en que tenemos la llamada, tus fotos, tu logo y el acceso a tu dominio.">From the day we have the call, your photos, your logo and access to your domain.</p></details>
+        <details><summary data-es="¿Qué garantizas?">What do you guarantee?</summary><p data-es="El plazo, un sitio rápido en celular y formularios que funcionan el día del lanzamiento. No prometemos un número de llamadas ni una posición en Google, porque eso nadie lo controla.">The deadline, a fast site on mobile and forms that work on launch day. We don't promise a number of calls or a Google position, because nobody controls those.</p></details>
+        <details><summary data-es="¿Cómo se paga?">How do I pay?</summary><p data-es="50% para empezar y 50% antes de publicar, con tarjeta por enlace de pago. Los planes mensuales se cobran solos el día 1.">50% to start and 50% before publishing, by card through a payment link. Monthly plans are charged automatically on the 1st.</p></details>
+        <details><summary data-es="Ya tengo un sitio. ¿Empiezas de cero?">I already have a site. Do you start over?</summary><p data-es="Conservamos tu dominio, tus reseñas y lo que ya posiciona en Google. Lo demás lo rehacemos.">We keep your domain, your reviews and whatever already ranks on Google. We rebuild the rest.</p></details>
+        <details><summary data-es="¿El sitio es mío?">Is the site mine?</summary><p data-es="Sí. Al pagar el saldo, el sitio, los textos y las imágenes son tuyos.">Yes. Once the balance is paid, the site, the copy and the images are yours.</p></details>
       </div>
     </section>
 
     <section class="view" data-view="nosotros" hidden>
-      <h2 data-en="Who we are">Quiénes somos</h2>
-      <p class="intro" data-en="Conquer is a design studio in Miami. We make brands, websites, content and social media for businesses that want to look like what they are worth.">Conquer es un estudio de diseño en Miami. Hacemos marcas, sitios web, contenido y redes para negocios que quieren verse como lo que valen.</p>
-      <p class="quien" data-en="Conquer is led by John Greg, a graphic designer with a degree and more than seven years in branding, social media and visual design. &lt;em&gt;You talk to the person who designs.&lt;/em&gt;">Conquer lo dirige John Greg, diseñador gráfico titulado, con más de siete años en branding, redes y diseño visual. <em>Hablas con quien diseña.</em></p>
-      <h4 data-en="How we do things">Cómo hacemos las cosas</h4>
+      <h2 data-es="Quiénes somos">Who we are</h2>
+      <p class="intro" data-es="Conquer es un estudio de diseño en Miami. Hacemos marcas, sitios web, contenido y redes para negocios que quieren verse como lo que valen.">Conquer is a design studio in Miami. We make brands, websites, content and social media for businesses that want to look like what they are worth.</p>
+      <p class="quien" data-es="Conquer lo dirige John Greg, diseñador gráfico titulado, con más de siete años en branding, redes y diseño visual. <em>Hablas con quien diseña.</em>">Conquer is led by John Greg, a graphic designer with a degree and more than seven years in branding, social media and visual design. <em>You talk to the person who designs.</em></p>
+      <h4 data-es="Cómo hacemos las cosas">How we do things</h4>
       <ol class="steps sin">
-        <li><h3 data-en="Prices in plain sight">Precios a la vista</h3><p data-en="Every service shows what it costs before you write to us.">Cada servicio dice lo que cuesta antes de que nos escribas.</p></li>
-        <li><h3 data-en="One person in charge">Un solo responsable</h3><p data-en="The person who takes your project is the one who designs and delivers it.">Quien toma tu proyecto es quien lo diseña y lo entrega.</p></li>
-        <li><h3 data-en="Spanish and English">Español e inglés</h3><p data-en="Everything we make comes out in Miami's two languages.">Todo lo que hacemos sale en los dos idiomas de Miami.</p></li>
-        <li><h3 data-en="Deadline in writing">Plazo por escrito</h3><p data-en="The delivery date goes in the agreement, not in a promise.">La fecha de entrega queda en el acuerdo, no en una promesa.</p></li>
+        <li><h3 data-es="Precios a la vista">Prices in plain sight</h3><p data-es="Cada servicio dice lo que cuesta antes de que nos escribas.">Every service shows what it costs before you write to us.</p></li>
+        <li><h3 data-es="Un solo responsable">One person in charge</h3><p data-es="Quien toma tu proyecto es quien lo diseña y lo entrega.">The person who takes your project is the one who designs and delivers it.</p></li>
+        <li><h3 data-es="Español e inglés">Spanish and English</h3><p data-es="Todo lo que hacemos sale en los dos idiomas de Miami.">Everything we make comes out in Miami's two languages.</p></li>
+        <li><h3 data-es="Plazo por escrito">Deadline in writing</h3><p data-es="La fecha de entrega queda en el acuerdo, no en una promesa.">The delivery date goes in the agreement, not in a promise.</p></li>
       </ol>
       <div class="cierre">
-        <button type="button" class="btn fill" data-open="servicios" data-en="See what we do">Ver qué hacemos</button>
-        <button type="button" class="btn" data-open="trabajos" data-en="See our work">Ver nuestros trabajos</button>
+        <button type="button" class="btn fill" data-open="servicios" data-es="Ver qué hacemos">See what we do</button>
+        <button type="button" class="btn" data-open="trabajos" data-es="Ver nuestros trabajos">See our work</button>
       </div>
     </section>
 
     <section class="view" data-view="hablemos" hidden>
-      <h2 data-en="&lt;span&gt;We'll record a 90-second video&lt;/span&gt;&lt;em&gt;of what we'd change on your site.&lt;/em&gt;"><span>Te grabamos un video de 90 segundos</span><em>con lo que cambiaríamos en tu sitio.</em></h2>
+      <h2 data-es="<span>Te grabamos un video de 90 segundos</span><em>con lo que cambiaríamos en tu sitio.</em>"><span>We'll record a 90-second video</span><em>of what we'd change on your site.</em></h2>
       <div class="cierre">
-        <a class="btn fill" href="https://wa.me/19709143216" data-en="Ask for it on WhatsApp">Pedirlo por WhatsApp</a>
-        <a class="btn" href="mailto:ijohngreg@icloud.com" data-en="Write by email">Escribir por correo</a>
+        <a class="btn fill" href="https://wa.me/19709143216" data-es="Pedirlo por WhatsApp">Ask for it on WhatsApp</a>
+        <a class="btn" href="mailto:ijohngreg@icloud.com" data-es="Escribir por correo">Write by email</a>
       </div>
       <div class="cine c-conecta" data-src="connect.mp4"><video controls playsinline preload="none"></video></div>
-      <div class="tarjeta" role="group" aria-label="Tarjeta de John Greg">
+      <div class="tarjeta" role="group" aria-label="John Greg's card" data-es-aria-label="Tarjeta de John Greg">
         <a class="t-tel" href="https://wa.me/19709143216">970 914 3216</a>
         <span class="t-casa">Conquer<i>Elite Designs</i></span>
         <span class="t-nombre">John Greg</span>
-        <span class="t-cargo" data-en="Graphic Designer">Diseñador gráfico</span>
+        <span class="t-cargo" data-es="Diseñador gráfico">Graphic Designer</span>
         <span class="t-pie">Miami, Florida<a href="mailto:ijohngreg@icloud.com">ijohngreg@icloud.com</a></span>
       </div>
     </section>
 
     <section class="view legal" data-view="privacidad" hidden>
-      <h2 data-en="Privacy policy">Política de privacidad</h2>
-      <p data-en="In effect since November 26, 2026.">Vigente desde el 26 de noviembre de 2026.</p>
-      <h4 data-en="Who is responsible">Quién responde</h4>
-      <p data-en="Conquer is the trade name of John Greg, in Miami, Florida. For any privacy matter write to ijohngreg@icloud.com.">Conquer es el nombre comercial de John Greg, en Miami, Florida. Para cualquier asunto de privacidad escribe a ijohngreg@icloud.com.</p>
-      <h4 data-en="What this page stores">Qué guarda esta página</h4>
-      <p data-en="This page has no forms, accounts or ads, and uses no tracking cookies. The only thing it stores in your browser is the language you chose.">Esta página no tiene formularios, cuentas ni anuncios, y no usa cookies de seguimiento. Lo único que guarda en tu navegador es el idioma que elegiste.</p>
-      <h4 data-en="When you write to us">Cuando nos escribes</h4>
-      <p data-en="If you contact us by WhatsApp or email, we receive what you send us: your name, your number or email, and what you tell us about your business. We use it to reply and, if we work together, to do the work and bill it.">Si nos contactas por WhatsApp o por correo, recibimos lo que tú nos mandes: tu nombre, tu número o tu correo y lo que nos cuentes de tu negocio. Lo usamos para responderte y, si trabajamos juntos, para hacer el trabajo y cobrarlo.</p>
-      <h4 data-en="Other companies' services">Servicios de otros</h4>
-      <p data-en="The page loads fonts from Google Fonts and a library from Cloudflare, and is hosted on Vercel. Those services receive your IP address when it loads, as with any website. WhatsApp belongs to Meta and applies its own policy. Payments go through a payment processor's link; we never see or store your card number.">La página carga tipografías de Google Fonts y una librería desde Cloudflare, y está alojada en Vercel. Esos servicios reciben tu dirección IP al cargarla, como pasa con cualquier sitio. WhatsApp pertenece a Meta y aplica su propia política. Los pagos se hacen por un enlace de un procesador de pagos; no vemos ni guardamos el número de tu tarjeta.</p>
-      <h4 data-en="What we don't do">Lo que no hacemos</h4>
-      <p data-en="We don't sell your data or share it with anyone for advertising.">No vendemos tus datos ni los compartimos con nadie para publicidad.</p>
-      <h4 data-en="How long we keep it">Cuánto tiempo los guardamos</h4>
-      <p data-en="We keep a project's conversations and files while the work lasts and for as long as the law requires for accounting records. We delete the rest if you ask.">Conservamos las conversaciones y los archivos de un proyecto mientras dura el trabajo y el tiempo que la ley pida para los registros contables. Lo demás lo borramos si nos lo pides.</p>
-      <h4 data-en="Your data is yours">Tus datos son tuyos</h4>
-      <p data-en="Write to ijohngreg@icloud.com to see, correct or delete what we have about you. If this policy changes, the new date will appear here.">Escríbenos a ijohngreg@icloud.com para ver, corregir o borrar lo que tenemos de ti. Si esta política cambia, aquí aparecerá la fecha nueva.</p>
+      <h2 data-es="Política de privacidad">Privacy policy</h2>
+      <p data-es="Vigente desde el 26 de noviembre de 2026.">In effect since November 26, 2026.</p>
+      <h4 data-es="Quién responde">Who is responsible</h4>
+      <p data-es="Conquer es el nombre comercial de John Greg, en Miami, Florida. Para cualquier asunto de privacidad escribe a ijohngreg@icloud.com.">Conquer is the trade name of John Greg, in Miami, Florida. For any privacy matter write to ijohngreg@icloud.com.</p>
+      <h4 data-es="Qué guarda esta página">What this page stores</h4>
+      <p data-es="Esta página no tiene formularios, cuentas ni anuncios, y no usa cookies de seguimiento. Lo único que guarda en tu navegador es el idioma que elegiste.">This page has no forms, accounts or ads, and uses no tracking cookies. The only thing it stores in your browser is the language you chose.</p>
+      <h4 data-es="Cuando nos escribes">When you write to us</h4>
+      <p data-es="Si nos contactas por WhatsApp o por correo, recibimos lo que tú nos mandes: tu nombre, tu número o tu correo y lo que nos cuentes de tu negocio. Lo usamos para responderte y, si trabajamos juntos, para hacer el trabajo y cobrarlo.">If you contact us by WhatsApp or email, we receive what you send us: your name, your number or email, and what you tell us about your business. We use it to reply and, if we work together, to do the work and bill it.</p>
+      <h4 data-es="Servicios de otros">Other companies' services</h4>
+      <p data-es="La página carga tipografías de Google Fonts y una librería desde Cloudflare, y está alojada en Vercel. Esos servicios reciben tu dirección IP al cargarla, como pasa con cualquier sitio. WhatsApp pertenece a Meta y aplica su propia política. Los pagos se hacen por un enlace de un procesador de pagos; no vemos ni guardamos el número de tu tarjeta.">The page loads fonts from Google Fonts and a library from Cloudflare, and is hosted on Vercel. Those services receive your IP address when it loads, as with any website. WhatsApp belongs to Meta and applies its own policy. Payments go through a payment processor's link; we never see or store your card number.</p>
+      <h4 data-es="Lo que no hacemos">What we don't do</h4>
+      <p data-es="No vendemos tus datos ni los compartimos con nadie para publicidad.">We don't sell your data or share it with anyone for advertising.</p>
+      <h4 data-es="Cuánto tiempo los guardamos">How long we keep it</h4>
+      <p data-es="Conservamos las conversaciones y los archivos de un proyecto mientras dura el trabajo y el tiempo que la ley pida para los registros contables. Lo demás lo borramos si nos lo pides.">We keep a project's conversations and files while the work lasts and for as long as the law requires for accounting records. We delete the rest if you ask.</p>
+      <h4 data-es="Tus datos son tuyos">Your data is yours</h4>
+      <p data-es="Escríbenos a ijohngreg@icloud.com para ver, corregir o borrar lo que tenemos de ti. Si esta política cambia, aquí aparecerá la fecha nueva.">Write to ijohngreg@icloud.com to see, correct or delete what we have about you. If this policy changes, the new date will appear here.</p>
     </section>
 
     <section class="view legal" data-view="terminos" hidden>
-      <h2 data-en="Terms">Términos</h2>
-      <p data-en="In effect since November 26, 2026.">Vigentes desde el 26 de noviembre de 2026.</p>
-      <h4 data-en="What this page is">Qué es esta página</h4>
-      <p data-en="This page presents the services of Conquer, the trade name of John Greg in Miami, Florida. Reading it or writing to us does not create a contract.">Aquí se presentan los servicios de Conquer, el nombre comercial de John Greg en Miami, Florida. Leerla o escribirnos no crea un contrato.</p>
-      <h4 data-en="The agreement governs">El acuerdo manda</h4>
-      <p data-en="Every project is done under a signed service agreement. If anything on this page differs from the agreement, the agreement prevails.">Cada proyecto se hace con un acuerdo de servicio firmado. Si algo de esta página no coincide con el acuerdo, vale el acuerdo.</p>
-      <h4 data-en="Prices">Precios</h4>
-      <p data-en="Prices are in US dollars. Where it says “from”, that is the starting price. Published prices can change; the one that counts is the one in the agreement we sign.">Los precios están en dólares de Estados Unidos. Donde dice “desde”, es el precio de partida. Los precios publicados pueden cambiar; el que vale es el del acuerdo que firmamos.</p>
-      <h4 data-en="Payments and deadlines">Pagos y plazos</h4>
-      <p data-en="Projects are paid 50% to start and 50% before publishing. Monthly plans are charged on the 1st. The deadline runs from the day we have the call, your photos, your logo and access to your domain.">Los proyectos se pagan 50% para empezar y 50% antes de publicar. Los planes mensuales se cobran el día 1. El plazo corre desde el día en que tenemos la llamada, tus fotos, tu logo y el acceso a tu dominio.</p>
-      <h4 data-en="What we don't promise">Lo que no prometemos</h4>
-      <p data-en="We don't promise a number of calls or sales, or a position on Google, because that doesn't depend on the site alone.">No prometemos un número de llamadas, de ventas ni una posición en Google, porque eso no depende solo del sitio.</p>
-      <h4 data-en="Who owns the work">De quién es el trabajo</h4>
-      <p data-en="Once the balance is paid, your project's site, texts and images are yours.">Al pagar el saldo, el sitio, los textos y las imágenes de tu proyecto son tuyos.</p>
-      <h4 data-en="The work shown here">Los trabajos que se muestran</h4>
-      <p data-en="Alero Techos, Áurea Joyería and Ribera Alba are concepts with sample brands. They are not real businesses, and their prices and phone numbers are not offers.">Alero Techos, Áurea Joyería y Ribera Alba son conceptos con marcas de ejemplo. No son negocios reales y sus precios y teléfonos no son ofertas.</p>
-      <h4 data-en="This page">Esta página</h4>
-      <p data-en="The design, logo and texts of this page belong to Conquer and may not be copied without permission.">El diseño, el logo y los textos de esta página son de Conquer y no se pueden copiar sin permiso.</p>
-      <h4 data-en="Law and contact">Ley y contacto</h4>
-      <p data-en="These terms are governed by the laws of the State of Florida. For any question write to ijohngreg@icloud.com.">Estos términos se rigen por las leyes del estado de Florida. Para cualquier duda escribe a ijohngreg@icloud.com.</p>
+      <h2 data-es="Términos">Terms</h2>
+      <p data-es="Vigentes desde el 26 de noviembre de 2026.">In effect since November 26, 2026.</p>
+      <h4 data-es="Qué es esta página">What this page is</h4>
+      <p data-es="Aquí se presentan los servicios de Conquer, el nombre comercial de John Greg en Miami, Florida. Leerla o escribirnos no crea un contrato.">This page presents the services of Conquer, the trade name of John Greg in Miami, Florida. Reading it or writing to us does not create a contract.</p>
+      <h4 data-es="El acuerdo manda">The agreement governs</h4>
+      <p data-es="Cada proyecto se hace con un acuerdo de servicio firmado. Si algo de esta página no coincide con el acuerdo, vale el acuerdo.">Every project is done under a signed service agreement. If anything on this page differs from the agreement, the agreement prevails.</p>
+      <h4 data-es="Precios">Prices</h4>
+      <p data-es="Los precios están en dólares de Estados Unidos. Donde dice “desde”, es el precio de partida. Los precios publicados pueden cambiar; el que vale es el del acuerdo que firmamos.">Prices are in US dollars. Where it says “from”, that is the starting price. Published prices can change; the one that counts is the one in the agreement we sign.</p>
+      <h4 data-es="Pagos y plazos">Payments and deadlines</h4>
+      <p data-es="Los proyectos se pagan 50% para empezar y 50% antes de publicar. Los planes mensuales se cobran el día 1. El plazo corre desde el día en que tenemos la llamada, tus fotos, tu logo y el acceso a tu dominio.">Projects are paid 50% to start and 50% before publishing. Monthly plans are charged on the 1st. The deadline runs from the day we have the call, your photos, your logo and access to your domain.</p>
+      <h4 data-es="Lo que no prometemos">What we don't promise</h4>
+      <p data-es="No prometemos un número de llamadas, de ventas ni una posición en Google, porque eso no depende solo del sitio.">We don't promise a number of calls or sales, or a position on Google, because that doesn't depend on the site alone.</p>
+      <h4 data-es="De quién es el trabajo">Who owns the work</h4>
+      <p data-es="Al pagar el saldo, el sitio, los textos y las imágenes de tu proyecto son tuyos.">Once the balance is paid, your project's site, texts and images are yours.</p>
+      <h4 data-es="Los trabajos que se muestran">The work shown here</h4>
+      <p data-es="Alero Techos, Áurea Joyería y Ribera Alba son conceptos con marcas de ejemplo. No son negocios reales y sus precios y teléfonos no son ofertas.">Alero Techos, Áurea Joyería and Ribera Alba are concepts with sample brands. They are not real businesses, and their prices and phone numbers are not offers.</p>
+      <h4 data-es="Esta página">This page</h4>
+      <p data-es="El diseño, el logo y los textos de esta página son de Conquer y no se pueden copiar sin permiso.">The design, logo and texts of this page belong to Conquer and may not be copied without permission.</p>
+      <h4 data-es="Ley y contacto">Law and contact</h4>
+      <p data-es="Estos términos se rigen por las leyes del estado de Florida. Para cualquier duda escribe a ijohngreg@icloud.com.">These terms are governed by the laws of the State of Florida. For any question write to ijohngreg@icloud.com.</p>
     </section>
 
   </div>
@@ -578,8 +584,8 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
 <footer>
   <span>© 2026 Conquer, John Greg, Miami, FL</span>
   <nav aria-label="Legal">
-    <button type="button" data-open="privacidad" data-en="Privacy">Privacidad</button>
-    <button type="button" data-open="terminos" data-en="Terms">Términos</button>
+    <button type="button" data-open="privacidad" data-es="Privacidad">Privacy</button>
+    <button type="button" data-open="terminos" data-es="Términos">Terms</button>
     <a href="/">johngreg.com</a>
   </nav>
 </footer>
@@ -588,23 +594,10 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
 <script src="jardin.js"></script>
 <script>
 (function(){
-  /* idioma: mismo interruptor que johngreg.com */
-  var KEY='jg-lang', nodes=[].slice.call(document.querySelectorAll('[data-en]')), lang='es';
-  nodes.forEach(function(n){ n.setAttribute('data-es',n.innerHTML); });
-  function setLang(l){
-    lang=l; nodes.forEach(function(n){ n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-es'); });
-    document.documentElement.lang=l;
-    [].forEach.call(document.querySelectorAll('video[data-src-en]'),function(v){
-      if(!v.hasAttribute('data-src-es')){ v.setAttribute('data-src-es',v.getAttribute('src')); v.setAttribute('data-poster-es',v.getAttribute('poster')); }
-      var s=v.getAttribute(l==='en'?'data-src-en':'data-src-es'); if(v.getAttribute('src')===s) return;
-      var playing=!v.paused; v.poster=v.getAttribute(l==='en'?'data-poster-en':'data-poster-es'); v.src=s;
-      if(playing){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-    });
-    [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l)); });
-    try{ localStorage.setItem(KEY,l); }catch(e){}
-    titulo();
-  }
-  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){ b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang')); }); });
+  /* idioma: inglés en /conquer/, español en /es/conquer/ (tools/lang.py construye la página en español) */
+  var KEY='jg-lang', lang=document.documentElement.lang==='es'?'es':'en';
+  try{ localStorage.setItem(KEY,lang); }catch(e){}
+  [].forEach.call(document.querySelectorAll('.lang a'),function(a){ a.addEventListener('click',function(){ if(location.hash) a.href=a.getAttribute('href')+location.hash; }); });
 
   /* las demos: en johngreg.com viven en /alero/ y /aurea/; en esta vista previa abren sus vistas privadas */
   var PREVIEW={alero:'https://claude.ai/artifact/46dT7nRMNMMXMjz9YAxjjU',aurea:'https://claude.ai/artifact/EoMbjccuV1RYxbdAHXGEwE',mundo:'https://claude.ai/artifact/UufCwK7bfZc8vunA1yhC5h',riesgo:'https://claude.ai/artifact/AprvuaHzDAqJg8RQ42DYhY'};
@@ -753,8 +746,6 @@ footer{background:#040405;color:var(--steel);border-top:1px solid var(--line);pa
   });
   document.getElementById('atras').addEventListener('click',function(){ var p=actual&&actual.getAttribute('data-parent'); if(p) ver(p); else cerrar(); });
 
-  var saved='es'; try{ saved=localStorage.getItem(KEY)||'es'; }catch(e){}
-  if(saved==='en') setLang('en');
 })();
 </script>
 </body>

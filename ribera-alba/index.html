@@ -344,7 +344,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
     if(save){try{localStorage.setItem('jg-lang',l)}catch(e){}}
     relayout();
   }
-  try{if(localStorage.getItem('jg-lang')==='en')setLang('en',false)}catch(e){}
+  /* inglés por defecto; español si vienes de la versión en español de johngreg.com */
+  var pref='en'; try{ if(localStorage.getItem('jg-lang')==='es') pref='es'; }catch(e){}
+  if(pref==='en') setLang('en',false);
   btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
 })();
 </script>

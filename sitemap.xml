@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.johngreg.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.johngreg.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/"/>
+  </url>
+  <url>
+    <loc>https://www.johngreg.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.johngreg.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/"/>
+  </url>
+  <url>
+    <loc>https://www.johngreg.com/conquer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.johngreg.com/conquer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/conquer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/conquer/"/>
+  </url>
+  <url>
+    <loc>https://www.johngreg.com/es/conquer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.johngreg.com/conquer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/conquer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/conquer/"/>
+  </url>
+  <url>
+    <loc>https://www.johngreg.com/conquer/taking-risk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.johngreg.com/conquer/taking-risk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/conquer/taking-risk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/conquer/taking-risk/"/>
+  </url>
+  <url>
+    <loc>https://www.johngreg.com/es/conquer/taking-risk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.johngreg.com/conquer/taking-risk/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.johngreg.com/es/conquer/taking-risk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.johngreg.com/conquer/taking-risk/"/>
+  </url>
+</urlset>

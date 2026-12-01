@@ -228,6 +228,9 @@ body.plan #band{opacity:1}
   /* idioma */
   var nodes=document.querySelectorAll('[data-en]'),btn=document.getElementById('lang'),lang='es';
   nodes.forEach(function(n){n.dataset.es=n.innerHTML});
+  /* inglés por defecto; español si vienes de la versión en español de johngreg.com */
+  try{ if(localStorage.getItem('jg-lang')!=='es') lang='en'; }catch(e){ lang='en'; }
+  if(lang==='en'){ nodes.forEach(function(n){n.innerHTML=n.dataset.en}); document.documentElement.lang='en'; btn.textContent='ES'; }
   splitH1(true);
   btn.addEventListener('click',function(){
     lang=lang==='es'?'en':'es';

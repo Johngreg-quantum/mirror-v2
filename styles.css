@@ -30,8 +30,8 @@ html:not(.fm) .btn:hover i{transform:translateX(3px)}
 .header-right{display:flex;align-items:center;gap:18px}
 .site-header .btn{min-height:40px;padding:0 20px}
 .lang{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.24em;color:var(--dim)}
-.lang button{background:none;border:0;padding:8px 2px;letter-spacing:inherit;cursor:pointer}
-.lang button[aria-pressed="true"]{color:var(--ink)}
+.lang a{display:inline-block;padding:8px 2px;color:inherit;text-decoration:none;letter-spacing:inherit}
+.lang a[aria-current="page"]{color:var(--ink)}
 .menu-btn{display:none}
 @media(max-width:899px){
 .nav{display:none;position:absolute;left:0;right:0;top:var(--head);flex-direction:column;gap:0;padding:6px var(--pad) 14px;background:var(--bg-2);border-bottom:1px solid var(--line)}
