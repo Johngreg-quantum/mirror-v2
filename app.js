@@ -110,6 +110,49 @@ viewer.showModal();
 viewer.addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => { big.removeAttribute('src'); });
 }
+/* ---------- Pieces by brand: a tab picks the brand, its pieces slide sideways; the arrows move one piece ---------- */
+$$('[data-brands]').forEach(box => {
+const tabs = $$('[role="tab"]', box);
+const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+const [prev, next] = $$('.rail-btn', box);
+let cur = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
+const rail = () => panels[cur].querySelector('.rail');
+function sync() {
+const r = rail();
+prev.disabled = r.scrollLeft <= 2;
+next.disabled = r.scrollLeft >= r.scrollWidth - r.clientWidth - 2;
+}
+function show(i, focus) {
+cur = i;
+tabs.forEach((t, k) => {
+t.setAttribute('aria-selected', String(k === i));
+t.tabIndex = k === i ? 0 : -1;
+panels[k].hidden = k !== i;
+});
+rail().scrollLeft = 0;
+sync();
+if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => {
+t.addEventListener('click', () => show(i));
+t.addEventListener('keydown', e => {
+const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+if (!d) return;
+e.preventDefault();
+show((i + d + tabs.length) % tabs.length, true);
+});
+});
+[prev, next].forEach(b => b.addEventListener('click', () => {
+const r = rail();
+const step = r.querySelector('.slot').getBoundingClientRect().width + parseFloat(getComputedStyle(r).columnGap || 0);
+r.scrollBy({ left: step * Number(b.dataset.dir), behavior: calm ? 'auto' : 'smooth' });
+}));
+panels.forEach(p => p.querySelector('.rail').addEventListener('scroll', sync, { passive: true }));
+addEventListener('resize', sync);
+const d = box.closest('details');
+if (d) d.addEventListener('toggle', sync);
+show(cur);
+});
 /* ---------- 3D world (Three.js): one fixed scene behind the whole page; the scroll is the camera ---------- */
 const root = document.documentElement;
 const world = $('#world');              /* fixed, full-viewport layer that holds the canvas */
