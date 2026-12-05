@@ -31,6 +31,7 @@ PAGES = {
     'index.html': '/',
     'conquer/index.html': '/conquer/',
     'conquer/taking-risk/index.html': '/conquer/taking-risk/',
+    'conquer/klover/index.html': '/conquer/klover/',
 }
 LOCALIZED = set(PAGES.values())
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta',
